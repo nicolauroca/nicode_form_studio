@@ -145,3 +145,7 @@ Write the subject and message. Place the cursor where an answer belongs, choose 
 **Insert into** chooses the subject, plain text body or HTML body. The subject supports individual values; the multi-line all-answer summary is available only in message bodies. Inserted variables are replaced at delivery, so you never need to copy field UUIDs by hand.
 
 HTML mode provides paragraph, heading, bold and italic controls around selected content, an editable HTML body and an isolated layout preview. The preview displays placeholders, not real responses, and blocks scripts and external resources. Plain text content is escaped when first converted to HTML. Open **Plain text alternative** to supply a separate message for clients that cannot display HTML; leave it empty to generate one from the HTML at delivery. Submitted values are HTML-escaped during substitution. Save the draft and publish to activate the changes.
+
+## Identidad visual del paquete de desarrollo
+
+Las pantallas propias del administrador usan Sora local y la paleta Nicode Studio, con variantes claras y oscuras según Joomla. La barra de herramientas y la navegación siguen siendo nativas. Los formularios públicos heredan la tipografía del sitio y permiten personalizar `--nfs-action`, `--nfs-action-hover`, `--nfs-on-action`, `--nfs-control-border` y `--nfs-focus` desde el CSS del cliente. No se añaden logos ni firmas a formularios o correos.

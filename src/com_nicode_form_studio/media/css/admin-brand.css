@@ -1,0 +1,98 @@
+/* Nicode Studio v1.0. Scoped product identity; Joomla chrome stays native. */
+@font-face {
+  font-family: "Nicode Sora";
+  src: url("../fonts/Sora-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+.nfs-admin, .nfs-confirm {
+  --nfs-paper: #fff;
+  --nfs-surface: #f5f3f8;
+  --nfs-ink: #201429;
+  --nfs-muted: #62586b;
+  --nfs-line: #e1dce7;
+  --nfs-border: #817687;
+  --nfs-action: #7023df;
+  --nfs-action-hover: #5216ac;
+  --nfs-on-action: #fff;
+  --nfs-radius: 8px;
+  font-family: "Nicode Sora", Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--nfs-ink);
+  background: var(--nfs-paper);
+  color-scheme: light;
+}
+[data-color-scheme="dark"] :where(.nfs-admin, .nfs-confirm),
+[data-bs-theme="dark"] :where(.nfs-admin, .nfs-confirm) {
+  --nfs-paper: #1c0d29;
+  --nfs-surface: #241034;
+  --nfs-ink: #fff;
+  --nfs-muted: #ddd0e8;
+  --nfs-line: #62586b;
+  --nfs-border: #b88cff;
+  --nfs-action: #c495ff;
+  --nfs-action-hover: #ddd0e8;
+  --nfs-on-action: #241034;
+  color-scheme: dark;
+}
+.nfs-admin { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--nfs-line); border-radius: 12px; }
+:where(.nfs-admin, .nfs-confirm) :where(h1,h2,h3,legend) { color: var(--nfs-ink); font-family: inherit; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.nfs-admin > h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-block: 0 .75rem; }
+.nfs-admin > h2 { font-size: 1.25rem; margin-block: 2rem 1rem; }
+.nfs-admin > p { max-inline-size: 85ch; }
+.nfs-admin :where(small,.form-text,.nfs-help) { color: var(--nfs-muted); font-size: .875rem; }
+.nfs-admin label { font-weight: 500; }
+:where(.nfs-admin,.nfs-confirm) :where(input,select,textarea,button) { font-family: inherit; font-size: inherit; line-height: 1.5; }
+.nfs-admin :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) {
+  box-sizing: border-box; min-width: 0; padding: .625rem .75rem; border-radius: 6px;
+  background-color: var(--nfs-paper); color: var(--nfs-ink);
+}
+.nfs-admin :where(input,textarea)::placeholder { color: var(--nfs-muted); opacity: 1; }
+.nfs-admin :where(input[type=checkbox],input[type=radio]) { accent-color: var(--nfs-action); }
+.nfs-admin :where(button,.btn) { border-radius: 6px; min-block-size: 2.75rem; }
+:is(.nfs-admin,.nfs-confirm) .btn-primary {
+  --btn-color: var(--nfs-on-action); --btn-bg: var(--nfs-action); --btn-border-color: var(--nfs-action);
+  --btn-hover-color: var(--nfs-on-action); --btn-hover-bg: var(--nfs-action-hover); --btn-hover-border-color: var(--nfs-action-hover);
+  color: var(--nfs-on-action); background: var(--nfs-action); border-color: var(--nfs-action);
+}
+:is(.nfs-admin,.nfs-confirm) .btn-primary:hover { color: var(--nfs-on-action); background: var(--nfs-action-hover); border-color: var(--nfs-action-hover); }
+:is(.nfs-admin,.nfs-confirm) .btn-secondary { background: var(--nfs-paper); color: var(--nfs-ink); border-color: var(--nfs-border); }
+:is(.nfs-admin,.nfs-confirm) .btn-secondary:hover { background: var(--nfs-surface); color: var(--nfs-ink); }
+:is(.nfs-admin,.nfs-confirm) a:not(.btn) { color: var(--nfs-action); text-decoration: underline; text-underline-offset: .2em; }
+:is(.nfs-admin,.nfs-confirm) a:not(.btn):hover { color: var(--nfs-action-hover); }
+.nfs-admin .table { --table-bg: var(--nfs-paper); --table-color: var(--nfs-ink); --table-border-color: var(--nfs-line); --table-striped-bg: var(--nfs-surface); --table-striped-color: var(--nfs-ink); --table-hover-bg: var(--nfs-surface); --table-hover-color: var(--nfs-ink); color: var(--nfs-ink); }
+.nfs-admin .table :where(th,td) { padding: .75rem; vertical-align: middle; }
+.nfs-admin .table thead th { background: var(--nfs-surface); font-weight: 600; }
+.nfs-admin .table caption { color: var(--nfs-muted); font-weight: 500; }
+.nfs-admin-table { border: 1px solid var(--nfs-line); border-radius: var(--nfs-radius); margin-block: 1rem; }
+.nfs-builder > section { border-color: var(--nfs-line); border-radius: var(--nfs-radius); background: var(--nfs-paper); }
+.nfs-builder > section > h2 { padding-block-end: .75rem; border-block-end: 1px solid var(--nfs-line); }
+.nfs-admin .nfs-palette-group > button { border-color: var(--nfs-border); }
+.nfs-tree-list button[aria-pressed=true] { border-color: var(--nfs-action); background: var(--nfs-surface); color: var(--nfs-action); }
+.nfs-condition { border-inline-start-color: var(--nfs-action); background: var(--nfs-surface); color: var(--nfs-ink); border-radius: 0 6px 6px 0; }
+.nfs-automation-card, .nfs-answer-group, .nfs-search-fields, .nfs-admin > details { border-color: var(--nfs-line); border-radius: var(--nfs-radius); }
+.nfs-dashboard-metrics { gap: 1rem; }
+.nfs-dashboard-metrics > div { border-color: var(--nfs-line); border-radius: var(--nfs-radius); background: var(--nfs-surface); }
+.nfs-dashboard-metrics dt { color: var(--nfs-muted); font-size: .875rem; }
+.nfs-dashboard-metrics dd { color: var(--nfs-ink); font-weight: 600; margin-block: .5rem 0; }
+.nfs-editor-tabs { background: var(--nfs-surface); border-color: var(--nfs-line); border-radius: var(--nfs-radius); gap: .25rem; padding: .5rem; }
+.nfs-editor-tabs [role=tab] { border-radius: 6px; font-weight: 500; }
+.nfs-editor-tabs [role=tab]:hover { background: var(--nfs-paper); color: var(--nfs-action); }
+.nfs-editor-tabs [role=tab][aria-selected=true] { background: var(--nfs-action); color: var(--nfs-on-action); }
+.nfs-admin :focus-visible, .nfs-confirm :focus-visible { outline: 3px solid var(--nfs-action); outline-offset: 3px; }
+.nfs-admin :where(pre,code,.nfs-email-editor textarea) { font-family: ui-monospace, Consolas, monospace; }
+.nfs-confirm { background: var(--nfs-paper); color: var(--nfs-ink); border-color: var(--nfs-border); border-radius: 12px; }
+.nfs-admin :where(button,input,select,textarea):disabled { cursor: not-allowed; opacity: .65; }
+@media (max-width: 600px) {
+  .nfs-admin { padding: 1rem; }
+  .nfs-editor-tabs { scroll-margin-block-start: 8rem; }
+  .nfs-editor-tabs [role=tab] { flex: 1 1 8rem; }
+  .nfs-admin-filters > label { flex: 1 1 100%; }
+}
+@media (forced-colors: active) {
+  .nfs-editor-tabs [role=tab][aria-selected=true], .nfs-tree-list button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+.nfs-admin details > summary { color: var(--nfs-ink); background: var(--nfs-surface); border-radius: 6px; padding: .5rem; }

@@ -3837,3 +3837,18 @@ Email notifications and autoresponses expose a shared field picker, optional lab
 Native browser verification uses existing form 4676: selecting HTML, inserting the Email field and full summary, viewing the sandboxed preview, saving and reloading retain the selected format and body. Local screenshot: tests/artifacts/email-composer-1.0.4.png (ignored). The preview is a layout preview with placeholders, not a sample or live submission.
 
 PHP/Joomla: 299 tests pass; JavaScript: 171 tests pass. Tests cover eligible field filtering, cursor insertion, legacy format inference, explicit plain-only sending despite stored HTML, automatic plain alternative and actual Joomla multipart MIME preparation for both action types. Native installation/navigation and deterministic nested archive audits pass. All forty product acceptance steps pass against the exact 1.0.4 package, now including an HTML notification and a plain autoresponse. Mail is captured locally; no external mail delivery is claimed. SHA-256: `eae36b57e0e5bb724115f4e3e09d45c2f3155315c7e12cf05849a1268f57c51a`.
+
+## 2026-11-28 — Nicode Studio visual layer (renamed development package)
+
+Component-scoped administrator brand stylesheet, original local Sora WOFF2 with OFL license, light/dark tokens, controls, tabs, cards, tables, dialogs and focus. Public defaults have low specificity and retain host typography. Native Joomla toolbar/navigation and semantic statuses are retained.
+
+Validation on an isolated Joomla 6.0.0 / MariaDB fixture, without modifying the legacy EasyForms site:
+
+- PHP suite: 299 tests, zero failures; JavaScript suite: 171 tests, zero failures.
+- Native product acceptance: 40 steps, including installation, publication, submission, captured email, files and export. No external email delivery.
+- Native administration HTTP review: 11 sections and five details, toolbar/navigation and import maps.
+- Deterministic package audit checks nested archive membership and source bytes, including font and license.
+- Visual inspection in Edge: editor light/dark and dashboard light, using captured native HTML and actual installed assets. Static visual fixtures omit unrelated authenticated guided-tour/statistics/cpanel requests; they are not evidence of browser save/submission. Screenshots remain in ignored tests/artifacts/brand-editor-light.png and brand-editor-dark.png.
+- Calculated contrast: light body 17.6:1, secondary text 6.09:1, primary button 7.01:1; dark button 7.58:1, secondary text 12.52:1. Control borders exceed 3:1 in both modes.
+
+This targeted review does not claim a new complete accessibility audit, screen-reader session, full mobile browser review, legacy migration acceptance or stable-release certification of the renamed product.

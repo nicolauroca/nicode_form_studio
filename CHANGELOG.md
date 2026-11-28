@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-11-28
+
+- Apply Nicode Studio visual identity to administrator surfaces: locally bundled Sora, light/dark palettes, tables, cards, tabs, controls and visible focus. Preserve native Joomla chrome and semantic states.
+- Provide low-specificity public form defaults that respect customer template styles. Bundle the original Sora font and OFL license.
+
 ## 1.0.4 - 2026-09-28
 
 - Add guided email composition to notifications and autoresponses: insert individual fields, labels or all answers at the cursor.

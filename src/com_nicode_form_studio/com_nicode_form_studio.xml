@@ -21,7 +21,7 @@
     <language tag="en-GB">language/en-GB/com_nicode_form_studio.ini</language>
     <language tag="es-ES">language/es-ES/com_nicode_form_studio.ini</language>
   </languages>
-  <media destination="com_nicode_form_studio" folder="media"><filename>joomla.asset.json</filename><folder>js</folder><folder>css</folder></media>
+  <media destination="com_nicode_form_studio" folder="media"><filename>joomla.asset.json</filename><folder>js</folder><folder>css</folder><folder>fonts</folder></media>
   <administration>
     <menu link="option=com_nicode_form_studio&amp;view=dashboard">COM_NICODE_FORM_STUDIO</menu>
     <submenu>

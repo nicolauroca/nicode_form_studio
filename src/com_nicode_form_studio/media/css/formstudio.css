@@ -31,3 +31,13 @@
 }
 .nfs-preview-page { font-family: system-ui, sans-serif; padding: 1rem; line-height: 1.5; }
 .nfs-preview-page h1 { font-size: 1.5rem; margin-block: 0 1rem; }
+
+/* Product spacing and affordances; host template classes and customer CSS win. */
+:where(.nfs-form) :where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) { padding: .625rem .75rem; border: 1px solid var(--nfs-control-border, #817687); border-radius: 6px; }
+:where(.nfs-form) :where(button) { font: inherit; padding: .625rem 1rem; min-block-size: 2.75rem; border-radius: 6px; }
+:where(.nfs-form) :where(button[type=submit]) { background: var(--nfs-action, #7023df); color: var(--nfs-on-action, #fff); border: 1px solid var(--nfs-action, #7023df); }
+:where(.nfs-form) :where(button[type=submit]:hover) { background: var(--nfs-action-hover, #5216ac); }
+:where(.nfs-form) :where(:focus-visible) { outline: 3px solid var(--nfs-focus, #7023df); outline-offset: 3px; }
+:where(.nfs-form) :where(.nfs-help) { line-height: 1.6; }
+:where(.nfs-form) :where(.nfs-result,.nfs-validation-summary) { border-radius: 8px; }
+[data-bs-theme=dark] :where(.nfs-form), [data-color-scheme=dark] :where(.nfs-form) { --nfs-control-border: #b88cff; --nfs-action: #c495ff; --nfs-action-hover: #ddd0e8; --nfs-on-action: #241034; --nfs-focus: #c495ff; }

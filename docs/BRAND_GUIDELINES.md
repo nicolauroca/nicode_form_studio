@@ -1,6 +1,6 @@
 # Nicode Form Studio — criterio de identidad visual
 
-Referencia adoptada por el propietario el 28 de noviembre de 2026: **Nicode Studio, manual transversal v1.0**, fechado el 27 de noviembre de 2026. Se aplica al trabajo visual futuro de frontend, backend, documentación y materiales propios del producto. Esta incorporación conserva la referencia; no constituye una revisión visual completa de las pantallas existentes ni una nueva versión instalable.
+Referencia adoptada por el propietario el 28 de noviembre de 2026: **Nicode Studio, manual transversal v1.0**, fechado el 27 de noviembre de 2026. Se aplica al trabajo visual futuro de frontend, backend, documentación y materiales propios del producto. La capa visual del paquete de desarrollo aplica esta referencia a las pantallas del componente. La revisión y sus límites se registran en REQUIREMENT_ACCEPTANCE.md; no implica una nueva declaración de versión estable.
 
 ## Fuente canónica
 

@@ -133,7 +133,7 @@ final class DisplayController extends BaseController
         }
         $assets->getRegistry()->addExtensionRegistryFile('com_nicode_form_studio');
         \Nicode\FormStudio\Infrastructure\Joomla\ModuleAssets::register($assets, JPATH_ROOT . '/media/com_nicode_form_studio/js', \Joomla\CMS\Uri\Uri::root() . 'media/com_nicode_form_studio/js');
-        $assets->useScript('com_nicode_form_studio.admin')->useStyle('com_nicode_form_studio.admin');
+        $assets->useScript('com_nicode_form_studio.admin')->useStyle('com_nicode_form_studio.brand');
         if ($name === 'submission') { $data['toolbarReturnParams'] = ['form_id' => $this->input->getInt('form_id')]; }
         \Nicode\Component\FormStudio\Administrator\Service\AdminToolbar::build($name, $data, $this->input->getString('kind', 'email'));
         $view = $this->getView(ucfirst($name), 'html'); $view->data = $data; $view->document = $this->app->getDocument(); $view->display();

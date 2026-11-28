@@ -632,7 +632,7 @@
   "OPS-008": {
     "status": "COMPLETE",
     "implementation": "Stable 1.0.0 package generated under dist, deterministic source/member/nested-package integrity verified, all forty product steps passed against the exact ZIP, and native update/preserve/purge/clean-reinstall passed. User administration and build documentation delivered. Accessibility closed by explicit user acceptance, without claiming an executed screen-reader test.",
-    "evidence": "tests/build-package.php; tests/product-acceptance.php; tests/joomla-lifecycle.php; tests/joomla-purge.php; dist/pkg_nicode_form_studio-1.0.0.zip.sha256; docs/REQUIREMENT_ACCEPTANCE.md"
+    "evidence": "tests/build-package.php; tests/product-acceptance.php; tests/joomla-lifecycle.php; tests/joomla-purge.php; dist/pkg_nicode_easy_forms-1.0.0.zip.sha256; docs/REQUIREMENT_ACCEPTANCE.md"
   },
   "A11Y-001": {
     "status": "COMPLETE",
