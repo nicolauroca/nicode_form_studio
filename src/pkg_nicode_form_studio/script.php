@@ -22,18 +22,23 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
         $t = static fn (string $key): string => $e(\Joomla\CMS\Language\Text::_('COM_NICODE_FORM_STUDIO_INSTALL_' . $key));
         $url = static fn (string $view): string => $e(\Joomla\CMS\Router\Route::_('index.php?option=com_nicode_form_studio&view=' . $view, false));
         $repo = 'https://github.com/nicolauroca/nicode_form_studio';
-        echo '<section class="card my-4" aria-labelledby="nfs-install-title" data-nfs-install-summary><div class="card-header"><h2 id="nfs-install-title" class="mb-0">Nicode Form Studio <span class="badge bg-success">' . $e($version) . '</span></h2></div><div class="card-body">';
+        // Installer output survives Joomla's redirect; keep its stylesheet with the panel.
+        $css = 'media/com_nicode_form_studio/css/install.css';
+        $cssVersion = hash_file('sha256', JPATH_ROOT . '/' . $css);
+        echo '<link rel="stylesheet" href="' . $e(\Joomla\CMS\Uri\Uri::root(true) . '/' . $css . '?' . $cssVersion) . '">';
+
+        echo '<section class="nfs-install" aria-labelledby="nfs-install-title" data-nfs-install-summary><div class="nfs-install-header"><h2 id="nfs-install-title" class="mb-0">Nicode Form Studio <span class="nfs-install-version">' . $e($version) . '</span></h2></div><div class="nfs-install-body">';
         echo '<p class="lead">' . $t($type === 'update' ? 'UPDATED' : 'READY') . '</p><p>' . $t('INTRO') . '</p>';
-        echo '<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="' . $url('dashboard') . '"><span class="icon-home" aria-hidden="true"></span> ' . $t('OPEN') . '</a><a class="btn btn-outline-primary" href="' . $url('health') . '">' . $t('HEALTH') . '</a></div>';
-        echo '<div class="row g-4"><div class="col-lg-6"><h3>' . $t('NEXT') . '</h3><ol>';
+        echo '<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="' . $url('dashboard') . '"><span class="icon-home" aria-hidden="true"></span> ' . $t('OPEN') . '</a><a class="btn btn-secondary" href="' . $url('health') . '">' . $t('HEALTH') . '</a></div>';
+        echo '<div class="nfs-install-grid"><div class="nfs-install-column"><h3>' . $t('NEXT') . '</h3><ol>';
         foreach (['STEP_CONFIG', 'STEP_FORM', 'STEP_PUBLISH', 'STEP_JOBS'] as $step) { echo '<li class="mb-2">' . $t($step) . '</li>'; }
-        echo '</ol><p>' . $t('DATA') . '</p></div><div class="col-lg-6"><h3>' . $t('CONTENTS') . '</h3><ul>';
+        echo '</ol><p>' . $t('DATA') . '</p></div><div class="nfs-install-column"><h3>' . $t('CONTENTS') . '</h3><ul>';
         foreach (['COMPONENT', 'LIBRARY', 'MODULE', 'TASK', 'GUARD'] as $item) { echo '<li>' . $t($item) . '</li>'; }
         echo '</ul><h3>' . $t('DEVELOPERS') . '</h3><p>' . $t('ENVIRONMENT') . '</p><ul>';
         foreach (['ADMIN_GUIDE' => '/blob/main/docs/ADMIN_USER_GUIDE.md', 'DEV_GUIDE' => '/blob/main/docs/DEVELOPER_GUIDE.md', 'CHANGELOG' => '/blob/main/CHANGELOG.md', 'REPOSITORY' => '', 'ISSUES' => '/issues'] as $label => $path) {
             echo '<li><a href="' . $repo . $path . '" target="_blank" rel="noopener noreferrer">' . $t($label) . '</a></li>';
         }
-        echo '</ul></div></div><hr><p class="mb-0 text-muted">Nicode · GPL-2.0-or-later · Joomla 6+ · PHP 8.3+</p></div></section>';
+        echo '</ul></div></div><hr><p class="nfs-install-footer">Nicode Studio · GPL-2.0-or-later · Joomla 6+ · PHP 8.3+</p></div></section>';
         return true;
     }
     public function preflight(string $type, InstallerAdapter $adapter): bool

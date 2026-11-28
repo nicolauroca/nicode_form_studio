@@ -69,6 +69,10 @@ if ($installed['status'] === 303 || $installed['status'] === 302) { $installed =
 file_put_contents($root . '/build/admin-install-result.html', $installed['body']);
 $summary = $xpath($installed['body'])->query('//*[@data-nfs-install-summary]')->item(0);
 if (!$summary instanceof DOMElement || !str_contains($summary->textContent, (string) simplexml_load_file($root . '/src/pkg_nicode_form_studio/pkg_nicode_form_studio.xml')->version) || str_contains($summary->textContent, 'COM_NICODE_')) { throw new RuntimeException('Localized install summary missing.'); }
+$installStyles = $xpath($installed['body'])->query('//link[@rel="stylesheet" and contains(@href,"/media/com_nicode_form_studio/css/install.css?")]');
+if ($installStyles->length !== 1 || !str_contains($summary->getAttribute('class'), 'nfs-install')) { throw new RuntimeException('Branded postflight assets missing after installer redirect.'); }
+$stylePath = $site . '/media/com_nicode_form_studio/css/install.css';
+if (!str_ends_with($installStyles->item(0)->getAttribute('href'), '?' . hash_file('sha256', $stylePath)) || !is_file($site . '/media/com_nicode_form_studio/fonts/Sora-variable.woff2')) { throw new RuntimeException('Stale installation style or missing bundled font.'); }
 echo "Native web install: version, translated postflight summary and documentation links rendered.\n";
 $pdo = new PDO('mysql:host=127.0.0.1;port=13367;dbname=formstudio_joomla;charset=utf8mb4', $config->user, $config->password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $menus = $pdo->query("SELECT link FROM j6_menu WHERE client_id = 1 AND link LIKE 'index.php?option=com_nicode_form_studio%'")->fetchAll(PDO::FETCH_COLUMN);

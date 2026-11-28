@@ -1,0 +1,45 @@
+/* Standalone post-install panel: no component editor or global Joomla styles. */
+@font-face { font-family: "Nicode Sora"; src: url("../fonts/Sora-variable.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+.nfs-install {
+  --nfs-install-paper: #fff; --nfs-install-surface: #f5f3f8;
+  --nfs-install-ink: #201429; --nfs-install-muted: #62586b;
+  --nfs-install-line: #e1dce7; --nfs-install-border: #817687;
+  --nfs-install-action: #7023df; --nfs-install-hover: #5216ac; --nfs-install-on-action: #fff;
+  font-family: "Nicode Sora", Arial, Helvetica, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.6;
+  color: var(--nfs-install-ink); background: var(--nfs-install-paper);
+  border: 1px solid var(--nfs-install-line); border-radius: 12px; margin-block: 1.5rem;
+  min-inline-size: 0; overflow-wrap: anywhere; color-scheme: light;
+}
+[data-bs-theme="dark"] .nfs-install, [data-color-scheme="dark"] .nfs-install {
+  --nfs-install-paper: #1c0d29; --nfs-install-surface: #241034;
+  --nfs-install-ink: #fff; --nfs-install-muted: #ddd0e8;
+  --nfs-install-line: #62586b; --nfs-install-border: #b88cff;
+  --nfs-install-action: #c495ff; --nfs-install-hover: #ddd0e8; --nfs-install-on-action: #241034;
+  color-scheme: dark;
+}
+.nfs-install .nfs-install-header { background: var(--nfs-install-surface); border-block-start: 4px solid var(--nfs-install-action); border-block-end: 1px solid var(--nfs-install-line); border-radius: 12px 12px 0 0; padding: clamp(1rem, 3vw, 1.5rem); }
+.nfs-install .nfs-install-body { padding: clamp(1rem, 3vw, 1.5rem); }
+.nfs-install h2, .nfs-install h3 { font-family: inherit; font-weight: 600; color: var(--nfs-install-ink); line-height: 1.3; }
+.nfs-install h2 { font-size: clamp(1.5rem, 3vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.nfs-install h3 { font-size: 1.25rem; margin-block: 0 1rem; }
+.nfs-install ul + h3 { margin-block-start: 1.5rem; }
+.nfs-install .nfs-install-version { border: 1px solid var(--nfs-install-border); border-radius: 6px; font-size: .875rem; padding: .25rem .5rem; font-weight: 500; }
+.nfs-install .lead { font-size: 1.125rem; font-weight: 600; }
+.nfs-install p { max-inline-size: 85ch; }
+.nfs-install .nfs-install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem; }
+.nfs-install .nfs-install-column { min-inline-size: 0; }
+.nfs-install li { margin-block-end: .5rem; }
+.nfs-install li::marker { color: var(--nfs-install-action); font-weight: 600; }
+.nfs-install a:not(.btn) { color: var(--nfs-install-action); text-decoration: underline; text-underline-offset: .2em; }
+.nfs-install a:not(.btn):hover { color: var(--nfs-install-hover); }
+.nfs-install .btn { font: inherit; font-weight: 500; border-radius: 6px; padding: .625rem 1rem; min-block-size: 2.75rem; white-space: normal; }
+.nfs-install .btn.btn-primary { background: var(--nfs-install-action); border-color: var(--nfs-install-action); color: var(--nfs-install-on-action); }
+.nfs-install .btn.btn-primary:hover { background: var(--nfs-install-hover); border-color: var(--nfs-install-hover); color: var(--nfs-install-on-action); }
+.nfs-install .btn.btn-secondary { background: var(--nfs-install-paper); border-color: var(--nfs-install-border); color: var(--nfs-install-ink); }
+.nfs-install .btn.btn-secondary:hover { background: var(--nfs-install-surface); color: var(--nfs-install-ink); }
+.nfs-install :focus-visible { outline: 3px solid var(--nfs-install-action); outline-offset: 3px; }
+.nfs-install hr { border-color: var(--nfs-install-line); opacity: 1; margin-block: 1.5rem; }
+.nfs-install .nfs-install-footer { font-size: .875rem; color: var(--nfs-install-muted); margin: 0; }
+
+/* Neutralize only the installer alert containing our own panel. */
+.alert.alert-info:has(> .nfs-install) { background: transparent; border: 0; padding: 0; }

@@ -3860,3 +3860,7 @@ Replaced the Go to dropdown with four native top-level links (Dashboard, Forms, 
 ### Fresh installation after EasyForms uninstall
 
 Retained tables with the old nicode_easyforms_ prefix no longer block fresh installation; remaining component/library directories still block with an explicit diagnostic. Tested the rebuilt package in the isolated Joomla fixture with a uniquely named synthetic legacy table containing a sentinel row: all forty product acceptance steps passed and the sentinel remained intact. Only the synthetic test table was removed afterwards. No legacy data migration is claimed.
+
+### Branded postflight panel
+
+The native web installer returns a scoped Nicode Studio panel and a content-versioned standalone stylesheet that survives its redirect, with the locally bundled Sora font. Native integration checks validate the panel, stylesheet version and font presence. Dark-mode visual review used the actual captured installer HTML and installed assets, omitting unrelated guided-tour/statistics requests from the static fixture. Fixed inherited Joomla alert/link styles after visual review. Light-mode tokens and responsive grid are implemented; no separate manual light/mobile review is claimed here.
