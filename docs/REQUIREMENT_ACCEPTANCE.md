@@ -3852,3 +3852,7 @@ Validation on an isolated Joomla 6.0.0 / MariaDB fixture, without modifying the 
 - Calculated contrast: light body 17.6:1, secondary text 6.09:1, primary button 7.01:1; dark button 7.58:1, secondary text 12.52:1. Control borders exceed 3:1 in both modes.
 
 This targeted review does not claim a new complete accessibility audit, screen-reader session, full mobile browser review, legacy migration acceptance or stable-release certification of the renamed product.
+
+### Direct administrator navigation
+
+Replaced the Go to dropdown with four native top-level links (Dashboard, Forms, Submissions, Jobs), current-section indication and permission-filtered secondary Tools. Existing Back, editor actions and unsaved-change protection remain. The isolated native HTTP navigation suite verifies direct links outside dropdown menus, destinations and current-section attributes across eleven sections, plus five detail views. The final development package passes the forty-step product scenario and native web installation. This check does not claim a new manual viewport review.

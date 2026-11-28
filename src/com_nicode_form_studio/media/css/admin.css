@@ -63,8 +63,8 @@ body.com_nicode_form_studio .container-main { min-width: 0; }
 .nfs-dashboard-metrics > div { border: 1px solid #8b9299; border-radius: .4rem; padding: 1rem; }
 .nfs-dashboard-metrics dt { font-size: 1rem; font-weight: 500; }
 .nfs-dashboard-metrics dd { margin: .4rem 0 0; font-size: 1.7rem; font-variant-numeric: tabular-nums; font-weight: 700; }
-/* Native navigation needs room for both its label and dropdown indicator. */
-#toolbar-nfs-navigation > button { min-inline-size: 9.5rem; padding-inline: 1.25rem; white-space: nowrap; }
+/* Keep native navigation labels readable; Joomla handles toolbar wrapping. */
+#toolbar-nfs-tools > button { min-inline-size: 9.5rem; padding-inline: 1.25rem; white-space: nowrap; }
 .nfs-editor-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-block: 1rem; padding: .35rem; border: 1px solid var(--nfs-border); border-radius: .4rem; scroll-margin-block-start: 10rem; }
 .nfs-editor-tabs [role=tab] { border: 0; border-radius: .25rem; padding: .65rem .9rem; background: transparent; color: inherit; font: inherit; font-weight: 600; }
 .nfs-editor-tabs [role=tab]:hover { background: var(--template-bg-light, #e9ecef); color: var(--template-text-dark, #212529); }

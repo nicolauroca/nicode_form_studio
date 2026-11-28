@@ -22,8 +22,13 @@ $request('', $hidden + ['username' => $credentials['username'], 'passwd' => $cre
 $views = ['dashboard', 'forms', 'submissions', 'jobs', 'health', 'logs', 'audit', 'resources', 'templates', 'datasources', 'purge'];
 foreach ($views as $view) {
     $page = $request('?option=com_nicode_form_studio&view=' . $view); $dom = $xpath($page['body']);
-    if ($page['status'] !== 200 || $dom->query('//*[@id="toolbar-nfs-navigation"]')->length !== 1 || ($view !== 'dashboard' && $dom->query('//*[@id="toolbar-nfs-back"]')->length !== 1)) {
+    if ($page['status'] !== 200 || $dom->query('//*[@id="toolbar-nfs-navigation"]')->length !== 0 || ($view !== 'dashboard' && $dom->query('//*[@id="toolbar-nfs-back"]')->length !== 1)) {
         file_put_contents($root . '/build/admin-navigation-error.html', $page['body']); throw new RuntimeException('Native toolbar unavailable: ' . $view . ' HTTP ' . $page['status']);
+    }
+    foreach (['dashboard', 'forms', 'submissions', 'jobs'] as $destination) {
+        $direct = $dom->query('//a[@id="toolbar-nfs-' . $destination . '"][ not(ancestor::*[contains(concat(" ", normalize-space(@class), " "), " dropdown-menu ")])]');
+        if ($direct->length !== 1 || !str_contains($direct->item(0)->getAttribute('href'), 'view=' . $destination)) { throw new RuntimeException('Direct navigation missing: ' . $view . '/' . $destination); }
+        if ($view === $destination && $direct->item(0)->getAttribute('aria-current') !== 'location') { throw new RuntimeException('Current section missing: ' . $view); }
     }
     file_put_contents($root . '/build/admin-navigation-' . $view . '.html', $page['body']);
 }

@@ -41,8 +41,13 @@ final class AdminToolbar
             $parent = ['editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources'][$view] ?? 'dashboard';
             self::link($toolbar, 'back', 'COM_NICODE_FORM_STUDIO_TOOLBAR_BACK', $parent, 'arrow-left', $data['toolbarReturnParams'] ?? []);
         }
-        $navigation = $toolbar->dropdownButton('nfs-navigation', 'COM_NICODE_FORM_STUDIO_TOOLBAR_NAVIGATION')->icon('icon-compass')->buttonClass('btn btn-primary')->toggleSplit(false)->getChildToolbar();
-        foreach (['dashboard', 'forms', 'submissions', 'jobs'] as $destination) { self::link($navigation, $destination, 'COM_NICODE_FORM_STUDIO_' . $labels[$destination], $destination); }
+        $section = ['editor' => 'forms', 'submission' => 'submissions'][$view] ?? $view;
+        foreach (['dashboard' => 'home', 'forms' => 'file-alt', 'submissions' => 'inbox', 'jobs' => 'tasks'] as $destination => $icon) {
+            self::link($toolbar, $destination, 'COM_NICODE_FORM_STUDIO_' . $labels[$destination], $destination, $icon, [], $section === $destination);
+        }
+        $navigation = ($data['canResources'] || $data['canDiagnose'] || $data['canPurge'])
+            ? $toolbar->dropdownButton('nfs-tools', 'COM_NICODE_FORM_STUDIO_TOOLBAR_TOOLS')->icon('icon-tools')->buttonClass('btn btn-primary')->toggleSplit(false)->getChildToolbar()
+            : null;
         if ($data['canResources']) {
             foreach (['resources', 'datasources'] as $destination) { self::link($navigation, $destination, 'COM_NICODE_FORM_STUDIO_' . $labels[$destination], $destination); }
             self::link($navigation, 'email-templates', 'COM_NICODE_FORM_STUDIO_EMAIL_TEMPLATES', 'templates', 'envelope', ['kind' => 'email']);
@@ -53,9 +58,9 @@ final class AdminToolbar
         if ($data['canConfigure']) { ToolbarHelper::preferences('com_nicode_form_studio'); }
         $toolbar->linkButton('nfs-help', 'JHELP')->buttonClass('btn btn-info button-help')->url('https://github.com/nicolauroca/nicode_form_studio/blob/main/docs/ADMIN_USER_GUIDE.md')->target('_blank')->attributes(['rel' => 'noopener noreferrer'])->icon('icon-question-circle');
     }
-    private static function link(Toolbar $toolbar, string $name, string $label, string $view, string $icon = 'chevron-right', array $params = []): void
+    private static function link(Toolbar $toolbar, string $name, string $label, string $view, string $icon = 'chevron-right', array $params = [], bool $current = false): void
     {
-        $toolbar->linkButton('nfs-' . $name, $label)->buttonClass('btn btn-primary')->url(Route::_('index.php?' . http_build_query(['option' => 'com_nicode_form_studio', 'view' => $view] + $params), false))->icon('icon-' . $icon);
+        $toolbar->linkButton('nfs-' . $name, $label)->buttonClass('btn btn-primary' . ($current ? ' active' : ''))->attributes($current ? ['aria-current' => 'location'] : [])->url(Route::_('index.php?' . http_build_query(['option' => 'com_nicode_form_studio', 'view' => $view] + $params), false))->icon('icon-' . $icon);
     }
     private static function command(Toolbar $toolbar, string $command, string $label, string $icon, string $class = 'btn btn-primary'): void
     {
