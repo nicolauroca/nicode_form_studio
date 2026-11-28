@@ -3864,3 +3864,7 @@ Retained tables with the old nicode_easyforms_ prefix no longer block fresh inst
 ### Branded postflight panel
 
 The native web installer returns a scoped Nicode Studio panel and a content-versioned standalone stylesheet that survives its redirect, with the locally bundled Sora font. Native integration checks validate the panel, stylesheet version and font presence. Dark-mode visual review used the actual captured installer HTML and installed assets, omitting unrelated guided-tour/statistics requests from the static fixture. Fixed inherited Joomla alert/link styles after visual review. Light-mode tokens and responsive grid are implemented; no separate manual light/mobile review is claimed here.
+
+### Stable administrator information architecture
+
+Five fixed ordered sections (Home, Forms, Responses, Resources, System) render in their own first toolbar row. Contextual actions remain native beneath it. Resources and System provide descriptive destinations with permission-filtered content; permanent removal is under advanced maintenance. Joomla submenu matches the same five sections. Native integration verifies identical ordered navigation across eleven existing sections, two hubs and five detail views, including current parent section. Forty-step product acceptance passes. Visual review of captured native Resources and editor HTML with installed assets confirms fixed navigation above contextual actions in dark mode; unrelated authenticated background requests are omitted from static visual fixtures.

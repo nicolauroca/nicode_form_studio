@@ -25,12 +25,14 @@ foreach ($views as $view) {
     if ($page['status'] !== 200 || $dom->query('//*[@id="toolbar-nfs-navigation"]')->length !== 0 || ($view !== 'dashboard' && $dom->query('//*[@id="toolbar-nfs-back"]')->length !== 1)) {
         file_put_contents($root . '/build/admin-navigation-error.html', $page['body']); throw new RuntimeException('Native toolbar unavailable: ' . $view . ' HTTP ' . $page['status']);
     }
-    foreach (['dashboard', 'forms', 'submissions', 'jobs'] as $destination) {
-        $direct = $dom->query('//a[@id="toolbar-nfs-' . $destination . '"][ not(ancestor::*[contains(concat(" ", normalize-space(@class), " "), " dropdown-menu ")])]');
-        if ($direct->length !== 1 || !str_contains($direct->item(0)->getAttribute('href'), 'view=' . $destination)) { throw new RuntimeException('Direct navigation missing: ' . $view . '/' . $destination); }
-        if ($view === $destination && $direct->item(0)->getAttribute('aria-current') !== 'location') { throw new RuntimeException('Current section missing: ' . $view); }
-    }
+    $sections = []; foreach ($dom->query('//nav[@class="nfs-primary-nav"]/a') as $link) { $sections[] = $link->getAttribute('data-nfs-section'); }
+    if ($sections !== ['dashboard', 'forms', 'submissions', 'resources', 'system'] || $dom->query('//nav[@class="nfs-primary-nav"]/a[@aria-current="location"]')->length !== 1) { throw new RuntimeException('Unstable primary navigation: ' . $view); }
     file_put_contents($root . '/build/admin-navigation-' . $view . '.html', $page['body']);
+}
+foreach (['resources', 'system'] as $kind) {
+    $page = $request('?option=com_nicode_form_studio&view=workspace&kind=' . $kind); $dom = $xpath($page['body']);
+    if ($page['status'] !== 200 || $dom->query('//nav[@class="nfs-primary-nav"]/a')->length !== 5 || $dom->query('//nav/a[@data-nfs-section="' . $kind . '" and @aria-current="location"]')->length !== 1 || $dom->query('//div[@class="nfs-hub-grid"]//article')->length < 4) { throw new RuntimeException('Workspace unavailable: ' . $kind); }
+    file_put_contents($root . '/build/admin-navigation-workspace-' . $kind . '.html', $page['body']);
 }
 // Follow actual detail links rather than hard-coding fixture identities.
 foreach (['forms' => 'editor', 'resources' => 'optionset', 'templates' => 'emailtemplate', 'datasources' => 'datasource', 'submissions' => 'submission'] as $listing => $detail) {
@@ -40,6 +42,9 @@ foreach (['forms' => 'editor', 'resources' => 'optionset', 'templates' => 'email
     $query = parse_url($link->getAttribute('href'), PHP_URL_QUERY);
     $page = $request('?' . $query); $dom = $xpath($page['body']);
     if ($page['status'] !== 200 || $dom->query('//*[@id="toolbar-nfs-back"]')->length !== 1) { throw new RuntimeException('Detail Back unavailable: ' . $detail); }
+    $sections = []; foreach ($dom->query('//nav[@class="nfs-primary-nav"]/a') as $item) { $sections[] = $item->getAttribute('data-nfs-section'); }
+    $parentSection = $detail === 'editor' ? 'forms' : ($detail === 'submission' ? 'submissions' : 'resources');
+    if ($sections !== ['dashboard', 'forms', 'submissions', 'resources', 'system'] || $dom->query('//nav/a[@data-nfs-section="' . $parentSection . '" and @aria-current="location"]')->length !== 1) { throw new RuntimeException('Detail navigation changed: ' . $detail); }
     if ($detail === 'editor' && $dom->query('//*[@id="toolbar"]//button[@data-nfs-command="save"]')->length !== 1) { throw new RuntimeException('Native editor save missing.'); }
     if ($detail === 'editor') {
         $imports = [];
@@ -76,5 +81,5 @@ if (!str_ends_with($installStyles->item(0)->getAttribute('href'), '?' . hash_fil
 echo "Native web install: version, translated postflight summary and documentation links rendered.\n";
 $pdo = new PDO('mysql:host=127.0.0.1;port=13367;dbname=formstudio_joomla;charset=utf8mb4', $config->user, $config->password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $menus = $pdo->query("SELECT link FROM j6_menu WHERE client_id = 1 AND link LIKE 'index.php?option=com_nicode_form_studio%'")->fetchAll(PDO::FETCH_COLUMN);
-foreach (['dashboard', 'forms', 'submissions', 'resources', 'health', 'audit'] as $view) { if (!in_array('index.php?option=com_nicode_form_studio&view=' . $view, $menus, true)) { throw new RuntimeException('Native submenu missing: ' . $view); } }
+foreach (['dashboard', 'forms', 'submissions', 'workspace&kind=resources', 'workspace&kind=system'] as $view) { if (!in_array('index.php?option=com_nicode_form_studio&view=' . $view, $menus, true)) { throw new RuntimeException('Native submenu missing: ' . $view); } }
 echo 'Native administrator: ' . count($views) . " sections with Joomla toolbar, deterministic Back and installed submenu verified.\n";

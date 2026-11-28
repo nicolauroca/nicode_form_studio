@@ -96,3 +96,18 @@
 }
 
 .nfs-admin details > summary { color: var(--nfs-ink); background: var(--nfs-surface); border-radius: 6px; padding: .5rem; }
+
+/* Fixed section row in the native toolbar; contextual actions wrap below it. */
+#toolbar:has(.nfs-primary-nav) { flex-wrap: wrap; }
+#toolbar .nfs-primary-nav { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: .25rem; padding-block: .25rem .75rem; border-block-end: 1px solid var(--border-color, #817687); margin-block-end: .25rem; font-family: "Nicode Sora", Arial, sans-serif; }
+#toolbar .nfs-primary-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .875rem; border-radius: 6px; color: var(--template-text-dark, #201429); text-decoration: none; font-weight: 500; }
+#toolbar .nfs-primary-nav a:hover { text-decoration: underline; }
+#toolbar .nfs-primary-nav a[aria-current] { color: #fff; background: #7023df; }
+#toolbar .nfs-primary-nav a:focus-visible { outline: 3px solid #7023df; outline-offset: 2px; }
+[data-bs-theme=dark] #toolbar .nfs-primary-nav a, [data-color-scheme=dark] #toolbar .nfs-primary-nav a { color: #fff; }
+[data-bs-theme=dark] #toolbar .nfs-primary-nav a[aria-current], [data-color-scheme=dark] #toolbar .nfs-primary-nav a[aria-current] { background: #c495ff; color: #241034; }
+[data-bs-theme=dark] #toolbar .nfs-primary-nav a:focus-visible, [data-color-scheme=dark] #toolbar .nfs-primary-nav a:focus-visible { outline-color: #c495ff; }
+.nfs-hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-block: 1.5rem; }
+.nfs-hub-grid article { padding: 1.25rem; border: 1px solid var(--nfs-line); border-radius: 8px; }
+.nfs-hub-grid h2 { font-size: 1.25rem; margin-block: 0 .75rem; }
+.nfs-hub-grid p { margin: 0; }

@@ -22,7 +22,9 @@ La entrega 1.0.4 está en `dist/pkg_nicode_easy_forms-1.0.4.zip`; consulte
 
 El resumen del instalador muestra la versión, el contenido del paquete, los próximos pasos y enlaces a documentación y soporte.
 
-Abra **Componentes → Nicode Form Studio** y sus opciones. El submenú de Joomla permite acceder directamente a Formularios, Respuestas, Trabajos, recursos y diagnóstico. Todas las pantallas ofrecen la barra de herramientas nativa: **Volver**, accesos directos a **Panel**, **Formularios**, **Respuestas** y **Trabajos**, **Ayuda** y, según sus permisos, **Opciones**. La sección actual aparece marcada. **Herramientas** agrupa recursos, plantillas y diagnóstico según sus permisos. En el editor, **Guardar borrador**, **Compilar y publicar**, **Vista previa** y **Más acciones** están en esa barra. Volver desde un detalle conduce a su listado; los cambios pendientes mantienen el aviso de salida. Configure directorios
+Abra **Componentes → Nicode Form Studio**. La navegación principal mantiene siempre cinco secciones en el mismo orden: **Inicio**, **Formularios**, **Respuestas**, **Recursos** y **Sistema**. La misma organización aparece en el submenú lateral de Joomla. La sección actual permanece marcada al abrir sus detalles. Recursos guía hacia plantillas, listas de opciones y fuentes de datos; Sistema reúne trabajos, diagnóstico y mantenimiento avanzado. Los destinos internos respetan los permisos y explican qué permiten hacer.
+
+La fila inferior de la barra nativa contiene las acciones de la pantalla: **Volver**, **Ayuda**, **Opciones** y, en el editor, **Guardar borrador**, **Compilar y publicar**, **Vista previa** y **Más acciones**. Estas acciones cambian con el contexto sin desplazar ni mezclar las secciones del menú. Volver desde un detalle conduce a su listado y desde una herramienta a su sección; los cambios pendientes mantienen el aviso de salida. Configure directorios
 privados de archivos y exportaciones fuera del directorio público de Joomla,
 permisos de acceso, persistencia predeterminada y límites de recursos. Configure
 el correo y, si lo necesita, un proveedor CAPTCHA en Joomla. **Diagnóstico**

@@ -20,14 +20,17 @@ final class DisplayController extends BaseController
         $actor = (int) ($this->app->getIdentity()?->id ?? 0);
         $authorization = $runtime->get(Authorization::class); $authorization->assert($actor, null, 'core.manage');
         $name = $this->input->getCmd('view', 'dashboard');
-        if (!in_array($name, ['dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { throw new \RuntimeException('View not found.', 404); }
+        if (!in_array($name, ['workspace', 'dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { throw new \RuntimeException('View not found.', 404); }
         $data = ['csrf' => $this->app->getFormToken(), 'canCreate' => $authorization->allows($actor, null, 'core.create') && $authorization->allows($actor, null, 'formstudio.forms.manage')];
         $data['canConfigure'] = $authorization->allows($actor, null, 'core.admin') || $authorization->allows($actor, null, 'core.options');
         $data['canPurge'] = $authorization->allows($actor, null, 'core.admin');
         $data['canDiagnose'] = $authorization->allows($actor, null, 'formstudio.logs.view');
         $data['canResources'] = $authorization->allows($actor, null, 'formstudio.resources.manage') || $authorization->allows($actor, null, 'formstudio.forms.manage');
         $data['canResourceEdit'] = $authorization->allows($actor, null, 'formstudio.resources.manage');
-        if ($name === 'dashboard') {
+        if ($name === 'workspace') {
+            $data['kind'] = $this->input->getString('kind', 'resources');
+            if (!in_array($data['kind'], ['resources', 'system'], true)) { throw new \InvalidArgumentException('Unknown workspace.'); }
+        } elseif ($name === 'dashboard') {
             $data['dashboard'] = $runtime->get(\Nicode\FormStudio\Application\OperationsDashboard::class)->report($actor);
         } elseif ($name === 'purge') {
             $data += $runtime->get(\Nicode\FormStudio\Application\PackagePurge::class)->review($actor);

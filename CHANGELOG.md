@@ -2,6 +2,8 @@
 
 ## Unreleased — 2026-11-28
 
+- Separate fixed five-section navigation from contextual native toolbar actions. Add guided Resources/System hubs and align the Joomla submenu; keep section highlighting through detail views.
+
 - Brand the post-install/update panel with local Sora, scoped light/dark palettes, responsive columns and accessible action contrast; keep the stylesheet across the installer redirect.
 
 - Allow a fresh Form Studio installation after EasyForms is uninstalled even when its old tables remain; identify remaining component/library code explicitly. Legacy data is not imported or deleted.

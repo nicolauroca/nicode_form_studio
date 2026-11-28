@@ -12,9 +12,10 @@ final class AdminToolbar
 {
     public static function build(string $view, array $data, string $kind = 'email'): void
     {
-        $labels = ['dashboard' => 'DASH_TITLE', 'forms' => 'FORMS', 'editor' => 'EDIT_FORM', 'submissions' => 'SUBMISSIONS', 'submission' => 'SUBMISSIONS', 'jobs' => 'JOBS', 'health' => 'HEALTH', 'logs' => 'TECHNICAL_LOG', 'audit' => 'AUDIT', 'resources' => 'OPTION_SETS', 'optionset' => 'OPTION_SETS', 'templates' => $kind === 'form' ? 'FORM_TEMPLATES' : 'EMAIL_TEMPLATES', 'emailtemplate' => 'EMAIL_TEMPLATES', 'datasources' => 'DATA_SOURCES', 'datasource' => 'DATA_SOURCES', 'purge' => 'PURGE_TITLE'];
+        $labels = ['workspace' => ($kind === 'system' ? 'NAV_SYSTEM' : 'NAV_RESOURCES'), 'dashboard' => 'DASH_TITLE', 'forms' => 'FORMS', 'editor' => 'EDIT_FORM', 'submissions' => 'SUBMISSIONS', 'submission' => 'SUBMISSIONS', 'jobs' => 'JOBS', 'health' => 'HEALTH', 'logs' => 'TECHNICAL_LOG', 'audit' => 'AUDIT', 'resources' => 'OPTION_SETS', 'optionset' => 'OPTION_SETS', 'templates' => $kind === 'form' ? 'FORM_TEMPLATES' : 'EMAIL_TEMPLATES', 'emailtemplate' => 'EMAIL_TEMPLATES', 'datasources' => 'DATA_SOURCES', 'datasource' => 'DATA_SOURCES', 'purge' => 'PURGE_TITLE'];
         ToolbarHelper::title('Nicode Form Studio: ' . Text::_('COM_NICODE_FORM_STUDIO_' . $labels[$view]), 'file-alt');
         $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar->customButton('nfs-navigation')->html(AdminNavigation::render($view, $kind));
         if ($view === 'forms' && $data['canCreate']) {
             self::action($toolbar, 'new', 'COM_NICODE_FORM_STUDIO_NEW', 'plus', ['data-nfs-reveal' => '[data-nfs-create]'], 'btn btn-success button-new');
             self::action($toolbar, 'import', 'COM_NICODE_FORM_STUDIO_DEFINITION_IMPORT', 'upload', ['data-nfs-transfer' => 'import']);
@@ -38,23 +39,10 @@ final class AdminToolbar
         $editForms = ['optionset' => '[data-nfs-resource-edit]', 'datasource' => '[data-nfs-source-resource] form', 'emailtemplate' => '[data-nfs-email-template] form'];
         if (isset($editForms[$view]) && ($view === 'optionset' ? $data['can_edit'] : $data['canResourceEdit'])) { self::action($toolbar, 'save', 'JSAVE', 'save', ['data-nfs-submit' => $editForms[$view]], 'btn btn-success'); }
         if ($view !== 'dashboard') {
-            $parent = ['editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources'][$view] ?? 'dashboard';
+            $parent = ['editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources', 'resources' => 'workspace', 'datasources' => 'workspace', 'templates' => 'workspace', 'jobs' => 'workspace', 'health' => 'workspace', 'logs' => 'workspace', 'audit' => 'workspace', 'purge' => 'workspace'][$view] ?? 'dashboard';
+            if ($parent === 'workspace') { $data['toolbarReturnParams'] = ['kind' => in_array($view, ['resources', 'datasources', 'templates'], true) ? 'resources' : 'system']; }
             self::link($toolbar, 'back', 'COM_NICODE_FORM_STUDIO_TOOLBAR_BACK', $parent, 'arrow-left', $data['toolbarReturnParams'] ?? []);
         }
-        $section = ['editor' => 'forms', 'submission' => 'submissions'][$view] ?? $view;
-        foreach (['dashboard' => 'home', 'forms' => 'file-alt', 'submissions' => 'inbox', 'jobs' => 'tasks'] as $destination => $icon) {
-            self::link($toolbar, $destination, 'COM_NICODE_FORM_STUDIO_' . $labels[$destination], $destination, $icon, [], $section === $destination);
-        }
-        $navigation = ($data['canResources'] || $data['canDiagnose'] || $data['canPurge'])
-            ? $toolbar->dropdownButton('nfs-tools', 'COM_NICODE_FORM_STUDIO_TOOLBAR_TOOLS')->icon('icon-tools')->buttonClass('btn btn-primary')->toggleSplit(false)->getChildToolbar()
-            : null;
-        if ($data['canResources']) {
-            foreach (['resources', 'datasources'] as $destination) { self::link($navigation, $destination, 'COM_NICODE_FORM_STUDIO_' . $labels[$destination], $destination); }
-            self::link($navigation, 'email-templates', 'COM_NICODE_FORM_STUDIO_EMAIL_TEMPLATES', 'templates', 'envelope', ['kind' => 'email']);
-            self::link($navigation, 'form-templates', 'COM_NICODE_FORM_STUDIO_FORM_TEMPLATES', 'templates', 'file-alt', ['kind' => 'form']);
-        }
-        if ($data['canDiagnose']) { foreach (['health', 'logs', 'audit'] as $destination) { self::link($navigation, $destination, 'COM_NICODE_FORM_STUDIO_' . $labels[$destination], $destination); } }
-        if ($data['canPurge']) { self::link($navigation, 'purge', 'COM_NICODE_FORM_STUDIO_PURGE_TITLE', 'purge', 'trash'); }
         if ($data['canConfigure']) { ToolbarHelper::preferences('com_nicode_form_studio'); }
         $toolbar->linkButton('nfs-help', 'JHELP')->buttonClass('btn btn-info button-help')->url('https://github.com/nicolauroca/nicode_form_studio/blob/main/docs/ADMIN_USER_GUIDE.md')->target('_blank')->attributes(['rel' => 'noopener noreferrer'])->icon('icon-question-circle');
     }
