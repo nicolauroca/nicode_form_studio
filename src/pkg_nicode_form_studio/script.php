@@ -43,14 +43,13 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
             if (is_file($guard)) { require_once $guard; NicodeFormStudioPurgeGuard::check($this->getDatabase()); }
             return true;
         }
-        // A renamed extension is a new Joomla identity, not an in-place upgrade.
-        // Refuse before installing children when legacy code or retained data exists.
-        $legacyTables = $this->getDatabase()->getTableList();
-        $legacyPrefix = $this->getDatabase()->replacePrefix('#__nicode_easyforms_');
-        if (is_dir(JPATH_ADMINISTRATOR . '/components/com_nicode_easy_forms')
-            || is_dir(JPATH_LIBRARIES . '/nicode_easy_forms')
-            || array_filter($legacyTables, static fn (string $table): bool => str_starts_with($table, $legacyPrefix))) {
-            throw new RuntimeException('Nicode Form Studio cannot upgrade an existing Nicode EasyForms installation automatically. Use a separate clean Joomla site; preserve the original site and data until a migration is validated.');
+        // Retained legacy tables belong to the old identity and are not migrated or deleted.
+        // Only legacy code blocks a fresh installation; uninstall the old package first.
+        $legacyCode = [];
+        if (is_dir(JPATH_ADMINISTRATOR . '/components/com_nicode_easy_forms')) { $legacyCode[] = 'com_nicode_easy_forms (component)'; }
+        if (is_dir(JPATH_LIBRARIES . '/nicode_easy_forms')) { $legacyCode[] = 'nicode_easy_forms (library)'; }
+        if ($legacyCode !== []) {
+            throw new RuntimeException('Uninstall the old Nicode EasyForms package and these remaining extensions in System > Manage > Extensions before installing Nicode Form Studio: ' . implode(', ', $legacyCode) . '. Retained EasyForms database tables do not block installation. Form Studio starts with new, empty data; old data is not imported.');
         }
         $guard = JPATH_ADMINISTRATOR . '/components/com_nicode_form_studio/purgeguard.php';
         if (is_file($guard)) {

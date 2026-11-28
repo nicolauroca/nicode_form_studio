@@ -29,7 +29,7 @@ All features remain free under GPL-2.0-or-later. No paid edition is introduced.
 
 This rename changes extension IDs, PHP namespaces, database tables, ACL assets,
 URLs, language keys and browser assets. It is **not an automatic upgrade** from
-Nicode EasyForms. The installer refuses legacy code or retained legacy tables.
+Nicode EasyForms. The installer refuses remaining legacy component/library code. Retained legacy tables do not block a fresh installation and are neither imported nor deleted.
 Keep existing sites and data intact until a separate migration has been validated.
 Historical ZIPs and acceptance records in `dist/` retain their original names and
 bytes; they do not certify the renamed package. See [build instructions](docs/BUILD_AND_RELEASE.md).

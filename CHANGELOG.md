@@ -2,6 +2,8 @@
 
 ## Unreleased — 2026-11-28
 
+- Allow a fresh Form Studio installation after EasyForms is uninstalled even when its old tables remain; identify remaining component/library code explicitly. Legacy data is not imported or deleted.
+
 - Expose Dashboard, Forms, Submissions and Jobs directly in the native toolbar, with current-section indication; group secondary destinations under Tools.
 
 - Apply Nicode Studio visual identity to administrator surfaces: locally bundled Sora, light/dark palettes, tables, cards, tabs, controls and visible focus. Preserve native Joomla chrome and semantic states.

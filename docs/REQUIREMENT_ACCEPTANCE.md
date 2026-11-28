@@ -3856,3 +3856,7 @@ This targeted review does not claim a new complete accessibility audit, screen-r
 ### Direct administrator navigation
 
 Replaced the Go to dropdown with four native top-level links (Dashboard, Forms, Submissions, Jobs), current-section indication and permission-filtered secondary Tools. Existing Back, editor actions and unsaved-change protection remain. The isolated native HTTP navigation suite verifies direct links outside dropdown menus, destinations and current-section attributes across eleven sections, plus five detail views. The final development package passes the forty-step product scenario and native web installation. This check does not claim a new manual viewport review.
+
+### Fresh installation after EasyForms uninstall
+
+Retained tables with the old nicode_easyforms_ prefix no longer block fresh installation; remaining component/library directories still block with an explicit diagnostic. Tested the rebuilt package in the isolated Joomla fixture with a uniquely named synthetic legacy table containing a sentinel row: all forty product acceptance steps passed and the sentinel remained intact. Only the synthetic test table was removed afterwards. No legacy data migration is claimed.

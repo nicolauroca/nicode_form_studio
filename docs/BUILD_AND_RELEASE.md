@@ -9,7 +9,8 @@ not establish acceptance of this renamed product.
 
 Use a clean isolated Joomla site. This is a new extension identity, including its
 tables and ACL assets, not an in-place migration. The package refuses installation
-if legacy component/library files or retained legacy tables are present. Do not
+if legacy component/library files are present. Retained legacy tables are allowed;
+the new extension starts empty and neither imports nor deletes those tables. Do not
 delete an existing installation or its data to bypass this check. A validated
 migration is a separate pending task if existing sites must be upgraded.
 
