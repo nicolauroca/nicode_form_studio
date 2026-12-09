@@ -43,11 +43,11 @@ final class AdminToolbar
             self::link($toolbar, 'back', 'COM_NICODE_FORM_STUDIO_TOOLBAR_BACK', $parent, 'arrow-left', $data['toolbarReturnParams'] ?? []);
         }
         if ($data['canConfigure']) { ToolbarHelper::preferences('com_nicode_form_studio'); }
-        $toolbar->linkButton('nfs-help', 'JHELP')->buttonClass('btn btn-info button-help')->url('https://github.com/nicolauroca/nicode_form_studio/blob/main/docs/ADMIN_USER_GUIDE.md')->target('_blank')->attributes(['rel' => 'noopener noreferrer'])->icon('icon-question-circle');
+        $toolbar->linkButton('nfs-help', 'JHELP')->buttonClass('btn btn-info button-help')->url(AdminHelp::url(AdminHelp::forView($view)))->target('_blank')->attributes(['rel' => 'noopener noreferrer'])->icon('icon-question-circle');
     }
     public static function label(string $view, string $kind = 'email'): string
     {
-        $labels = ['newform' => 'NEW', 'notfound' => 'UNKNOWN_VIEW_TITLE', 'workspace' => ($kind === 'system' ? 'NAV_SYSTEM' : 'NAV_RESOURCES'), 'dashboard' => 'DASH_TITLE', 'forms' => 'FORMS', 'editor' => 'EDIT_FORM', 'submissions' => 'SUBMISSIONS', 'submission' => 'SUBMISSIONS', 'jobs' => 'JOBS', 'health' => 'HEALTH', 'logs' => 'TECHNICAL_LOG', 'audit' => 'AUDIT', 'resources' => 'OPTION_SETS', 'optionset' => 'OPTION_SETS', 'templates' => $kind === 'form' ? 'FORM_TEMPLATES' : 'EMAIL_TEMPLATES', 'emailtemplate' => 'EMAIL_TEMPLATES', 'datasources' => 'DATA_SOURCES', 'datasource' => 'DATA_SOURCES', 'purge' => 'PURGE_TITLE'];
+        $labels = ['help' => 'HELP_TITLE', 'newform' => 'NEW', 'notfound' => 'UNKNOWN_VIEW_TITLE', 'workspace' => ($kind === 'system' ? 'NAV_SYSTEM' : 'NAV_RESOURCES'), 'dashboard' => 'NAV_HOME', 'forms' => 'FORMS', 'editor' => 'EDIT_FORM', 'submissions' => 'SUBMISSIONS', 'submission' => 'SUBMISSIONS', 'jobs' => 'JOBS', 'health' => 'HEALTH', 'logs' => 'TECHNICAL_LOG', 'audit' => 'AUDIT', 'resources' => 'OPTION_SETS', 'optionset' => 'OPTION_SETS', 'templates' => $kind === 'form' ? 'FORM_TEMPLATES' : 'EMAIL_TEMPLATES', 'emailtemplate' => 'EMAIL_TEMPLATES', 'datasources' => 'DATA_SOURCES', 'datasource' => 'DATA_SOURCES', 'purge' => 'PURGE_TITLE'];
         return Text::_('COM_NICODE_FORM_STUDIO_' . ($labels[$view] ?? 'NAV_HOME'));
     }
     private static function link(Toolbar $toolbar, string $name, string $label, string $view, string $icon = 'chevron-right', array $params = [], bool $current = false): void

@@ -8,6 +8,7 @@ $data = $this->data; $filters = $data['filters'];
 ?>
 <section class="nfs-admin" data-csrf="<?= $escape($data['csrf']) ?>">
   <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSIONS') ?></h2>
+  <?php \Nicode\Component\FormStudio\Administrator\Service\AdminHelp::hint('responses', 'HELP_HINT_RESPONSES'); ?>
   <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=forms', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_FORMS') ?></a></p>
   <form method="get" action="index.php" class="nfs-admin-filters" data-nfs-search>

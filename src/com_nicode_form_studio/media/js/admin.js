@@ -1,4 +1,5 @@
 import './admin-shell.js';
+import {updatePublicationHelp} from './publication-help.js';
 import {mountStarterForms} from './starter-forms.js';
 import {mountEditorTabs, revealEditorTarget} from './editor-tabs.js';
 import {actionControls} from './admin-toolbar.js';
@@ -74,7 +75,7 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
     for (const [control] of controls) control.disabled = true;
     try { await operation(); }
     catch (error) { announce(error.message || t('unexpected_error'), true); if (error.diagnostics) diagnostics(error.diagnostics); }
-    finally { for (const [control, disabled] of controls) control.disabled = disabled; busy = false; if (previousFocus?.isConnected && !previousFocus.disabled) previousFocus.focus({preventScroll:true}); }
+    finally { for (const [control, disabled] of controls) control.disabled = disabled; busy = false; if (document.activeElement !== root.querySelector('[data-nfs-publish-next] summary') && previousFocus?.isConnected && !previousFocus.disabled) previousFocus.focus({preventScroll:true}); }
   }
   mountStarterForms(root);
   root.querySelector('[data-nfs-create]')?.addEventListener('submit', event => {
@@ -357,12 +358,12 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
     if (trigger.dataset.nfsCommand === 'publish') {
       if (dirty) await save();
       const comment = root.querySelector('[data-nfs-publish-comment]');
-      const result = await api('publish', {id, revision, comment: comment?.value ?? ''}); revision = result.revision; data.form.published_version_id = result.version_id; data.form.state = 'published'; data.published_names = Object.fromEntries(draft.fields.map(field => [field.uuid, field.name])); renderInspector(); root.querySelector('[data-nfs-form-state]').textContent = t('state_published'); if (comment) comment.value = ''; diagnostics(result.diagnostics || []); announce(t('published')); return;
+      const result = await api('publish', {id, revision, comment: comment?.value ?? ''}); revision = result.revision; data.form.published_version_id = result.version_id; data.form.state = 'published'; data.published_names = Object.fromEntries(draft.fields.map(field => [field.uuid, field.name])); renderInspector(); root.querySelector('[data-nfs-form-state]').textContent = t('state_published'); if (comment) comment.value = ''; diagnostics(result.diagnostics || []); announce(t('published')); updatePublicationHelp(root, true, true); return;
     }
     if (['unpublish', 'archive', 'trash'].includes(trigger.dataset.nfsCommand)) {
       const state = {unpublish:'unpublished', archive:'archived', trash:'trashed'}[trigger.dataset.nfsCommand];
       if (state !== 'unpublished' && !await confirmAction(t(`${state}_form_help`))) return;
-      const result = await api('deactivate', {id, revision, state}); revision = result.revision; data.form.state = state; root.querySelector('[data-nfs-form-state]').textContent = t(`state_${state}`); const deletion = actionControls(root, '[data-nfs-command="delete"]')[0]; if (deletion) deletion.hidden = state !== 'trashed'; announce(t(`state_${state}`)); return;
+      const result = await api('deactivate', {id, revision, state}); revision = result.revision; data.form.state = state; updatePublicationHelp(root, false); root.querySelector('[data-nfs-form-state]').textContent = t(`state_${state}`); const deletion = actionControls(root, '[data-nfs-command="delete"]')[0]; if (deletion) deletion.hidden = state !== 'trashed'; announce(t(`state_${state}`)); return;
     }
     if (trigger.dataset.nfsCommand === 'settings') {
       const settings = {name: draft.name};

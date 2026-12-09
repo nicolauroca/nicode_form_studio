@@ -3877,3 +3877,8 @@ See [NORMATIVE_ADOPTION.md](NORMATIVE_ADOPTION.md) for scope, checklist, verifie
 ## Bundled starter forms — 2026-12-09 development increment
 
 Ten built-in bilingual templates are offered under Forms → New, alongside blank creation and the existing user-template library. They create independent unpublished drafts atomically, preserve configured persistence and use optional explicit notification recipients. Unknown template identifiers and CSRF failures cannot leave partial forms. Alias collisions return a recoverable conflict. Native HTTP creation/reload/preview, simple-contact publication/deactivation, database ACL/rollback and compiler checks pass; details and visual scope are in NORMATIVE_ADOPTION.md. This increment does not implement Joomla account registration and does not declare a stable release.
+
+
+## Optional task guidance — 2026-12-09 development increment
+
+Administrator Home prioritizes common tasks while retaining visible alerts and optional operational detail. Seven bundled bilingual help topics and contextual editor links preserve drafts by opening separately. Confirmed publication reveals placement instructions; reload keeps them compact and deactivation hides them. Native menu/module manager links are permission-gated GET navigation, not creation actions. Native HTTP lifecycle and help tests, PHP/JavaScript regression, package reproducibility and targeted visual checks pass; scope and limits are recorded in NORMATIVE_ADOPTION.md. This does not claim a stable release or external mail delivery.

@@ -1300,3 +1300,16 @@ six expired/fresh receipt cases across none/metadata/full via the installed CLI
 task. It verifies hourly enqueue deduplication and exact preservation of protected
 responses. Its synthetic forms are unpublished and its compact evidence is saved
 as build/native-attempt-cleanup-results.json.
+
+
+## Optional administrator guidance
+
+`tests/joomla-guidance.php` runs against the isolated localhost administrator fixture
+on port 13371. `JOOMLA_TEST_ROOT` and `JOOMLA_TEST_CREDENTIALS` may select the existing
+isolated Form Studio fixture and its ignored credentials file; the script rejects
+other database names/hosts. Install the current development ZIP first. It verifies
+all seven local topics, native navigation, unknown-topic recovery, contextual links,
+and a disposable starter's draft/published/unpublished states. It does not submit
+responses or send external mail. Results go to `build/guidance-acceptance-results.json`.
+The created QA form remains unpublished for inspection. Use the normal fixture
+cleanup workflow; do not point this script at a production site.

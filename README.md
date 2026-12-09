@@ -14,6 +14,8 @@ The runtime provides the capabilities.
 
 ---
 
+User documentation: [task guide (Spanish)](docs/TASK_GUIDE.md) and [administrator reference](docs/ADMIN_USER_GUIDE.md). Bilingual task help is also included in the administrator Help button.
+
 ## Project status
 
 > **1.0.4 — development package · Nicode Studio standard 1.0.0 adopted**

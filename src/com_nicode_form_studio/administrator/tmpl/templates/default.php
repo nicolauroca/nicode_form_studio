@@ -9,6 +9,7 @@ $data = $this->data; $kind = $data['kind'];
 <section class="nfs-admin" data-nfs-templates data-csrf="<?= $escape($data['csrf']) ?>">
   <a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=resources', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_RESOURCES') ?></a>
   <h2 data-nfs-page-title><?= Text::_($kind === 'email' ? 'COM_NICODE_FORM_STUDIO_EMAIL_TEMPLATES' : 'COM_NICODE_FORM_STUDIO_FORM_TEMPLATES') ?></h2>
+  <?php \Nicode\Component\FormStudio\Administrator\Service\AdminHelp::hint('start', 'HELP_HINT_TEMPLATES'); ?>
   <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <nav><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=templates&kind=' . ($kind === 'email' ? 'form' : 'email'), false)) ?>"><?= Text::_($kind === 'email' ? 'COM_NICODE_FORM_STUDIO_FORM_TEMPLATES' : 'COM_NICODE_FORM_STUDIO_EMAIL_TEMPLATES') ?></a></nav>
   <p><?= Text::_($kind === 'email' ? 'COM_NICODE_FORM_STUDIO_EMAIL_TEMPLATE_HELP' : 'COM_NICODE_FORM_STUDIO_FORM_TEMPLATE_HELP') ?></p>

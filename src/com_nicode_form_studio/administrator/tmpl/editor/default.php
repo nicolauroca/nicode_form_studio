@@ -2,6 +2,7 @@
 declare(strict_types=1);
 defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
+use Nicode\Component\FormStudio\Administrator\Service\AdminHelp;
 $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $data = $this->data;
 $tabs = ['fields' => 'COM_NICODE_FORM_STUDIO_TAB_FIELDS', 'logic' => 'COM_NICODE_FORM_STUDIO_LOGIC', 'validation' => 'COM_NICODE_FORM_STUDIO_TAB_VALIDATION', 'actions' => 'COM_NICODE_FORM_STUDIO_ACTIONS', 'privacy' => 'COM_NICODE_FORM_STUDIO_DATA_PRIVACY', 'security' => 'COM_NICODE_FORM_STUDIO_SECURITY', 'confirmation' => 'COM_NICODE_FORM_STUDIO_AFTER_SUBMIT', 'translations' => 'COM_NICODE_FORM_STUDIO_TRANSLATIONS'];
@@ -17,11 +18,12 @@ $panel = static function (string $name, string $attributes = ''): void {
   <p><strong data-nfs-form-state><?= Text::_('COM_NICODE_FORM_STUDIO_STATE_' . strtoupper($data['form']['state'])) ?></strong> · <?= Text::_('COM_NICODE_FORM_STUDIO_ID') ?> <?= (int) $data['form']['id'] ?></p>
   <p role="status" data-nfs-status aria-live="polite"></p>
 
+  <?php require __DIR__ . '/publish-next.php'; ?>
   <section data-nfs-diagnostics hidden aria-live="polite"><h2><?= Text::_('COM_NICODE_FORM_STUDIO_DIAGNOSTICS') ?></h2><ul></ul></section>
   <div class="nfs-editor-tabs" role="tablist" aria-label="<?= $escape(Text::_('COM_NICODE_FORM_STUDIO_EDITOR_SECTIONS')) ?>">
     <?php foreach ($tabs as $name => $label): ?><button type="button" role="tab" id="nfs-tab-<?= $name ?>" data-nfs-tab="<?= $name ?>" aria-controls="nfs-panel-<?= $name ?>" aria-selected="<?= $name === 'fields' ? 'true' : 'false' ?>" tabindex="<?= $name === 'fields' ? '0' : '-1' ?>"><?= Text::_($label) ?></button><?php endforeach ?>
   </div>
-  <?php $panel('fields'); ?>
+  <?php $panel('fields'); AdminHelp::hint('start', 'HELP_HINT_FIELDS'); ?>
   <label><?= Text::_('COM_NICODE_FORM_STUDIO_NAME') ?><input data-nfs-name required maxlength="255" value="<?= $escape($data['draft']['name']) ?>"></label>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_DRAFT_HELP') ?></p>
   <div class="nfs-builder">
@@ -30,18 +32,19 @@ $panel = static function (string $name, string $attributes = ''): void {
     <section aria-labelledby="nfs-inspector-title"><h2 id="nfs-inspector-title"><?= Text::_('COM_NICODE_FORM_STUDIO_PROPERTIES') ?></h2><div data-nfs-inspector></div></section>
   </div>
   </section>
-  <?php $panel('logic', 'data-nfs-logic-panel'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_LOGIC') ?></h2><div data-nfs-logic></div></section>
-  <?php $panel('validation', 'data-nfs-validator-panel'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_CROSS_VALIDATION') ?></h2><div data-nfs-validators></div></section>
-  <?php $panel('actions', 'data-nfs-actions-panel'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_ACTIONS') ?></h2><div data-nfs-actions></div></section>
-  <?php $panel('privacy', ''); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_DATA_PRIVACY') ?></h2><div data-nfs-privacy></div></section>
-  <?php $panel('security', ''); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_SECURITY') ?></h2><div data-nfs-security></div></section>
-  <?php $panel('confirmation', 'data-nfs-conditional-panel'); ?>
+  <?php $panel('logic', 'data-nfs-logic-panel'); AdminHelp::hint('logic', 'HELP_HINT_LOGIC'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_LOGIC') ?></h2><div data-nfs-logic></div></section>
+  <?php $panel('validation', 'data-nfs-validator-panel'); AdminHelp::hint('logic', 'HELP_HINT_VALIDATION'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_CROSS_VALIDATION') ?></h2><div data-nfs-validators></div></section>
+  <?php $panel('actions', 'data-nfs-actions-panel'); AdminHelp::hint('email', 'HELP_HINT_ACTIONS'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_ACTIONS') ?></h2><div data-nfs-actions></div></section>
+  <?php $panel('privacy', ''); AdminHelp::hint('privacy', 'HELP_HINT_PRIVACY'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_DATA_PRIVACY') ?></h2><div data-nfs-privacy></div></section>
+  <?php $panel('security', ''); AdminHelp::hint('troubleshooting', 'HELP_HINT_SECURITY'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_SECURITY') ?></h2><div data-nfs-security></div></section>
+  <?php $panel('confirmation', 'data-nfs-conditional-panel'); AdminHelp::hint('responses', 'HELP_HINT_CONFIRMATION'); ?>
     <h2><?= Text::_('COM_NICODE_FORM_STUDIO_AFTER_SUBMIT') ?></h2><div data-nfs-after-submit></div>
     <h2><?= Text::_('COM_NICODE_FORM_STUDIO_CONDITIONAL_MESSAGES') ?></h2><div data-nfs-conditional-messages></div>
   </section>
-  <?php $panel('translations', ''); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_TRANSLATIONS') ?></h2><div data-nfs-translations></div></section>
+  <?php $panel('translations', ''); AdminHelp::hint('start', 'HELP_HINT_TRANSLATIONS'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_TRANSLATIONS') ?></h2><div data-nfs-translations></div></section>
   <?php if ($data['canSettings'] || $data['canPublish']): $panel('publication'); ?>
   <h2><?= Text::_('COM_NICODE_FORM_STUDIO_PUBLICATION') ?></h2>
+  <?php AdminHelp::hint('publish', 'HELP_HINT_PUBLICATION'); ?>
   <?php if ($data['canPublish']): ?><label><?= Text::_('COM_NICODE_FORM_STUDIO_VERSION_COMMENT') ?><input data-nfs-publish-comment maxlength="4000"></label><?php endif ?>
   <?php if ($data['canSettings']): ?>
     <p><?= Text::_('COM_NICODE_FORM_STUDIO_PUBLICATION_HELP') ?></p>
@@ -63,7 +66,7 @@ $panel = static function (string $name, string $attributes = ''): void {
   <?php endif ?>
 
   <?php $panel('versions', 'data-nfs-versions'); ?><h2><?= Text::_('COM_NICODE_FORM_STUDIO_VERSIONS') ?></h2><button type="button" class="btn btn-secondary" data-nfs-command="history"><?= Text::_('COM_NICODE_FORM_STUDIO_REFRESH') ?></button><div></div></section>
-  <?php $panel('preview', 'data-nfs-preview'); ?>
+  <?php $panel('preview', 'data-nfs-preview'); AdminHelp::hint('publish', 'HELP_HINT_PREVIEW'); ?>
     <h2 class="visually-hidden"><?= Text::_('JGLOBAL_PREVIEW') ?></h2><p><?= Text::_('COM_NICODE_FORM_STUDIO_PREVIEW_HELP') ?></p>
     <p data-nfs-preview-empty><?= Text::_('COM_NICODE_FORM_STUDIO_PREVIEW_EMPTY') ?></p>
     <div class="nfs-preview-tools">

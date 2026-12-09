@@ -20,14 +20,21 @@ final class DisplayController extends BaseController
         $actor = (int) ($this->app->getIdentity()?->id ?? 0);
         $authorization = $runtime->get(Authorization::class); $authorization->assert($actor, null, 'core.manage');
         $name = $this->input->getCmd('view', 'dashboard');
-        if (!in_array($name, ['newform', 'workspace', 'dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { $name = 'notfound'; $this->app->setHeader('status', '404 Not Found', true); }
+        if (!in_array($name, ['help', 'newform', 'workspace', 'dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { $name = 'notfound'; $this->app->setHeader('status', '404 Not Found', true); }
         $data = ['csrf' => $this->app->getFormToken(), 'canCreate' => $authorization->allows($actor, null, 'core.create') && $authorization->allows($actor, null, 'formstudio.forms.manage')];
         $data['canConfigure'] = $authorization->allows($actor, null, 'core.admin') || $authorization->allows($actor, null, 'core.options');
+        $data['canManageMenus'] = $this->app->getIdentity()->authorise('core.manage', 'com_menus');
+        $data['canManageModules'] = $this->app->getIdentity()->authorise('core.manage', 'com_modules');
         $data['canPurge'] = $authorization->allows($actor, null, 'core.admin');
         $data['canDiagnose'] = $authorization->allows($actor, null, 'formstudio.logs.view');
         $data['canResources'] = $authorization->allows($actor, null, 'formstudio.resources.manage') || $authorization->allows($actor, null, 'formstudio.forms.manage');
         $data['canResourceEdit'] = $authorization->allows($actor, null, 'formstudio.resources.manage');
-        if ($name === 'notfound') {
+        if ($name === 'help') {
+            $data['helpTopic'] = $this->input->getCmd('topic', 'start');
+            if (!in_array($data['helpTopic'], \Nicode\Component\FormStudio\Administrator\Service\AdminHelp::TOPICS, true)) {
+                $name = 'notfound'; $this->app->setHeader('status', '404 Not Found', true);
+            } else { $data['guides'] = \Nicode\Component\FormStudio\Administrator\Service\AdminHelp::content($this->app->getLanguage()->getTag()); }
+        } elseif ($name === 'notfound') {
             // Recovery page has no record lookup and performs no writes.
         } elseif ($name === 'newform') {
             $authorization->assert($actor, null, 'core.create');

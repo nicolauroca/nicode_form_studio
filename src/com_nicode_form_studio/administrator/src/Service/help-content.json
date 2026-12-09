@@ -1,0 +1,190 @@
+{
+  "es-ES": {
+    "start": {
+      "title": "Crear tu primer formulario",
+      "intro": "Empieza con una plantilla o en blanco. La guía es opcional: puedes ir directamente a la tarea que necesitas.",
+      "steps": [
+        "En Formularios → Nuevo elige una de las diez bases o En blanco. Revisa sus campos, idioma, nombre y alias. El destinatario de avisos es opcional.",
+        "Pulsa Crear borrador y editar. En Campos, selecciona un elemento de Estructura para ver sus propiedades. Ajusta etiquetas, opciones y campos obligatorios.",
+        "En Acciones configura lo que debe ocurrir al recibir una respuesta. Si no añades una acción de correo, no se enviarán avisos. Revisa también Datos y privacidad.",
+        "Guarda el borrador y abre Vista previa. Comprueba los campos y condiciones en escritorio y móvil; la vista previa no realiza un envío real.",
+        "Compila y publica cuando esté revisado. Después debes mostrarlo mediante un elemento de menú o un módulo. El borrador y la versión publicada son independientes."
+      ],
+      "check": "Debes poder abrir el editor de nuevo y encontrar los campos guardados. Las plantillas no crean cuentas Joomla ni reservan o cobran automáticamente.",
+      "next": "publish"
+    },
+    "publish": {
+      "title": "Mostrar el formulario en tu web",
+      "intro": "Publicar activa una versión del formulario. No crea automáticamente un menú ni coloca un módulo en tu plantilla.",
+      "steps": [
+        "Para una página propia: abre Menús → el menú deseado → Nuevo. En Tipo de elemento selecciona Nicode Form Studio y su formulario. Elige el formulario, título, idioma, acceso y estado; guarda el elemento.",
+        "Para una posición de la plantilla: abre los módulos del sitio → Nuevo → Nicode Form Studio. Elige el formulario, una posición que exista en tu plantilla y las páginas de asignación. Publica el módulo y guarda.",
+        "Para incluirlo dentro de un artículo puedes usar la inserción nativa de módulos de Joomla, si el plugin de carga de módulos está habilitado. Primero crea y configura el módulo; no uses un shortcode propio de otra extensión.",
+        "Abre la página como visitante. Revisa tanto el acceso y calendario del formulario como los del menú o módulo. La sesión de administrador no demuestra que todos los visitantes puedan verlo.",
+        "Realiza un envío con datos ficticios. Es un envío real: puede guardar datos y ejecutar los correos o conexiones configurados. Comprueba el resultado en Respuestas y, si corresponde, en el buzón destinatario."
+      ],
+      "check": "La página pública debe mostrar el formulario correcto. Abrir la versión publicada directamente sirve para comprobarla, pero no sustituye su colocación en la navegación del sitio.",
+      "next": "email"
+    },
+    "email": {
+      "title": "Recibir respuestas por correo",
+      "intro": "Los correos se configuran en Acciones. Guardar o publicar no envía un correo de prueba.",
+      "steps": [
+        "Añade una notificación para destinatarios fijos o una autorespuesta para el visitante. En una autorespuesta selecciona el campo de tipo correo electrónico, no un campo de texto genérico.",
+        "Escribe el asunto y el contenido. Usa los controles de inserción para añadir un campo, su etiqueta o todas las respuestas autorizadas, sin escribir identificadores manualmente.",
+        "Elige texto plano o HTML y revisa la vista previa. En HTML conserva una alternativa de texto útil. Los adjuntos se seleccionan expresamente y requieren almacenamiento configurado.",
+        "Revisa qué campos permiten incluir sus datos en correos. Los campos sensibles se excluyen por defecto y las contraseñas no se incluyen. No uses la dirección del visitante como remitente del sitio; usa el campo de respuesta cuando corresponda.",
+        "Comprueba el correo de Joomla y publica los cambios. Haz un envío real con datos ficticios y comprueba la acción y el buzón. Una entrega aceptada por el servidor no garantiza llegada a la bandeja de entrada."
+      ],
+      "check": "Una notificación necesita destinatario. Una autorespuesta necesita un campo de correo válido. Si falta un mensaje, consulta la guía de resolución antes de repetir envíos.",
+      "next": "troubleshooting"
+    },
+    "logic": {
+      "title": "Añadir condiciones sin perderte",
+      "intro": "Lógica cambia el comportamiento de los campos; Validación comprueba si las respuestas son válidas.",
+      "steps": [
+        "Empieza por crear los campos y sus opciones. Usa nombres y etiquetas que te permitan reconocerlos al configurar condiciones.",
+        "En Lógica elige el campo de origen, una condición y un efecto. Por ejemplo: si Canal de contacto es Teléfono, hacer obligatorio el campo Teléfono.",
+        "Usa Validación para comparar campos, como confirmar un correo. Hacer obligatorio un campo y comparar dos respuestas son operaciones diferentes.",
+        "En Vista previa prueba ambos caminos: cuando se cumple la condición y cuando deja de cumplirse. Revisa también campos ocultos, pasos y grupos repetibles si los utilizas.",
+        "Guarda y publica. Si aparece un diagnóstico, utiliza su enlace para llegar al campo o regla y corregirlo; una publicación fallida conserva la versión activa anterior."
+      ],
+      "check": "El visitante debe poder terminar cada recorrido previsto. La validación también se ejecuta en el servidor, no solo en el navegador.",
+      "next": "publish"
+    },
+    "privacy": {
+      "title": "Elegir qué datos guardar",
+      "intro": "La persistencia, los campos sensibles y la conservación son decisiones distintas. Revísalas antes de aceptar respuestas reales.",
+      "steps": [
+        "En Datos y privacidad elige persistencia completa, solo metadatos o ninguna. Las plantillas respetan el valor predeterminado del componente; no lo cambian por ti.",
+        "Con persistencia completa puedes consultar los valores guardados. Con solo metadatos o ninguna, los valores no conservados no se pueden recuperar después para exportarlos o repetir acciones.",
+        "Marca los campos sensibles y decide explícitamente si pueden aparecer en correos, exportaciones e índices. Recoge únicamente los datos necesarios para la tarea.",
+        "Si admites archivos, configura almacenamiento privado fuera de la raíz pública y límites de tipo, tamaño y cantidad. Configura también el directorio privado de exportaciones cuando lo uses.",
+        "Define los permisos y la conservación apropiados. Ajusta tus textos informativos a tu caso real: añadir una casilla de consentimiento no equivale por sí solo a cumplir todas las obligaciones."
+      ],
+      "check": "Comprueba qué ve cada perfil de administrador. No prometas anonimato solo porque el formulario no pida nombre o correo.",
+      "next": "responses"
+    },
+    "responses": {
+      "title": "Consultar respuestas y acciones",
+      "intro": "Respuestas reúne los envíos a los que tienes acceso. Lo disponible depende de la persistencia y de tus permisos.",
+      "steps": [
+        "Abre Respuestas y elige el formulario. Usa filtros de fecha, estado o valores para localizar el envío. Si no hay resultados, revisa los filtros y el formulario seleccionado.",
+        "Abre una respuesta para consultar sus datos permitidos y el estado de las acciones. Un envío recibido y un correo entregado no son el mismo resultado.",
+        "Para exportar, revisa los campos y los datos sensibles autorizados. La exportación puede ejecutarse como trabajo; consulta su estado y descarga el resultado cuando esté terminado.",
+        "Si una acción ha fallado, identifica primero la causa. No vuelvas a enviar todo el formulario ni repitas automáticamente una operación cuyo resultado sea incierto.",
+        "Si no ves los datos esperados, comprueba los permisos, la persistencia elegida y la política de conservación. No se pueden recuperar valores que no se almacenaron."
+      ],
+      "check": "Usa datos ficticios para probar el recorrido completo y evita compartir exportaciones o diagnósticos con datos privados.",
+      "next": "troubleshooting"
+    },
+    "troubleshooting": {
+      "title": "Resolver problemas frecuentes",
+      "intro": "Empieza por el síntoma y conserva los datos y la versión activa mientras investigas.",
+      "steps": [
+        "No aparece el formulario: revisa publicación, fechas e idioma, nivel de acceso, selección del formulario y asignación del menú o módulo. Prueba como visitante.",
+        "No llega el correo: comprueba que existe una acción de correo, que su condición se cumple y que tiene destinatario. Revisa el estado de la acción, la configuración de correo Joomla y la carpeta de spam. Un estado incierto requiere comprobar el destino antes de reintentar.",
+        "No se puede publicar: lee los diagnósticos y abre el campo o configuración indicada. Comprueba los proveedores, CAPTCHA y directorios necesarios. El fallo no sustituye la versión publicada anterior.",
+        "Falla un archivo: comprueba extensión, MIME, tamaño y número permitido, además de los límites PHP y el directorio privado. No abras permisos públicos para solucionar un problema de almacenamiento.",
+        "Faltan datos o un trabajo no termina: revisa persistencia, permisos, filtros y conservación; después consulta Sistema → Diagnóstico y Trabajos. Un trabajo pendiente no es un trabajo completado.",
+        "Para pedir soporte, describe los pasos, el resultado esperado, la versión y el mensaje o referencia de error. No incluyas contraseñas, secretos, respuestas reales ni archivos privados."
+      ],
+      "check": "Diagnóstico indica configuración y estado; no certifica por sí solo la entrega de correo ni la visibilidad pública de una página.",
+      "next": "start"
+    }
+  },
+  "en-GB": {
+    "start": {
+      "title": "Create your first form",
+      "intro": "Start with a template or a blank form. This guide is optional; go directly to the task you need.",
+      "steps": [
+        "Open Forms → New and choose one of the ten starters or Blank form. Review its fields, language, name and alias. A notification recipient is optional.",
+        "Choose Create draft and edit. In Fields, select a Structure item to see its properties. Adjust labels, options and required fields.",
+        "In Actions, configure what happens after a response. Without an email action, no notification is sent. Review Data and privacy too.",
+        "Save the draft and open Preview. Check fields and conditions on desktop and mobile; preview does not perform a real submission.",
+        "Compile and publish when reviewed. Then place the form using a menu item or module. The draft and published version remain independent."
+      ],
+      "check": "Reopen the editor and check that your fields are saved. Starters do not create Joomla accounts, book appointments or take payments automatically.",
+      "next": "publish"
+    },
+    "publish": {
+      "title": "Display the form on your website",
+      "intro": "Publishing activates a form version. It does not automatically create a menu item or place a module in your template.",
+      "steps": [
+        "For a dedicated page: open Menus → your chosen menu → New. Select the Nicode Form Studio form menu item type. Choose your form, title, language, access and publication status, then save.",
+        "For a template position: open site modules → New → Nicode Form Studio. Select the form, an existing template position and the pages where it should appear. Publish and save the module.",
+        "To embed it in an article, use Joomla’s native module insertion if the module-loading plugin is enabled. Create and configure the module first; do not use a shortcode from another extension.",
+        "Open the page as a visitor. Check form access and scheduling as well as the menu or module settings. An administrator session does not prove that all visitors can see it.",
+        "Submit fictional data. This is a real submission: it can store data and execute configured emails or integrations. Check Submissions and the recipient inbox where relevant."
+      ],
+      "check": "The public page should display the correct form. Opening the published version directly is a useful check, but does not place it in your site navigation.",
+      "next": "email"
+    },
+    "email": {
+      "title": "Receive responses by email",
+      "intro": "Configure emails under Actions. Saving or publishing does not send a test email.",
+      "steps": [
+        "Add a notification for fixed recipients or an autoresponse for the visitor. An autoresponse needs an email field, not a generic text field.",
+        "Write the subject and content. Use the insertion controls for individual values, labels or all permitted answers, without entering internal identifiers.",
+        "Choose plain text or HTML and review the preview. Keep a useful text alternative for HTML. Attachments require explicit selection and configured storage.",
+        "Review which fields permit email disclosure. Sensitive fields are excluded by default and passwords are never included. Do not use the visitor address as the site sender; choose a reply-to field when appropriate.",
+        "Check Joomla mail settings and publish the changes. Submit fictional data and check the action and inbox. Server acceptance does not guarantee inbox delivery."
+      ],
+      "check": "A notification needs a recipient. An autoresponse needs a valid email field. If mail is missing, consult troubleshooting before repeating submissions.",
+      "next": "troubleshooting"
+    },
+    "logic": {
+      "title": "Configure conditional behaviour",
+      "intro": "Logic changes how fields behave; Validation checks whether answers are valid.",
+      "steps": [
+        "Create fields and their options first. Use names and labels that are easy to recognize when configuring conditions.",
+        "Under Logic, select a source field, condition and effect. For example: if Contact method is Phone, make the Phone field required.",
+        "Use Validation to compare fields, such as confirming an email address. Requiring a field and comparing two answers are different operations.",
+        "In Preview, test both paths: when the condition matches and when it stops matching. Check hidden fields, steps and repeated groups if used.",
+        "Save and publish. Follow diagnostic links to the affected field or rule; failed publication preserves the previous active version."
+      ],
+      "check": "Visitors should be able to complete every intended path. Validation also runs on the server, not just in the browser.",
+      "next": "publish"
+    },
+    "privacy": {
+      "title": "Choose which data to store",
+      "intro": "Persistence, sensitive fields and retention are separate decisions. Review them before accepting real responses.",
+      "steps": [
+        "Under Data and privacy, choose full, metadata-only or no persistence. Starters preserve the configured component default rather than choosing for you.",
+        "Full persistence lets you inspect stored values. With metadata-only or no persistence, discarded values cannot later be recovered for exports or action retries.",
+        "Mark sensitive fields and explicitly decide whether to include them in emails, exports and indexes. Collect only what the task needs.",
+        "For uploads, configure private storage outside the public web root and limit types, sizes and counts. Configure a private export directory when using exports.",
+        "Set appropriate permissions and retention. Adapt privacy notices to your actual use; a consent checkbox alone does not establish compliance."
+      ],
+      "check": "Check what each administrator role can access. Do not promise anonymity just because a form has no name or email field.",
+      "next": "responses"
+    },
+    "responses": {
+      "title": "Review submissions and actions",
+      "intro": "Submissions lists responses you are allowed to access. Available data depends on persistence and permissions.",
+      "steps": [
+        "Open Submissions and choose the form. Filter by date, status or values. If there are no results, check the selected form and active filters.",
+        "Open a response to inspect permitted data and action status. Receiving a submission and delivering an email are different outcomes.",
+        "Before exporting, review selected fields and authorized sensitive data. Exports may run as jobs; check their status and download the result when complete.",
+        "If an action failed, identify the cause first. Do not resubmit the whole form or automatically repeat an operation with an uncertain outcome.",
+        "For missing data, check permissions, persistence and retention. Values that were never stored cannot be recovered."
+      ],
+      "check": "Use fictional data for end-to-end testing and avoid sharing exports or diagnostics containing private data.",
+      "next": "troubleshooting"
+    },
+    "troubleshooting": {
+      "title": "Solve common problems",
+      "intro": "Start with the symptom and preserve data and the active version while investigating.",
+      "steps": [
+        "Form not visible: check publication, dates, language, access levels, selected form and menu or module assignment. Test as a visitor.",
+        "Email missing: check that an email action exists, its condition matches and a recipient is configured. Review action status, Joomla mail settings and spam folders. Check the destination before retrying an uncertain outcome.",
+        "Publication fails: read diagnostics and open the indicated field or configuration. Check required providers, CAPTCHA and directories. A failed publication does not replace the previous active version.",
+        "Upload fails: check extension, MIME, size and count limits, PHP limits and private storage. Do not expose private storage to fix a configuration problem.",
+        "Missing data or unfinished jobs: check persistence, permissions, filters and retention, then System → Diagnostics and Jobs. Pending is not completed.",
+        "For support, describe steps, expected outcome, version and the error message or reference. Do not include passwords, secrets, real responses or private files."
+      ],
+      "check": "Diagnostics reports configuration and state; it does not by itself prove email delivery or public page visibility.",
+      "next": "start"
+    }
+  }
+}

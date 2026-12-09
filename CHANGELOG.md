@@ -2,6 +2,8 @@
 
 ## Unreleased — 2026-12-09
 
+- Add optional local task help, contextual editor guidance, a task-oriented home and permission-aware next steps after publication; preserve the fixed five-section navigation.
+
 - Add ten bilingual built-in starter forms and a native two-step New form flow, optional notification setup, atomic draft creation and actionable alias conflicts.
 
 - Adopt Nicode Studio product standard 1.0.0 with verified original resources and a recorded applicability review.

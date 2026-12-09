@@ -105,3 +105,33 @@
   con y sin correo. No se añaden cuentas Joomla, pagos, reservas ni servicios externos.
 - El registro Joomla queda expresamente fuera del catálogo funcional: requiere una
   integración propia con activación y políticas del sitio. La interfaz lo explica.
+
+
+## Ampliación: orientación opcional y ayuda contextual (2026-12-09)
+
+- Inicio prioriza crear, consultar respuestas y leer la guía. El estado vacío habla
+  de formularios visibles para el actor, sin revelar existencia de objetos ocultos.
+  Los avisos siguen visibles; métricas y actividad se agrupan como detalle opcional.
+- Ayuda nativa y franja abren siete temas locales, en español e inglés, con URL por
+  tema y recuperación 404 para temas desconocidos. No se añade sección al menú
+  principal, tour, modal, almacenamiento del navegador ni progreso obligatorio.
+- Campos, lógica, validación, acciones, privacidad, seguridad, confirmación,
+  traducciones, publicación y preview incluyen ayuda contextual. Los enlaces del
+  editor abren otra pestaña para conservar el borrador y sus protecciones existentes.
+- Publicación confirmada revela y enfoca el detalle de colocación. Al reabrir el
+  editor aparece plegado; despublicar lo oculta. Menús y módulos solo se enlazan si
+  la identidad tiene core.manage en sus componentes nativos. Los enlaces no crean
+  contenido ni eluden la autorización de Joomla. Fechas/acceso se comprueban aparte.
+- Navegador: Inicio claro en escritorio, guía oscura a 320 px y detalle de publicación
+  claro a 390 px, sin desbordamiento de página. Temas móviles en una fila de ~77 px.
+  Apertura del detalle con Intro y foco visible; enlace de ayuda de Acciones correcto.
+  Son HTML reales capturados del fixture con recursos instalados, sin scripts de
+  tours/estadísticas ajenos. No se atribuye publicación mediante el navegador de capturas.
+- `tests/joomla-guidance.php` comprueba Inicio, siete temas, navegación estable, 404,
+  enlaces en otra pestaña y estados borrador/publicado/despublicado por HTTP autenticado.
+  `tests/js/publication-help.test.mjs` comprueba revelado, apertura/foco y desactivación.
+- PHP **306 pruebas** y JavaScript **175 pruebas**, sin fallos. Instalación nativa,
+  navegación previa, integridad de recursos y compilación reproducible verificadas.
+- La guía explica las funciones existentes: no añade registro Joomla, simulación
+  integral, entrega externa de correo, creación automática de módulos ni una nueva
+  certificación de accesibilidad. El paquete continúa en desarrollo.

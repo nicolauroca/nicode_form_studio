@@ -1,5 +1,28 @@
 # Guía de administración
 
+## Orientación y ayuda opcional
+
+**Inicio** da acceso a crear un formulario, consultar respuestas y leer la
+[guía por tareas](TASK_GUIDE.md). Los avisos permanecen visibles; las métricas,
+trabajos y tablas de actividad se consultan en **Ver detalle operativo y actividad
+reciente**. Si no hay formularios visibles, se explica cómo empezar o revisar el acceso.
+
+El botón nativo **Ayuda** y el enlace de la franja abren la guía incluida en el
+componente, disponible en español e inglés sin depender de un servicio externo.
+Sus siete temas tienen direcciones propias. Los enlaces del editor se abren en
+otra pestaña para conservar el borrador; no hay tours ni recorridos obligatorios.
+
+Las pestañas del editor incluyen ayuda breve sobre la decisión de cada sección.
+Después de publicar se abre **Versión publicada: cómo mostrarla en tu web**,
+con instrucciones y enlaces para abrir la versión pública, los menús y los módulos.
+Los accesos a gestores nativos solo se muestran con sus permisos correspondientes.
+Al volver a editar un formulario publicado este detalle permanece plegado para
+no interrumpir; al despublicar desaparece. No se crean menús ni módulos automáticamente.
+
+Publicación, visibilidad pública y ejecución de acciones son comprobaciones distintas.
+La vista previa no envía datos. Una prueba desde la web pública es un envío real y
+puede ejecutar las acciones configuradas; usa datos ficticios y destinatarios controlados.
+
 ## Organización del editor
 
 Las pestañas superiores separan Campos, Lógica, Validación, Acciones, Privacidad,

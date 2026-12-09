@@ -19,7 +19,7 @@ final class AdminShell
             'status' => Text::_('COM_NICODE_FORM_STUDIO_PHASE_DEVELOPMENT'),
             'studioSymbol' => Uri::root(true) . '/media/com_nicode_form_studio/images/isotipo-dark.svg',
             'links' => [
-                ['label' => Text::_('COM_NICODE_FORM_STUDIO_INSTALL_ADMIN_GUIDE'), 'url' => 'https://github.com/nicolauroca/nicode_form_studio/blob/main/docs/ADMIN_USER_GUIDE.md', 'external' => true],
+                ['label' => Text::_('COM_NICODE_FORM_STUDIO_INSTALL_ADMIN_GUIDE'), 'url' => AdminHelp::url(), 'external' => true],
                 ['label' => Text::_('COM_NICODE_FORM_STUDIO_INSTALL_ISSUES'), 'url' => 'https://github.com/nicolauroca/nicode_form_studio/issues', 'external' => true],
             ],
         ];

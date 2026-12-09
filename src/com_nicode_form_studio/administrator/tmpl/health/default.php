@@ -8,6 +8,7 @@ $health = $this->data['health'];
 ?>
 <section class="nfs-admin">
   <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_HEALTH') ?></h2>
+  <?php \Nicode\Component\FormStudio\Administrator\Service\AdminHelp::hint('troubleshooting', 'HELP_HINT_HEALTH'); ?>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=logs', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_TECHNICAL_LOG') ?></a></p>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=forms', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_FORMS') ?></a> · <a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=jobs', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_JOBS') ?></a></p>
   <p>Joomla <?= $escape($health['joomla']) ?> · PHP <?= $escape($health['php']) ?> · FormSpec <?= $escape($health['formspec']) ?></p>
