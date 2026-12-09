@@ -26,7 +26,7 @@ final readonly class SubmissionReader
         if (count($ids) > 500) { throw new \InvalidArgumentException('Submission batch too large.'); }
         $parameters = [':form' => $form]; $keys = [];
         foreach ($ids as $i => $id) { if (!is_int($id) || $id < 1) { throw new \InvalidArgumentException('Invalid submission ID.'); } $keys[] = ':s' . $i; $parameters[':s' . $i] = $id; }
-        $rows = $this->db->rows('SELECT id, uuid, form_version_id, received_at, state, action_status, anonymized_at, channel, locale, user_id, canonical_payload FROM ' . $this->db->table('submissions') . ' WHERE form_id = :form AND id IN (' . implode(', ', $keys) . ') ORDER BY id', $parameters);
+        $rows = $this->db->rows('SELECT id, uuid, form_version_id, received_at, state, assigned_to, action_status, anonymized_at, channel, locale, user_id, canonical_payload FROM ' . $this->db->table('submissions') . ' WHERE form_id = :form AND id IN (' . implode(', ', $keys) . ') ORDER BY id', $parameters);
         $versions = $this->forms->versions($form, array_map('intval', array_column($rows, 'form_version_id'))); $result = [];
         foreach ($rows as $row) { $result[(int) $row['id']] = $this->visible($form, $row, $versions[(int) $row['form_version_id']]->toArray(), $actor, $purpose, $revealSensitive); }
         return $result;
@@ -57,7 +57,7 @@ final readonly class SubmissionReader
             $this->db->insert('audit_log', ['correlation_id' => Uuid::create(), 'actor_id' => $actor, 'event_type' => 'submission.reveal_sensitive', 'form_id' => $form, 'submission_uuid' => $row['uuid'], 'created_at' => gmdate('Y-m-d H:i:s'), 'safe_metadata' => CanonicalJson::encode(['fields' => $sensitiveFields, 'request_metadata_items' => count($metadataVisible)])]);
         }
         return ['uuid' => $row['uuid'], 'form_id' => $form, 'form_version_id' => (int) $row['form_version_id'], 'received_at' => $row['received_at'], 'state' => $row['state'], 'action_status' => $row['action_status'], 'anonymized_at' => $row['anonymized_at'], 'values' => $values, 'labels' => $labels, 'masked' => $masked,
-            'channel' => $row['channel'], 'locale' => $row['locale'], 'user_id' => $row['user_id'] === null ? null : (int) $row['user_id'],
+            'assigned_to' => (int) ($row['assigned_to'] ?? 0), 'channel' => $row['channel'], 'locale' => $row['locale'], 'user_id' => $row['user_id'] === null ? null : (int) $row['user_id'],
             'request_metadata' => $metadataVisible, 'request_metadata_masked' => $purpose === 'view' && !$revealSensitive && $metadata !== [],
             'layout' => $purpose === 'view' ? SubmissionPresentation::layout($definition, $values, $masked, $payload['instances'] ?? null) : [],
             'option_labels' => array_intersect_key($payload['option_labels'] ?? [], $values), 'consents' => array_intersect_key($payload['consents'] ?? [], $values)];

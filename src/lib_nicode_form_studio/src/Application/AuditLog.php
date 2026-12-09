@@ -50,7 +50,7 @@ final readonly class AuditLog
         try { $values = json_decode($json, true, 32, JSON_THROW_ON_ERROR); } catch (\JsonException) { return []; }
         if (!is_array($values)) { return []; }
         $result = [];
-        foreach (['revision', 'version_id', 'group_id', 'resource_id', 'job_id', 'rows', 'fields', 'request_metadata_items', 'files_queued', 'source_version_id'] as $key) {
+        foreach (['revision', 'version_id', 'group_id', 'resource_id', 'job_id', 'rows', 'fields', 'request_metadata_items', 'files_queued', 'source_version_id', 'previous_assignee', 'assigned_to'] as $key) {
             if (is_int($values[$key] ?? null) && $values[$key] >= 0) { $result[$key] = $values[$key]; }
         }
         if (in_array($values['state'] ?? null, ['draft', 'published', 'unpublished', 'trashed', ...SubmissionAdministration::STATES], true)) { $result['state'] = $values['state']; }

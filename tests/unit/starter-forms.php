@@ -2,10 +2,10 @@
 declare(strict_types=1);
 use Nicode\FormStudio\Application\StarterForms;
 
-test('all ten starters compile in both languages with optional notifications and fresh identities', function (): void {
+test('all eleven starters compile in both languages with optional notifications and fresh identities', function (): void {
     $compiler = publicationActionCompiler();
     foreach (['es-ES', 'en-GB'] as $locale) {
-        $catalog = StarterForms::catalog($locale); same(10, count($catalog));
+        $catalog = StarterForms::catalog($locale); same(11, count($catalog));
         foreach ($catalog as $item) {
             foreach (['', 'owner@example.test'] as $recipient) {
                 $base = definition(); $base['persistence'] = ['mode' => 'metadata'];
@@ -13,7 +13,7 @@ test('all ten starters compile in both languages with optional notifications and
                 $result = $compiler->compile($draft);
                 if (!$result->successful()) { throw new RuntimeException($item['id'] . ': ' . json_encode($result->diagnostics)); }
                 same($base['uuid'], $draft['uuid']); same('metadata', $draft['persistence']['mode']);
-                same($recipient === '' ? 0 : 1, count($draft['actions']));
+                same(($recipient === '' ? 0 : 1) + ($item['id'] === 'joomla-registration' ? 1 : 0), count($draft['actions']));
                 same(count($item['fields']), count($draft['fields']));
                 $other = StarterForms::definition($item['id'], $locale, $base, $recipient);
                 same([], array_values(array_intersect(array_column($draft['fields'], 'uuid'), array_column($other['fields'], 'uuid'))));

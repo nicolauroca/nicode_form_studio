@@ -103,6 +103,7 @@ final readonly class RuntimeProvider implements ServiceProviderInterface
                 }
             };
             $r->register(new EmailAction($mail, $templates, attachments: $attachments)); $r->register(new EmailAction($mail, $templates, true, $attachments));
+            $r->register(new \Nicode\FormStudio\Actions\RegistrationAction((new JoomlaRegistration($this->app))->register(...)));
             $policy = $c->get(DestinationPolicy::class);
             $r->register(new WebhookAction(new CurlTransport($policy), $policy, $c->get(SecretStoreInterface::class), $templates));
             $r->register(new NavigationAction($c->get(RedirectPolicy::class), function (int $id) use ($c): string {
@@ -195,6 +196,7 @@ final readonly class RuntimeProvider implements ServiceProviderInterface
             }
         });
         $container->share(\Nicode\FormStudio\Application\SubmissionReader::class, static fn (Container $c) => new \Nicode\FormStudio\Application\SubmissionReader($c->get(SubmissionRepository::class), $c->get(FormRepository::class), $c->get(Connection::class), $c->get(Authorization::class)->allows(...)));
+        $container->share(\Nicode\FormStudio\Application\FormTest::class, static fn(Container $c) => new \Nicode\FormStudio\Application\FormTest($c->get(FormAdministration::class), $c->get(FormCompiler::class), $c->get(ValidationEngine::class), $c->get(FieldTypeRegistry::class), $c->get(ConditionEvaluator::class)));
         $container->share(\Nicode\FormStudio\Application\SubmissionAdministration::class, static fn (Container $c) => new \Nicode\FormStudio\Application\SubmissionAdministration($c->get(Connection::class), $c->get(Authorization::class)->allows(...)));
         $container->share(\Nicode\FormStudio\Application\SavedSubmissionViews::class, static fn (Container $c) => new \Nicode\FormStudio\Application\SavedSubmissionViews($c->get(Connection::class), $c->get(\Nicode\FormStudio\Application\SubmissionExplorer::class), $c->get(Authorization::class)->allows(...)));
         $container->share(\Nicode\FormStudio\Application\FileDownloads::class, static fn (Container $c) => new \Nicode\FormStudio\Application\FileDownloads($c->get(Connection::class), $c->get(FormRepository::class), $c->get(StorageProviderRegistry::class), $c->get(Authorization::class)->allows(...)));

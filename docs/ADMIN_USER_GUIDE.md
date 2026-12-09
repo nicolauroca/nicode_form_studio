@@ -216,3 +216,8 @@ Se aplica la normativa Nicode Studio 1.0.0, adoptada el 9 de diciembre de 2026. 
 Las migas y Volver conducen al padre conocido. Cuando se entra desde un listado, Volver conserva filtros y cursor mediante un contexto limitado a ese listado (hasta 8 KiB); sin ese contexto, usa el padre por defecto. No guarda borradores ni secretos en almacenamiento del navegador. Los recuentos se etiquetan como resultados de la página, no como totales globales. La búsqueda se aplica al conjunto autorizado; Siguiente continúa el cursor, y Atrás del navegador regresa a la página anterior.
 
 Las pestañas del editor tienen un fragmento propio en la URL y responden a Atrás/Adelante sin reiniciar el borrador. En móvil se recorren horizontalmente, también con el teclado. Sin JavaScript se deben guardar los cambios antes de abandonar las pantallas; la protección de borradores y el constructor son mejoras de cliente y no sustituyen permisos ni validación del servidor.
+
+
+## Expanded beta 1.1.0-beta.1
+
+See [this build’s install and test guide](TEST_THIS_BUILD.md) for Joomla registration, visual draft history, Preview → Test everything, email automation recipes and response ownership. Assignment is audited and requires native permissions. Test everything is a read-only simulation, not evidence of delivery.

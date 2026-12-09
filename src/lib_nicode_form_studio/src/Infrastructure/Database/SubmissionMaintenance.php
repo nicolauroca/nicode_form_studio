@@ -33,7 +33,7 @@ final readonly class SubmissionMaintenance
             $this->db->execute('UPDATE ' . $this->db->table('attempts') . " SET state = 'removed', request_hash = :hash, response = NULL, submission_uuid = NULL WHERE form_id = :form AND submission_uuid = :uuid", [':hash' => hash('sha256', random_bytes(32)), ':form' => $form, ':uuid' => $row['uuid']]);
             if ($operation === 'delete') { $this->db->execute('DELETE FROM ' . $this->db->table('submissions') . ' WHERE id = :id', [':id' => $submission]); }
             else {
-                $this->db->execute('UPDATE ' . $this->db->table('submissions') . " SET canonical_payload = :payload, user_id = NULL, anonymized_at = :now, expires_at = NULL, action_status = 'anonymized', index_pending = 0 WHERE id = :id", [':payload' => CanonicalJson::encode(['schema_version' => '1.0', 'values' => [], 'consents' => [], 'option_labels' => []]), ':now' => gmdate('Y-m-d H:i:s'), ':id' => $submission]);
+                $this->db->execute('UPDATE ' . $this->db->table('submissions') . " SET canonical_payload = :payload, assigned_to = NULL, user_id = NULL, anonymized_at = :now, expires_at = NULL, action_status = 'anonymized', index_pending = 0 WHERE id = :id", [':payload' => CanonicalJson::encode(['schema_version' => '1.0', 'values' => [], 'consents' => [], 'option_labels' => []]), ':now' => gmdate('Y-m-d H:i:s'), ':id' => $submission]);
             }
             $this->db->insert('audit_log', ['correlation_id' => Uuid::create(), 'actor_id' => $actor, 'event_type' => 'submission.' . $operation, 'form_id' => $form, 'submission_uuid' => $row['uuid'], 'created_at' => gmdate('Y-m-d H:i:s'), 'safe_metadata' => CanonicalJson::encode(['files_queued' => count($files)])]);
             return true;

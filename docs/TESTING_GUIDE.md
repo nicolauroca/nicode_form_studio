@@ -1313,3 +1313,8 @@ and a disposable starter's draft/published/unpublished states. It does not submi
 responses or send external mail. Results go to `build/guidance-acceptance-results.json`.
 The created QA form remains unpublished for inspection. Use the normal fixture
 cleanup workflow; do not point this script at a production site.
+
+
+## Expanded candidate 1.1.0-beta.1 — 2026-12-09
+
+`tests/joomla-expansions.php` uses the dedicated `brand-joomla` fixture (`formstudio_brand_joomla`, loopback port 13367) and nonce-protected mail-capture router on 13407. It refuses another database. It tests all three native registration activation policies, duplicate rejection, disabled registration, password mismatch/privacy, replay without duplicate mail/account, read-only simulation, stale revision, assignment authorization/concurrency and assigned/unassigned search. Synthetic accounts are blocked and forms unpublished afterwards; native user options are restored. No external email is delivered. Unit and JS suites cover field remapping, excluded password tokens, bounded undo history and recipe generation. Lifecycle acceptance uses a separate clone `formstudio_release_lifecycle` so the original site/data remain intact. Exact-package reports remain under ignored `build/`; candidate promotion checks their hashes.

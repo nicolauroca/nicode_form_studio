@@ -1,7 +1,18 @@
 import {confirmAction} from './confirm-action.js';
 const t = key => Joomla.Text._(`COM_NICODE_FORM_STUDIO_${key.toUpperCase()}`);
 for (const root of document.querySelectorAll('[data-nfs-submission]')) {
-  for (const [selector, task] of [['[data-nfs-state]', 'state'], ['[data-nfs-note]', 'note'], ['[data-nfs-retry]', 'retry']]) {
+  root.querySelector('[data-nfs-assignee-search]')?.addEventListener('submit', async event => {
+    event.preventDefault(); const search = new FormData(event.currentTarget).get('search');
+    const url = new URL('index.php', location.href); url.search = new URLSearchParams({option:'com_nicode_form_studio', task:'submission.assignees', format:'json', form_id:root.dataset.formId, search});
+    try {
+      const response = await fetch(url, {credentials:'same-origin', cache:'no-store'}); const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(t(result.error || 'session_error'));
+      const select = root.querySelector('[data-nfs-assignment] select'); select.replaceChildren(new Option(t('unassigned'), '0'));
+      for (const user of result.data) select.append(new Option(`${user.name} (${user.username})`, user.id));
+      root.querySelector('[data-nfs-submission-status]').textContent = t('assignees_found') + ': ' + result.data.length; select.focus();
+    } catch (error) { root.querySelector('[data-nfs-submission-status]').textContent = error.message; }
+  });
+  for (const [selector, task] of [['[data-nfs-state]', 'state'], ['[data-nfs-note]', 'note'], ['[data-nfs-retry]', 'retry'], ['[data-nfs-assignment]', 'assign']]) {
     for (const target of root.querySelectorAll(selector)) target.addEventListener('submit', async event => {
       event.preventDefault(); const form = event.currentTarget;
       if (task === 'retry' && !await confirmAction(t('confirm_action_retry'))) return;

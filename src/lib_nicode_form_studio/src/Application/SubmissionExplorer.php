@@ -62,7 +62,11 @@ final readonly class SubmissionExplorer
         if (array_diff($columns, array_keys($columnFields)) !== []) { throw new \InvalidArgumentException('Unavailable answer column.'); }
         $page = $this->search->search($request, new SearchScope($scope), $selected);
         $rows = []; $answers = $columns === [] ? [] : $this->reader->readBatch((int) $request->filters['form_id'], array_map('intval', array_column($page->rows, 'id')), $actor);
+        $assignees = [];
+        foreach ($page->rows as $row) { if (!empty($row['assigned_to'])) { $assignees[(int) $row['assigned_to']] = (int) $row['assigned_to']; } }
+        $names = $assignees === [] ? [] : array_column($this->db->rows('SELECT id, name FROM ' . $this->db->quote('#__users') . ' WHERE id IN (' . implode(',', $assignees) . ')'), 'name', 'id');
         foreach ($page->rows as $row) {
+            $row['assignee_name'] = $names[(int) ($row['assigned_to'] ?? 0)] ?? '';
             $row['form_name'] = $catalog[(int) $row['form_id']]['name']; $row['cells'] = [];
             $labels = [];
             foreach ($columns as $column) { $labels[$column] = $columnFields[$column]['label']; }
@@ -90,6 +94,7 @@ final readonly class SubmissionExplorer
         $record['form_name'] = $this->forms->get($form)['name'];
         $record['can_reveal'] = ($this->authorize)($actor, $form, 'formstudio.submissions.view_sensitive');
         $record['can_manage'] = ($this->authorize)($actor, $form, 'formstudio.submissions.manage');
+        $record['assignee_name'] = $record['assigned_to'] ? ($this->db->row('SELECT name FROM ' . $this->db->quote('#__users') . ' WHERE id = :id', [':id' => $record['assigned_to']])['name'] ?? (string) $record['assigned_to']) : '';
         $record['audit'] = [];
         if (($this->authorize)($actor, $form, 'formstudio.logs.view')) {
             $record['audit'] = $this->db->rows('SELECT id, actor_id, event_type, created_at, safe_metadata FROM ' . $this->db->table('audit_log') . ' WHERE form_id = :form AND submission_uuid = :uuid AND id < :before ORDER BY id DESC LIMIT 101', [':form' => $form, ':uuid' => $record['uuid'], ':before' => $before['audit']]);

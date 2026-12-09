@@ -238,6 +238,7 @@ CREATE TABLE IF NOT EXISTS `#__nicode_form_studio_submissions` (
     `state` VARCHAR(64) NOT NULL,
     `received_at` DATETIME(6) NOT NULL,
     `processed_at` DATETIME(6) NULL,
+    `assigned_to` BIGINT NULL,
     `user_id` BIGINT NULL,
     `channel` VARCHAR(64) NOT NULL,
     `locale` VARCHAR(64) NOT NULL,
@@ -259,7 +260,8 @@ CREATE TABLE IF NOT EXISTS `#__nicode_form_studio_submissions` (
     INDEX `nfs_submissions_i5` (`action_status`, `received_at`, `id`),
     INDEX `nfs_submissions_i6` (`expires_at`, `id`),
     INDEX `nfs_submissions_i7` (`index_pending`, `id`),
-    INDEX `nfs_submissions_i8` (`form_id`, `id`)
+    INDEX `nfs_submissions_i8` (`form_id`, `id`),
+    INDEX `nfs_submissions_i9` (`assigned_to`, `received_at`, `id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE IF NOT EXISTS `#__nicode_form_studio_submission_index` (

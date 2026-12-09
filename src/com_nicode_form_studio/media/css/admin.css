@@ -83,3 +83,8 @@ body.com_nicode_form_studio .container-main { min-width: 0; }
 .nfs-email-editor textarea { min-height:12rem; width:100%; font-family:monospace; }
 .nfs-email-preview { width:100%; min-height:20rem; border:1px solid var(--nfs-border); background:white; }
 .nfs-email-editor [hidden] { display:none !important; }
+
+.nfs-admin .nfs-canvas-type { display: block; font-size: .8rem; font-weight: normal; opacity: .85; }
+.nfs-admin .nfs-canvas-sample { display: block; border: 1px solid var(--nfs-border); border-radius: .375rem; padding: .5rem; margin-block: .4rem; font-weight: normal; min-height: 2rem; }
+.nfs-admin [data-nfs-test-report] iframe { width: 100%; min-height: 16rem; border: 1px solid var(--nfs-border); }
+.nfs-admin [data-nfs-test-report] pre { white-space: pre-wrap; overflow-wrap: anywhere; }

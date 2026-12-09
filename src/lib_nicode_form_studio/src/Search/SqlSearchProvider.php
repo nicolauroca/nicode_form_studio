@@ -50,6 +50,7 @@ final readonly class SqlSearchProvider implements SearchProviderInterface
         $where[] = $parameters === [] ? '1 = 0' : 's.form_id IN (' . implode(', ', array_keys($parameters)) . ')';
         if ($request->highId !== null) { $where[] = 's.id <= :window_high'; $parameters[':window_high'] = $request->highId; }
         foreach ($request->filters as $key => $value) {
+            if ($key === 'assigned_to' && (int) $value === 0) { $where[] = 's.assigned_to IS NULL'; continue; }
             if (!is_string($value) && !is_int($value)) { throw new \InvalidArgumentException('Invalid submission filter value.'); }
             $column = match ($key) { 'received_from', 'received_to' => 'received_at', default => $key };
             $operator = match ($key) { 'received_from' => '>=', 'received_to' => '<=', default => '=' };
@@ -132,7 +133,7 @@ final readonly class SqlSearchProvider implements SearchProviderInterface
         }
         // Only non-sensitive headers; payload/selected columns are fetched through authorized detail services.
         $order = $request->byId() ? 's.id ' . $direction : 's.received_at ' . $direction . ', s.id ' . $direction;
-        $sql = 'SELECT s.id, s.uuid, s.form_id, s.form_version_id, s.state, s.received_at, s.channel, s.action_status FROM ' . $this->db->table('submissions') . ' s WHERE ' . implode(' AND ', $where) . ' ORDER BY ' . $order . ' LIMIT ' . ($request->limit + 1);
+        $sql = 'SELECT s.id, s.uuid, s.form_id, s.form_version_id, s.state, s.assigned_to, s.received_at, s.channel, s.action_status FROM ' . $this->db->table('submissions') . ' s WHERE ' . implode(' AND ', $where) . ' ORDER BY ' . $order . ' LIMIT ' . ($request->limit + 1);
         return [$sql, $parameters, $fingerprint];
     }
 

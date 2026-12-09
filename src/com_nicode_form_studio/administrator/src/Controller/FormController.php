@@ -54,6 +54,27 @@ final class FormController extends AdminJsonController
         $this->respond(fn (Container $runtime, int $actor): array => $runtime->get(FormAdministration::class)->compare($this->queryId(), self::integer($this->input->get('left', null, 'raw'), 0), self::integer($this->input->get('right', null, 'raw'), 0), $actor));
     }
 
+    public function test(): void
+    {
+        $this->respond(function(Container $runtime, int $actor): array {
+            $raw = $this->input->post->get('payload', '', 'raw');
+            if (!is_string($raw) || strlen($raw) > 2097152) { throw new \InvalidArgumentException('Invalid test payload.'); }
+            $data = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
+            if (!is_array($data) || !is_array($data['values'] ?? null) || (isset($data['instances']) && !is_array($data['instances']))) { throw new \InvalidArgumentException('Invalid test values.'); }
+            $locale = self::text($data, 'locale', 64, 'en-GB');
+            if (preg_match('/^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8}){0,3}$/D', $locale) !== 1) { throw new \InvalidArgumentException('Invalid test locale.'); }
+            $report = $runtime->get(\Nicode\FormStudio\Application\FormTest::class)->run(self::integer($data['id'] ?? null, 1), $actor, self::integer($data['revision'] ?? null, 0), $data['values'], $data['instances'] ?? null, $locale);
+            $report['configuration'] = [];
+            $types = array_column($report['actions'], 'type');
+            if (array_intersect($types, ['email_notification', 'email_autoresponse', 'joomla_registration']) !== []) {
+                $config = []; foreach (['mailonline', 'mailfrom', 'mailer', 'smtphost', 'smtpport', 'smtpsecure', 'smtpauth', 'smtpuser', 'smtppass'] as $key) { $config[$key] = $this->app->get($key); }
+                $report['configuration'][] = \Nicode\FormStudio\Health\MailConfiguration::inspect($config)['status'] === 'ok' ? 'mail_ready' : 'mail_not_ready';
+            }
+            if (in_array('joomla_registration', $types, true)) { $report['configuration'][] = \Joomla\CMS\Component\ComponentHelper::getParams('com_users')->get('allowUserRegistration', 0) ? 'registration_ready' : 'registration_disabled'; }
+            return $report;
+        }, true);
+    }
+
     public function preview(): void
     {
         $this->respond(function (Container $runtime, int $actor): array {

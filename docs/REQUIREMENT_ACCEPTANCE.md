@@ -3882,3 +3882,8 @@ Ten built-in bilingual templates are offered under Forms → New, alongside blan
 ## Optional task guidance — 2026-12-09 development increment
 
 Administrator Home prioritizes common tasks while retaining visible alerts and optional operational detail. Seven bundled bilingual help topics and contextual editor links preserve drafts by opening separately. Confirmed publication reveals placement instructions; reload keeps them compact and deactivation hides them. Native menu/module manager links are permission-gated GET navigation, not creation actions. Native HTTP lifecycle and help tests, PHP/JavaScript regression, package reproducibility and targeted visual checks pass; scope and limits are recorded in NORMATIVE_ADOPTION.md. This does not claim a stable release or external mail delivery.
+
+
+## Expanded test candidate — 2026-12-09
+
+The owner requested inclusion of registration, Test everything, editor improvements, simpler automation and request management before installation testing. The delivered scope is recorded in [TEST_THIS_BUILD.md](TEST_THIS_BUILD.md). Native Joomla registration is reused rather than bypassing activation or user plugins; passwords are excluded from stored responses and retries. Existing states/notes are extended with authorized ownership and filters. This beta remains an install/test candidate; no historical matrix result is relabelled as a fresh run.

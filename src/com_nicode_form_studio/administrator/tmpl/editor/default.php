@@ -18,6 +18,10 @@ $panel = static function (string $name, string $attributes = ''): void {
   <p><strong data-nfs-form-state><?= Text::_('COM_NICODE_FORM_STUDIO_STATE_' . strtoupper($data['form']['state'])) ?></strong> · <?= Text::_('COM_NICODE_FORM_STUDIO_ID') ?> <?= (int) $data['form']['id'] ?></p>
   <p role="status" data-nfs-status aria-live="polite"></p>
 
+  <div class="nfs-admin-toolbar" aria-label="<?= Text::_('COM_NICODE_FORM_STUDIO_EDIT_HISTORY') ?>">
+    <?php foreach (['undo', 'redo'] as $operation): ?><button type="button" class="btn btn-secondary" data-nfs-history="<?= $operation ?>" disabled><?= Text::_('COM_NICODE_FORM_STUDIO_' . strtoupper($operation)) ?></button><?php endforeach ?>
+    <span><?= Text::_('COM_NICODE_FORM_STUDIO_HISTORY_SCOPE') ?></span>
+  </div>
   <?php require __DIR__ . '/publish-next.php'; ?>
   <section data-nfs-diagnostics hidden aria-live="polite"><h2><?= Text::_('COM_NICODE_FORM_STUDIO_DIAGNOSTICS') ?></h2><ul></ul></section>
   <div class="nfs-editor-tabs" role="tablist" aria-label="<?= $escape(Text::_('COM_NICODE_FORM_STUDIO_EDITOR_SECTIONS')) ?>">
@@ -79,6 +83,9 @@ $panel = static function (string $name, string $attributes = ''): void {
     </label>
     <button type="button" class="btn btn-secondary" data-nfs-command="preview"><?= Text::_('COM_NICODE_FORM_STUDIO_REFRESH') ?></button>
     </div>
+    <p><?= Text::_('COM_NICODE_FORM_STUDIO_TEST_HELP') ?></p>
+    <button type="button" class="btn btn-primary" data-nfs-test><?= Text::_('COM_NICODE_FORM_STUDIO_TEST_ALL') ?></button>
+    <section data-nfs-test-report tabindex="-1" aria-live="polite"></section>
     <div class="nfs-preview-viewport" hidden><iframe width="1280" sandbox="allow-same-origin" title="<?= Text::_('JGLOBAL_PREVIEW') ?>"></iframe></div>
   </section>
   <script type="application/json" data-nfs-editor-data><?= json_encode($data, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>

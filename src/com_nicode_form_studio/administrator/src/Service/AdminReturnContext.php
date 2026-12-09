@@ -8,7 +8,7 @@ final class AdminReturnContext
 {
     private const FILTERS = [
         'forms' => ['search', 'state', 'language', 'access', 'author', 'cursor'],
-        'submissions' => ['id', 'uuid', 'form_id', 'user_id', 'state', 'channel', 'action_status', 'received_from', 'received_to', 'sort', 'columns', 'field_filters', 'cursor', 'preset', 'views_before'],
+        'submissions' => ['id', 'uuid', 'form_id', 'assigned_to', 'user_id', 'state', 'channel', 'action_status', 'received_from', 'received_to', 'sort', 'columns', 'field_filters', 'cursor', 'preset', 'views_before'],
         'resources' => ['before'], 'datasources' => ['before'], 'templates' => ['kind', 'before'],
     ];
     public static function encode(string $view, array $input): string

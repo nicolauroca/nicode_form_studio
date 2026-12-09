@@ -35,6 +35,17 @@ $renderAnswers = static function (array $nodes) use (&$renderAnswers, $record, $
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=submissions&form_id=' . $record['form_id'], false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSIONS') ?></a></p>
   <dl><?php foreach (['uuid', 'form_name', 'form_version_id', 'received_at', 'state', 'action_status', 'channel', 'locale', 'user_id', 'anonymized_at'] as $key): ?><dt><?= Text::_('COM_NICODE_FORM_STUDIO_' . strtoupper($key)) ?></dt><dd><?= $escape($record[$key] ?? '—') ?></dd><?php endforeach ?></dl>
   <p role="status" aria-live="polite" data-nfs-submission-status></p>
+  <p><?= Text::_('COM_NICODE_FORM_STUDIO_ASSIGNED_TO') ?>: <?= $escape($record['assignee_name'] ?: Text::_('COM_NICODE_FORM_STUDIO_UNASSIGNED')) ?></p>
+  <?php if ($record['can_manage'] && $record['anonymized_at'] === null): ?>
+  <details><summary><?= Text::_('COM_NICODE_FORM_STUDIO_ASSIGN_RESPONSE') ?></summary>
+    <form data-nfs-assignee-search><label><?= Text::_('COM_NICODE_FORM_STUDIO_SEARCH_ASSIGNEE') ?><input name="search" maxlength="100"></label><button class="btn btn-secondary" type="submit"><?= Text::_('JSEARCH_FILTER_SUBMIT') ?></button></form>
+    <form data-nfs-assignment data-expected="<?= (int) $record['assigned_to'] ?>">
+      <label><?= Text::_('COM_NICODE_FORM_STUDIO_ASSIGNED_TO') ?><select name="assigned_to"><option value="0"><?= Text::_('COM_NICODE_FORM_STUDIO_UNASSIGNED') ?></option><?php if ($record['assigned_to']): ?><option selected value="<?= (int) $record['assigned_to'] ?>"><?= $escape($record['assignee_name']) ?></option><?php endif ?></select></label>
+      <button class="btn btn-secondary" type="submit"><?= Text::_('JSAVE') ?></button>
+    </form>
+    <p><?= Text::_('COM_NICODE_FORM_STUDIO_ASSIGNEE_HELP') ?></p>
+  </details>
+  <?php endif ?>
   <?php if ($record['can_manage']): ?><form data-nfs-state data-expected="<?= $escape($record['state']) ?>" class="nfs-admin-filters">
     <label><?= Text::_('COM_NICODE_FORM_STUDIO_STATE') ?><select name="state"><?php foreach (\Nicode\FormStudio\Application\SubmissionAdministration::STATES as $state): ?><option value="<?= $state ?>" <?= $record['state'] === $state ? 'selected' : '' ?>><?= Text::_('COM_NICODE_FORM_STUDIO_RESPONSE_' . strtoupper($state)) ?></option><?php endforeach ?></select></label>
     <button type="submit" class="btn btn-secondary"><?= Text::_('COM_NICODE_FORM_STUDIO_CHANGE_STATE') ?></button>

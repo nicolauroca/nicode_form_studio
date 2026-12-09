@@ -135,3 +135,8 @@
 - La guía explica las funciones existentes: no añade registro Joomla, simulación
   integral, entrega externa de correo, creación automática de módulos ni una nueva
   certificación de accesibilidad. El paquete continúa en desarrollo.
+
+
+## Expanded beta — 2026-12-09
+
+The existing five main sections are unchanged. Canvas cards, session-only Undo/Redo, an optional email recipe panel and response ownership reuse scoped controls and semantic labels. Registration remains a form action/template, not another navigation section. Preview → Test everything explicitly distinguishes successful validation, planned actions and outstanding live checks. No customer form or email branding was added. Browser checks on native-rendered fixtures covered label Undo/Redo, recipe insertion and undo, privacy restoration across tabs, light canvas, dark Actions at 390 px (375 px content width, no document overflow), and no console errors during these operations. The underlying Joomla writes and permissions were tested separately by native HTTP acceptance.

@@ -17,6 +17,8 @@ $data = $this->data; $filters = $data['filters'];
     <?php foreach (['uuid', 'state', 'channel', 'action_status', 'received_from', 'received_to'] as $key): ?>
     <label><?= Text::_('COM_NICODE_FORM_STUDIO_' . strtoupper($key)) ?><input name="<?= $key ?>" value="<?= $escape($filters[$key] ?? '') ?>" maxlength="64" <?= str_starts_with($key, 'received_') ? 'placeholder="YYYY-MM-DD HH:MM:SS (UTC)"' : '' ?>></label>
     <?php endforeach ?>
+    <?php $actorId = (int) \Joomla\CMS\Factory::getApplication()->getIdentity()->id; $assignmentOptions = ['' => Text::_('JALL'), '0' => Text::_('COM_NICODE_FORM_STUDIO_UNASSIGNED'), (string) $actorId => Text::_('COM_NICODE_FORM_STUDIO_ASSIGNED_TO_ME')]; if (isset($filters['assigned_to']) && !isset($assignmentOptions[(string) $filters['assigned_to']])) { $assignmentOptions[(string) $filters['assigned_to']] = (string) $filters['assigned_to']; } ?>
+    <label><?= Text::_('COM_NICODE_FORM_STUDIO_ASSIGNED_TO') ?><select name="assigned_to"><?php foreach ($assignmentOptions as $value => $title): ?><option value="<?= $escape($value) ?>" <?= (string) ($filters['assigned_to'] ?? '') === (string) $value ? 'selected' : '' ?>><?= $escape($title) ?></option><?php endforeach ?></select></label>
     <label><?= Text::_('COM_NICODE_FORM_STUDIO_USER_ID') ?><input name="user_id" type="number" min="1" value="<?= $escape($filters['user_id'] ?? '') ?>"></label>
     <label><?= Text::_('COM_NICODE_FORM_STUDIO_ID') ?><input name="id" type="number" min="1" value="<?= $escape($filters['id'] ?? '') ?>"></label>
     <label><?= Text::_('COM_NICODE_FORM_STUDIO_SORT') ?><select name="sort"><?php foreach ($data['sorts'] as $sort): ?><option value="<?= $escape($sort) ?>" <?= $sort === $data['sort'] ? 'selected' : '' ?>><?= Text::_('COM_NICODE_FORM_STUDIO_SORT_' . strtoupper($sort)) ?></option><?php endforeach ?></select></label>
@@ -41,16 +43,16 @@ $data = $this->data; $filters = $data['filters'];
   </details>
   <div class="nfs-admin-table"><table class="table"><caption><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSIONS') ?></caption><thead><tr>
     <th scope="col" <?= str_starts_with($data['sort'], 'id_') ? 'aria-sort="' . (str_ends_with($data['sort'], '_asc') ? 'ascending' : 'descending') . '"' : '' ?>><?= Text::_('COM_NICODE_FORM_STUDIO_ID') ?></th>
-    <?php foreach (['UUID', 'FORM', 'VERSION', 'RECEIVED', 'STATE', 'CHANNEL', 'ACTION_STATUS'] as $key): ?><th scope="col" <?= $key === 'RECEIVED' && str_starts_with($data['sort'], 'received_at_') ? 'aria-sort="' . (str_ends_with($data['sort'], '_asc') ? 'ascending' : 'descending') . '"' : '' ?>><?= Text::_('COM_NICODE_FORM_STUDIO_' . $key) ?></th><?php endforeach ?>
+    <?php foreach (['UUID', 'FORM', 'VERSION', 'RECEIVED', 'STATE', 'CHANNEL', 'ACTION_STATUS', 'ASSIGNED_TO'] as $key): ?><th scope="col" <?= $key === 'RECEIVED' && str_starts_with($data['sort'], 'received_at_') ? 'aria-sort="' . (str_ends_with($data['sort'], '_asc') ? 'ascending' : 'descending') . '"' : '' ?>><?= Text::_('COM_NICODE_FORM_STUDIO_' . $key) ?></th><?php endforeach ?>
     <?php $columnLabels = array_column($data['column_fields'], 'label', 'uuid'); foreach ($data['columns'] as $column): ?><th scope="col"><?= $escape($columnLabels[$column]) ?></th><?php endforeach ?>
   </tr></thead><tbody>
     <?php foreach ($data['rows'] as $row): ?><tr>
       <td><?= (int) $row['id'] ?></td>
       <th scope="row"><a href="<?= $escape(Route::_('index.php?' . http_build_query(['option' => 'com_nicode_form_studio', 'view' => 'submission', 'form_id' => $row['form_id'], 'id' => $row['id'], 'return_context' => $data['returnContext'] ?? '']), false)) ?>"><?= $escape($row['uuid']) ?></a></th>
-      <?php foreach (['form_name', 'form_version_id', 'received_at', 'state', 'channel', 'action_status'] as $key): ?><td><?= $escape($row[$key]) ?></td><?php endforeach ?>
+      <?php foreach (['form_name', 'form_version_id', 'received_at', 'state', 'channel', 'action_status', 'assignee_name'] as $key): ?><td><?= $escape($row[$key]) ?></td><?php endforeach ?>
       <?php foreach ($row['cells'] as $cell): ?><td title="<?= $escape($cell['label']) ?>"><?php if ($cell['masked']): ?><?= Text::_('COM_NICODE_FORM_STUDIO_SENSITIVE_MASKED') ?><?php elseif (!$cell['present']): ?>—<?php else: ?><pre><?= $escape(is_string($cell['value']) ? $cell['value'] : json_encode($cell['value'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) ?></pre><?php if ($cell['option_label'] !== null): ?><small><?= $escape($cell['option_label']) ?></small><?php endif ?><?php endif ?></td><?php endforeach ?>
     </tr><?php endforeach ?>
-    <?php if (!$data['rows']): ?><tr><td colspan="<?= 8 + count($data['columns']) ?>"><?= Text::_('JGLOBAL_NO_MATCHING_RESULTS') ?></td></tr><?php endif ?>
+    <?php if (!$data['rows']): ?><tr><td colspan="<?= 9 + count($data['columns']) ?>"><?= Text::_('JGLOBAL_NO_MATCHING_RESULTS') ?></td></tr><?php endif ?>
   </tbody></table></div>
   <?php if ($data['next_cursor'] !== null): ?><a class="btn btn-secondary" rel="next" href="<?= $escape(Route::_('index.php?' . http_build_query(['option' => 'com_nicode_form_studio', 'view' => 'submissions'] + $filters + ['sort' => $data['sort'], 'columns' => $data['columns'], 'field_filters' => json_encode($data['field_filters'], JSON_THROW_ON_ERROR), 'cursor' => $data['next_cursor']]), false)) ?>"><?= Text::_('JNEXT') ?></a><?php endif ?>
 </section>

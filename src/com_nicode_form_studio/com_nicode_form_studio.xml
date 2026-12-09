@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="component" method="upgrade">
   <name>com_nicode_form_studio</name>
-  <version>1.0.4</version>
+  <version>1.1.0-beta.1</version>
   <author>Nicode Studio</author>
-  <creationDate>2026-09</creationDate>
+  <creationDate>2026-12</creationDate>
   <license>GPL-2.0-or-later</license>
   <description>COM_NICODE_FORM_STUDIO_XML_DESCRIPTION</description>
   <namespace path="src">Nicode\Component\FormStudio</namespace>

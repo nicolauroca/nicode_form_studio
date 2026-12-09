@@ -74,7 +74,7 @@ for (const form of document.querySelectorAll('[data-nfs-search]')) {
   root.querySelector('[data-nfs-save-view]').addEventListener('submit', event => {
     event.preventDefault(); if (!form.reportValidity()) return; syncFilters();
     const name = event.currentTarget.elements.name.value; const filters = {};
-    for (const key of ['id', 'uuid', 'form_id', 'state', 'channel', 'action_status', 'received_from', 'received_to', 'user_id']) {
+    for (const key of ['id', 'uuid', 'form_id', 'state', 'channel', 'action_status', 'received_from', 'received_to', 'user_id', 'assigned_to']) {
       const value = form.elements[key].value; if (value !== '') filters[key] = value;
     }
     const columns = [...form.querySelectorAll('[name="columns[]"]:checked')].map(input => input.value);

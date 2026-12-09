@@ -37,6 +37,31 @@ final readonly class SubmissionAdministration
         });
     }
 
+    public function assignees(int $actor, int $form, string $search = ''): array
+    {
+        $this->assertAccess($actor, $form);
+        if (strlen($search) > 100) { throw new \InvalidArgumentException('Invalid user search.'); }
+        $users = $this->db->rows('SELECT id, name, username FROM ' . $this->db->quote('#__users') . ' WHERE block = 0 AND (name LIKE :name OR username LIKE :username) ORDER BY name, id LIMIT 200', [':name' => '%' . $search . '%', ':username' => '%' . $search . '%']);
+        return array_values(array_filter($users, fn(array $user): bool => ($this->authorize)((int) $user['id'], null, 'core.manage') && ($this->authorize)((int) $user['id'], $form, 'formstudio.submissions.view') && ($this->authorize)((int) $user['id'], $form, 'formstudio.submissions.manage')));
+    }
+    public function assign(int $actor, int $form, int $submission, int $expected, int $assignee): void
+    {
+        $this->assertAccess($actor, $form);
+        if ($expected < 0 || $assignee < 0) { throw new \InvalidArgumentException('Invalid assignment.'); }
+        if ($assignee > 0) {
+            $this->assertAccess($assignee, $form);
+            if (!$this->db->row('SELECT id FROM ' . $this->db->quote('#__users') . ' WHERE id = :id AND block = 0', [':id' => $assignee])) { throw new \DomainException('Assignee unavailable.'); }
+        }
+        $this->db->transaction(function () use ($actor, $form, $submission, $expected, $assignee): void {
+            $row = $this->lock($form, $submission);
+            if ($row['anonymized_at'] !== null) { throw new \DomainException('Anonymized response cannot be assigned.'); }
+            if ((int) ($row['assigned_to'] ?? 0) !== $expected) { throw new ConcurrentEdit('Assignment changed.'); }
+            if ($expected === $assignee) { return; }
+            $this->db->execute('UPDATE ' . $this->db->table('submissions') . ' SET assigned_to = :assignee WHERE id = :id AND form_id = :form', [':assignee' => $assignee ?: null, ':id' => $submission, ':form' => $form]);
+            $this->audit($actor, $form, $row['uuid'], 'assignment', ['previous_assignee' => $expected, 'assigned_to' => $assignee]);
+        });
+    }
+
     private function assertAccess(int $actor, int $form): void
     {
         foreach ([[null, 'core.manage'], [$form, 'formstudio.submissions.view'], [$form, 'formstudio.submissions.manage']] as [$scope, $permission]) {
@@ -45,7 +70,7 @@ final readonly class SubmissionAdministration
     }
     private function lock(int $form, int $submission): array
     {
-        return $this->db->row('SELECT uuid, state, anonymized_at FROM ' . $this->db->table('submissions') . ' WHERE id = :id AND form_id = :form FOR UPDATE', [':id' => $submission, ':form' => $form]) ?? throw new \OutOfBoundsException('Response not found.');
+        return $this->db->row('SELECT uuid, state, assigned_to, anonymized_at FROM ' . $this->db->table('submissions') . ' WHERE id = :id AND form_id = :form FOR UPDATE', [':id' => $submission, ':form' => $form]) ?? throw new \OutOfBoundsException('Response not found.');
     }
     private function audit(int $actor, int $form, string $uuid, string $event, array $metadata): void
     {

@@ -289,6 +289,15 @@ final readonly class FormCompiler
                 foreach (['subject', 'body_text', 'body_html'] as $key) { if (is_string($action['config'][$key] ?? null)) { $checkTokens($action['config'][$key], $templateTokens, '/actions/' . $i . '/config/' . $key); } }
                 foreach (['payload', 'headers'] as $key) { if (is_array($action['config'][$key] ?? null)) { foreach ($action['config'][$key] as $template) { if (is_string($template)) { $checkTokens($template, $templateTokens, '/actions/' . $i . '/config/' . $key); } } } }
             }
+            if (($action['type'] ?? '') === 'joomla_registration') {
+                if (($action['failure_policy'] ?? '') !== 'blocking') { $error('action.registration_policy', '/actions/' . $i, 'Account registration must block subsequent success actions on failure.'); }
+                foreach (\Nicode\FormStudio\Actions\RegistrationAction::FIELDS as $key => $type) {
+                    $target = $action['config'][$key] ?? '';
+                    if (!is_string($target) || !isset($fieldMap[$target]) || $fieldMap[$target]['type'] !== $type) { $error('action.registration_reference', '/actions/' . $i . '/config/' . $key, 'Select a registration field of the required type.'); }
+                    // A registration has one account identity, never repeated rows.
+                    if (is_string($target)) { foreach ($draft['elements'] as $candidate) { if ($candidate['uuid'] === $target && ($candidate['parent_uuid'] ?? null) !== null) { $error('action.registration_scope', '/actions/' . $i . '/config/' . $key, 'Registration fields must be at the root of the form.'); } } }
+                }
+            }
             if (isset($action['condition'])) { $this->condition($action['condition'], '/actions/' . $i . '/condition', $fieldMap, $diagnostics); }
             foreach (['email_field', 'reply_to_field'] as $reference) {
                 if (!isset($action['config'][$reference])) { continue; }

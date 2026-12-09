@@ -1,3 +1,4 @@
+import {emailRecipe} from './automation-recipes.js';
 import {mountEmailEditor} from './email-editor.js';
 /** Visual, typed condition/effect and action authoring; no executable configuration. */
 import {configurationObject} from './builder-model.js';
@@ -120,12 +121,27 @@ export function mountAutomationEditor(root, {draft, providers, changed, node, bu
   }
   function renderActions() {
     actions.replaceChildren();
+    const recipes = node('details'); recipes.append(node('summary', t('quick_automation')));
+    const recipientLabel = node('label', t('recipe_recipient')), recipient = node('input', undefined, {type:'email'}); recipientLabel.append(recipient);
+    const fieldLabel = node('label', t('action_email_field')), email = node('select'); email.append(node('option', t('none'), {value:''}));
+    for (const field of draft.fields.filter(field => field.type === 'email')) email.append(node('option', fieldName(field), {value:field.uuid}));
+    if (email.options.length === 2) email.selectedIndex = 1;
+    fieldLabel.append(email); recipes.append(node('p', t('recipe_help')), recipientLabel, fieldLabel);
+    for (const kind of ['notify', 'reply', 'both']) recipes.append(button(t('recipe_' + kind), () => {
+      recipient.required = kind !== 'reply'; email.required = kind !== 'notify';
+      if (!recipient.reportValidity() || !email.reportValidity()) return;
+      draft.actions.push(...emailRecipe(kind, {recipient:recipient.value.trim(), emailField:email.value, subject:t('recipe_subject'), reply:t('recipe_reply_body'), start:Math.max(-1, ...draft.actions.map(action => action.order ?? 0)) + 1}));
+      changed(); redraw();
+    })); actions.append(recipes);
+
     for (const [index, action] of draft.actions.entries()) {
       const card = node('fieldset', undefined, {class: 'nfs-automation-card', 'data-nfs-diagnostic-path': `/actions/${index}`}); card.append(node('legend', `${t(`action_type_${action.type}`)} ${index + 1}`));
       control(card, t('enabled'), action, 'enabled', {type: 'boolean'}, {default: true});
-      control(card, t('order'), action, 'order', {type: 'integer'}, {required: true});
-      select(card, t('failure_policy'), action.failure_policy ?? 'non_blocking', (providers.actions[action.type]?.failure_policies ?? []).map(id => [id, t(id)]), value => { action.failure_policy = value; });
+      const advanced = node('details'); advanced.append(node('summary', t('automation_advanced')));
+      control(advanced, t('order'), action, 'order', {type: 'integer'}, {required: true});
+      select(advanced, t('failure_policy'), action.failure_policy ?? 'non_blocking', (providers.actions[action.type]?.failure_policies ?? []).map(id => [id, t(id)]), value => { action.failure_policy = value; }); card.append(advanced);
       action.config ??= {};
+      if (action.type === 'joomla_registration') card.append(node('p', t('registration_help')));
       if (['email_notification', 'email_autoresponse'].includes(action.type)) mountEmailTemplatePicker(card, {root, draft, action, formId, isDirty, changed, redraw});
       for (const [key, schema] of Object.entries(providers.actions[action.type]?.configuration_schema?.properties ?? {})) {
         if (['email_notification', 'email_autoresponse'].includes(action.type) && ['subject','body_text','body_html','email_format'].includes(key)) continue;
@@ -147,7 +163,7 @@ export function mountAutomationEditor(root, {draft, providers, changed, node, bu
     }
     const add = node('div', undefined, {class: 'nfs-admin-toolbar'});
     for (const type of Object.keys(providers.actions)) add.append(button(`${t('add_action')}: ${t(`action_type_${type}`)}`, () => {
-      draft.actions.push({uuid: crypto.randomUUID(), type, enabled: true, order: draft.actions.length, failure_policy: 'non_blocking', config: {}}); changed(); redraw();
+      draft.actions.push({uuid: crypto.randomUUID(), type, enabled: true, order: draft.actions.length, failure_policy: type === 'joomla_registration' ? 'blocking' : 'non_blocking', config: {}}); changed(); redraw();
     })); actions.append(add);
   }
   function renderConditionalMessages() {

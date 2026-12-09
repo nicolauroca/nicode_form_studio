@@ -21,6 +21,8 @@ final class SubmissionController extends AdminJsonController
             return ['job_id' => $runtime->get(\Nicode\FormStudio\Application\ActionRetries::class)->enqueue($actor, self::integer($data['form_id'] ?? null, 1), self::integer($data['id'] ?? null, 1), $attempts)];
         }, true);
     }
+    public function assign(): void { $this->mutate('assign'); }
+    public function assignees(): void { $this->respond(fn(Container $runtime, int $actor): array => $runtime->get(\Nicode\FormStudio\Application\SubmissionAdministration::class)->assignees($actor, self::integer($this->input->get('form_id', null, 'raw'), 1), $this->input->getString('search', ''))); }
     public function state(): void { $this->mutate('state'); }
     public function note(): void { $this->mutate('note'); }
     public function saveView(): void { $this->mutateView(false); }
@@ -50,6 +52,7 @@ final class SubmissionController extends AdminJsonController
             if (!is_array($data)) { throw new \InvalidArgumentException('Invalid payload.'); }
             $service = $runtime->get(\Nicode\FormStudio\Application\SubmissionAdministration::class);
             $form = self::integer($data['form_id'] ?? null, 1); $id = self::integer($data['id'] ?? null, 1);
+            if ($operation === 'assign') { $service->assign($actor, $form, $id, self::integer($data['expected'] ?? null, 0), self::integer($data['assigned_to'] ?? null, 0)); return []; }
             if ($operation === 'note') { return ['note_id' => $service->addNote($actor, $form, $id, self::text($data, 'body', 16000))]; }
             $service->changeState($actor, $form, $id, self::text($data, 'expected', 32), self::text($data, 'state', 32));
             return ['state' => $data['state']];

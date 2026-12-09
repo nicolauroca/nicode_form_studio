@@ -38,6 +38,7 @@ if (!$postgres) {
 }
 echo ucfirst($engine) . " schema installed through Joomla DatabaseInterface.\n";
 Nicode\FormStudio\Infrastructure\Database\IdentitySchema::upgrade($driver);
+Nicode\FormStudio\Infrastructure\Database\WorkflowSchema::upgrade($driver);
 Nicode\FormStudio\Infrastructure\Database\InstanceSchema::upgrade($driver);
 Nicode\FormStudio\Infrastructure\Database\InstanceSchema::upgrade($driver);
 $connection = new Nicode\FormStudio\Infrastructure\Database\Connection($driver);

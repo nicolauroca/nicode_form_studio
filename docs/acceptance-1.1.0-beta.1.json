@@ -1,0 +1,43 @@
+{
+  "version": "1.1.0-beta.1",
+  "phase": "beta",
+  "date": "2026-12-09",
+  "artifact": "dist/pkg_nicode_form_studio-1.1.0-beta.1.zip",
+  "sha256": "b85fac764e65aec07935e6a0ecc419625409f0faad926f2792d97389f9bd0b26",
+  "environment": {
+    "joomla": "6.0.0",
+    "php": "8.5.8",
+    "database": "MariaDB 11.4.5"
+  },
+  "automated": {
+    "php_tests": 308,
+    "javascript_tests": 178,
+    "failures": 0,
+    "database_suite": "passed",
+    "php_lint": "passed",
+    "normative_originals": "64 entries verified",
+    "deterministic_build": "two identical builds; altered/extra/missing entries rejected"
+  },
+  "native": [
+    "40-step product acceptance",
+    "11 starters plus blank; create/reload/preview/CSRF/rollback",
+    "7 help topics and publication transitions",
+    "11 administrator views with fixed five-section navigation",
+    "registration: immediate/user/admin activation policies; duplicate/mismatch/disabled rejection; live password privacy; replay without duplicate effects",
+    "simulation: real validation, HTML escaping, conditions, CSRF, no account/submission/mail writes",
+    "assignment: permission checks, persistence, concurrent change rejection, assigned/unassigned search",
+    "isolated lifecycle: update, preserve uninstall/reinstall, ACL and configuration retention, child removal protection, bounded form deletion"
+  ],
+  "browser": [
+    "native-rendered visual fixtures: initial field/property load, label undo/redo, email recipe insertion and undo, privacy undo/redo across tabs",
+    "light canvas and dark Actions at 390px, no document overflow",
+    "no console errors observed in these operations"
+  ],
+  "limits": [
+    "SMTP was captured locally, not delivered externally",
+    "browser visual fixtures and native HTTP mutation tests are separate evidence",
+    "additional mandatory Joomla profile-plugin fields need a specific integration",
+    "no fresh claim for other Joomla/PHP/database combinations",
+    "beta for user installation/testing, not stable release certification"
+  ]
+}

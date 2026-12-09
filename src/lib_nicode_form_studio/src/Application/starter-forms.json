@@ -1003,5 +1003,72 @@
         }
       }
     ]
+  },
+  {
+    "id": "joomla-registration",
+    "title": {
+      "es-ES": "Registro de usuario Joomla",
+      "en-GB": "Joomla user registration"
+    },
+    "description": {
+      "es-ES": "Cuenta Joomla con nombre, usuario, correo y confirmación de contraseña.",
+      "en-GB": "Joomla account with name, username, email and password confirmation."
+    },
+    "note": {
+      "es-ES": "Respeta el registro, grupo y activación configurados en Joomla. Las contraseñas no se almacenan en las respuestas. Los plugins de perfil con campos obligatorios adicionales requieren adaptación.",
+      "en-GB": "Uses Joomla registration, group and activation settings. Passwords are never stored in responses. Profile plugins with additional required fields need integration."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {}
+      },
+      {
+        "name": "username",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre de usuario",
+          "en-GB": "Username"
+        },
+        "required": true,
+        "config": {}
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email"
+        },
+        "required": true,
+        "config": {}
+      },
+      {
+        "name": "password",
+        "type": "password",
+        "label": {
+          "es-ES": "Contraseña",
+          "en-GB": "Password"
+        },
+        "required": true,
+        "config": {}
+      },
+      {
+        "name": "password_confirm",
+        "type": "password",
+        "label": {
+          "es-ES": "Repetir contraseña",
+          "en-GB": "Confirm password"
+        },
+        "required": true,
+        "config": {}
+      }
+    ]
   }
 ]

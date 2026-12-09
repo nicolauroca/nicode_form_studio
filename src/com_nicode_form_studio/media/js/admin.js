@@ -1,3 +1,4 @@
+import {createDraftHistory} from './draft-history.js';
 import './admin-shell.js';
 import {updatePublicationHelp} from './publication-help.js';
 import {mountStarterForms} from './starter-forms.js';
@@ -75,7 +76,7 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
     for (const [control] of controls) control.disabled = true;
     try { await operation(); }
     catch (error) { announce(error.message || t('unexpected_error'), true); if (error.diagnostics) diagnostics(error.diagnostics); }
-    finally { for (const [control, disabled] of controls) control.disabled = disabled; busy = false; if (document.activeElement !== root.querySelector('[data-nfs-publish-next] summary') && previousFocus?.isConnected && !previousFocus.disabled) previousFocus.focus({preventScroll:true}); }
+    finally { for (const [control, disabled] of controls) control.disabled = disabled; busy = false; if (root.hasAttribute('data-nfs-editor')) updateHistory(); if (document.activeElement !== root.querySelector('[data-nfs-publish-next] summary') && document.activeElement !== root.querySelector('[data-nfs-test-report]') && previousFocus?.isConnected && !previousFocus.disabled) previousFocus.focus({preventScroll:true}); }
   }
   mountStarterForms(root);
   root.querySelector('[data-nfs-create]')?.addEventListener('submit', event => {
@@ -98,7 +99,11 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
   let revision = Number(data.form.draft_revision), dirty = false, settingsDirty = false, permissionsDirty = false, selected = null;
   mountDefinitionTransfer(root, () => ({id: Number(data.form.id), revision, name: draft.name, alias: data.form.alias, dirty: dirty || settingsDirty || permissionsDirty || Boolean(root.querySelector('[data-nfs-publish-comment]')?.value)}));
   mountTemplateCapture(root, () => ({id: Number(data.form.id), revision, name: draft.name, dirty: dirty || settingsDirty || permissionsDirty}));
-  const changed = () => { dirty = true; diagnostics([]); announce(t('unsaved')); };
+  let history;
+  const changed = () => { dirty = true; diagnostics([]); announce(t('unsaved')); history?.record(draft); updateHistory(); };
+  function updateHistory() {
+    for (const control of root.querySelectorAll('[data-nfs-history]')) control.disabled = busy || !(control.dataset.nfsHistory === 'undo' ? history?.canUndo : history?.canRedo);
+  }
   window.addEventListener('beforeunload', event => { if (dirty || settingsDirty || permissionsDirty || root.querySelector('[data-nfs-publish-comment]')?.value) { event.preventDefault(); event.returnValue = ''; } });
   for (const input of root.querySelectorAll('[data-nfs-setting]')) input.addEventListener('input', () => { settingsDirty = true; announce(t('settings_unsaved')); });
   root.querySelector('[data-nfs-name]').addEventListener('input', event => { draft.name = event.target.value; changed(); });
@@ -142,7 +147,16 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
             renderTree(); root.querySelector(`[data-nfs-tree-toggle="${element.uuid}"]`)?.focus();
           }, {'aria-label':`${t(children.hidden ? 'expand_branch' : 'collapse_branch')}: ${label(element)}`, 'aria-expanded':String(!children.hidden), 'aria-controls':children.id, 'data-nfs-tree-toggle':element.uuid}));
         }
-        row.append(button(label(element), () => choose(element.uuid), {'aria-pressed': String(element.uuid === selected), draggable:'true', 'data-nfs-tree-item':element.uuid}));
+        const tile = button('', () => choose(element.uuid), {'aria-pressed': String(element.uuid === selected), draggable:'true', 'data-nfs-tree-item':element.uuid});
+        tile.append(node('strong', label(element)));
+        const field = draft.fields.find(field => field.uuid === element.uuid);
+        tile.append(node('span', typeLabel(field?.type ?? element.type, Boolean(field)), {class:'nfs-canvas-type'}));
+        if (field) {
+          const sample = field.options?.length ? field.options.slice(0, 3).map(option => option.label).join(' · ') : field.config?.placeholder || t('canvas_input');
+          tile.append(node('span', sample, {class:'nfs-canvas-sample', 'aria-hidden':'true'}));
+          if (field.config?.required) tile.append(node('span', t('canvas_required'), {class:'nfs-canvas-type'}));
+        }
+        row.append(tile);
         li.append(row); if (children.childElementCount) li.append(children); list.append(li);
       }
       return list;
@@ -189,7 +203,7 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
       for (const key of ['elements','fields','rules','translations']) {
         if (Object.hasOwn(result.draft, key)) draft[key] = result.draft[key];
       }
-      revision = result.revision; dirty = false;
+      revision = result.revision; dirty = false; history.record(draft); updateHistory();
       for (const panel of root.querySelectorAll('[data-nfs-logic-panel], [data-nfs-validator-panel]')) panel.dispatchEvent(new Event('nfs:panelshown'));
       root.querySelector('[data-nfs-translations]')?.closest('[data-nfs-tab-panel]')?.dispatchEvent(new Event('nfs:panelshown'));
       choose(result.selected); announce(t('saved'));
@@ -284,7 +298,10 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
     revision = result.revision; dirty = false; announce(t('saved'));
     root.querySelector('[data-nfs-form-title]').textContent = draft.name;
   }
+  let previewInstance = null, previewRevision = null, previewVersion = 0, previewLocale = 'en-GB';
   function showPreview(result) {
+    previewInstance = null; previewRevision = result.revision; previewVersion = result.version_id; previewLocale = result.locale;
+    root.querySelector('[data-nfs-test-report]')?.replaceChildren();
     diagnostics(result.diagnostics);
     const section = root.querySelector('[data-nfs-preview]');
     tabs.select('preview', {focus:true, scroll:true});
@@ -296,15 +313,45 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
       const form = iframe.contentDocument?.querySelector('[data-nfs-form]');
       if (form) createInitializer(form => {
         const preview = {id:Number(data.form.id), revision:result.revision, version:result.version_id, locale:result.locale};
-        return createFormInstance(form,
+        const instance = createFormInstance(form,
           (values, signal) => api('previewOptions', {...preview, values, instances:JSON.parse(form.querySelector('[name="nfs_instances"]')?.value ?? 'null')}, {}, signal),
           async (body, signal) => ({ok:true, ...await api('previewRows', {...preview, ...JSON.parse(body.get('row_change')), instance:form.id, values:JSON.parse(body.get('nfs_values')), instances:JSON.parse(body.get('nfs_instances'))}, {}, signal)}));
+        if (instance?.then) return instance.then(value => { previewInstance = value; return value; });
+        previewInstance = instance; return instance;
       })(form);
     };
     const sheet = new URL('../media/com_nicode_form_studio/css/formstudio.css', location.href).href;
     const locale = /^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8}){0,3}$/.test(result.locale) ? result.locale : 'en-GB';
     iframe.srcdoc = `<html lang="${locale}"><head><meta charset="utf-8"><link rel="stylesheet" href="${sheet}"></head><body class="nfs-preview-page">${node('h1', result.title ?? draft.name).outerHTML}${result.html}</body></html>`;
   }
+  root.querySelector('[data-nfs-test]')?.addEventListener('click', () => run(async () => {
+    if (!previewInstance || previewVersion !== 0 || dirty || previewRevision !== revision || previewInstance.pending) { announce(t('test_refresh'), true); return; }
+    const values = {};
+    for (const field of previewInstance.spec.fields) if (!['file', 'multiple-files'].includes(field.type)) values[field.uuid] = previewInstance.read(field);
+    const report = await api('test', {id:Number(data.form.id), revision, locale:previewLocale, values, instances:JSON.parse(previewInstance.form.querySelector('[name="nfs_instances"]')?.value ?? 'null')});
+    const host = root.querySelector('[data-nfs-test-report]'); host.replaceChildren();
+    diagnostics(report.diagnostics);
+    host.append(node('h3', t('test_results')), node('p', t(report.compiled ? 'test_compile_ok' : 'test_compile_failed')), node('p', t(report.valid ? 'test_validation_ok' : 'test_validation_failed')));
+    for (const [uuid, errors] of Object.entries(report.errors)) {
+      const field = draft.fields.find(field => uuid.startsWith(field.uuid));
+      host.append(node('p', `${field?.config?.label || field?.name || uuid}: ${errors.join(', ')}`));
+    }
+    for (const action of report.actions) {
+      const card = node('section'); card.append(node('h4', `${t('action_type_' + action.type)} · ${t('test_' + action.state)}`));
+      for (const [key, content] of Object.entries(action.content)) {
+        card.append(node('h5', t('action_' + key)));
+        if (key === 'body_html') {
+          const frame = node('iframe', undefined, {sandbox:'', title:t('email_preview'), referrerpolicy:'no-referrer'});
+          frame.srcdoc = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">' + content;
+          card.append(frame);
+        } else card.append(node('pre', content));
+      }
+      host.append(card);
+    }
+    for (const check of report.configuration ?? []) host.append(node('p', t('test_' + check)));
+    for (const check of report.manual) host.append(node('p', t('test_manual_' + check)));
+    host.focus(); announce(t('test_finished'));
+  }, false));
   async function loadPermissions(group = 1) {
     const result = await api('permissions', null, {id: Number(data.form.id), group});
     if (result.revision !== revision) throw new Error(t('concurrent_edit'));
@@ -428,6 +475,10 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
   mountValidatorEditor(root, {draft, providers: data.providers.validators, changed, node, button, control, t});
   const translationEditor = mountTranslationEditor(root, {draft, changed, node, button, t});
   const translationLocale = translationEditor.locale;
+  let preferencesEvents;
+  function renderPreferences() {
+  preferencesEvents?.abort(); preferencesEvents = new AbortController();
+  for (const selector of ['[data-nfs-privacy]', '[data-nfs-security]', '[data-nfs-after-submit]']) root.querySelector(selector).replaceChildren();
   const policy = (owner, key) => owner[key] = configurationObject(owner[key]);
   const choices = values => ({type: 'string', enum: values, enumLabels: Object.fromEntries(values.map(value => [value, t(`choice_${value}`)]))});
   const privacy = policy(draft, 'privacy'), retention = policy(privacy, 'retention'), persistence = policy(draft, 'persistence');
@@ -479,9 +530,24 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
     }
     if (!eligible.length && !selected.length) preservedFields.append(node('p', t(labelKey + '_empty')));
   };
-  postPanel.closest('[data-nfs-tab-panel]').addEventListener('nfs:panelshown', renderPreservedFields);
+  postPanel.closest('[data-nfs-tab-panel]').addEventListener('nfs:panelshown', renderPreservedFields, {signal:preferencesEvents.signal});
   renderPreservedFields();
   }
+  }
+  renderPreferences();
+  history = createDraftHistory(draft);
+  for (const trigger of root.querySelectorAll('[data-nfs-history]')) trigger.addEventListener('click', () => {
+    if (busy) return;
+    const restored = history[trigger.dataset.nfsHistory](); if (!restored) return;
+    for (const key of Object.keys(draft)) delete draft[key]; Object.assign(draft, restored);
+    selected = draft.elements.some(element => element.uuid === selected) ? selected : null;
+    root.querySelector('[data-nfs-name]').value = draft.name;
+    renderPreferences(); renderTree(); renderInspector();
+    for (const panel of root.querySelectorAll('[data-nfs-tab-panel]')) panel.dispatchEvent(new Event('nfs:panelshown'));
+    dirty = true; diagnostics([]); announce(t('unsaved')); updateHistory();
+  });
+  updateHistory();
+  selected = draft.fields[0]?.uuid ?? draft.elements[0]?.uuid ?? null;
   renderTree(); renderInspector();
   if (data.form.state === 'deleting') {
     for (const control of root.querySelectorAll('button,input,select,textarea')) {

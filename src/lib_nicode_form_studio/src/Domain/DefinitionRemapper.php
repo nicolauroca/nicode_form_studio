@@ -95,6 +95,9 @@ final readonly class DefinitionRemapper
                 foreach (['email_field', 'reply_to_field'] as $key) { if (isset($config[$key])) { $config[$key] = $reference($config[$key]); } }
                 if (is_array($config['attachment_fields'] ?? null)) { $config['attachment_fields'] = array_map($reference, $config['attachment_fields']); }
             }
+            if ($action['type'] === 'joomla_registration') {
+                foreach (array_keys(\Nicode\FormStudio\Actions\RegistrationAction::FIELDS) as $key) { if (isset($config[$key])) { $config[$key] = $reference($config[$key]); } }
+            }
             if (in_array($action['type'], ['email_notification', 'email_autoresponse', 'webhook'], true)) {
                 foreach (['subject', 'body_text', 'body_html'] as $key) { if (isset($config[$key])) { $config[$key] = $this->template($config[$key], $map); } }
                 foreach (['payload', 'headers'] as $key) { foreach ($config[$key] ?? [] as $name => $template) { $config[$key][$name] = $this->template($template, $map); } }

@@ -24,7 +24,7 @@ $credentials = json_decode(file_get_contents($credentialsFile), true, flags: JSO
 $request('', $hidden + ['username' => $credentials['username'], 'passwd' => $credentials['password']]); unset($credentials);
 $page = $request('?option=com_nicode_form_studio&view=newform'); $dom = $xpath($page['body']);
 file_put_contents($root . '/build/starter-newform.html', $page['body']);
-if ($page['status'] !== 200 || $dom->query('//input[@name="starter"]')->length !== 11
+if ($page['status'] !== 200 || $dom->query('//input[@name="starter"]')->length !== 12
     || $dom->query('//nav[@class="nfs-primary-nav"]/a')->length !== 5
     || $dom->query('//a[@data-nfs-section="forms" and @aria-current="location"]')->length !== 1
     || $dom->query('//a[@id="toolbar-nfs-back" and contains(@href,"view=forms")]')->length !== 1
@@ -62,7 +62,7 @@ foreach ($catalog as $item) {
     $result = $api('create', $payload); $created[] = $result['id'];
     $record = $api('record', query: ['id' => $result['id']]);
     if ($record['form']['state'] !== 'draft' || $record['form']['published_version_id'] !== null || $result['revision'] !== 1
-        || count($record['draft']['fields']) !== count($item['fields']) || $record['draft']['actions'] !== []
+        || count($record['draft']['fields']) !== count($item['fields']) || count($record['draft']['actions']) !== ($item['id'] === 'joomla-registration' ? 1 : 0)
         || $record['draft']['persistence'] !== $blankRecord['draft']['persistence']) { throw new RuntimeException('Starter draft incomplete: ' . $item['id']); }
     $ids = array_column($record['draft']['fields'], 'uuid');
     if (array_intersect($ids, $identities) !== []) { throw new RuntimeException('Starter identities reused.'); } $identities = array_merge($identities, $ids);
@@ -80,5 +80,5 @@ foreach ($catalog as $item) {
 $mail = $api('create', ['name' => 'Starter QA mail', 'alias' => 'starter-mail-' . bin2hex(random_bytes(5)), 'starter' => 'contact-simple', 'locale' => 'en-GB', 'recipient' => 'owner@example.test']);
 $mailRecord = $api('record', query: ['id' => $mail['id']]);
 if ($mailRecord['draft']['actions'][0]['config']['to'] !== ['owner@example.test'] || $mailRecord['draft']['fields'][0]['config']['label'] !== 'Full name') { throw new RuntimeException('Mail or content language lost.'); }
-file_put_contents($root . '/build/starter-acceptance-results.json', json_encode(['passed' => true, 'starters' => 10, 'created_ids' => $created, 'package_sha256' => hash_file('sha256', $root . '/build/development-package/pkg_nicode_form_studio.zip'), 'checks' => ['native picker/navigation', 'blank creation', 'atomic rejection', 'CSRF rejection', 'independent identities', 'default persistence', 'editor reload', 'ten previews', 'contact publication', 'English optional mail draft']], JSON_PRETTY_PRINT));
-echo "Native starters: ten drafts, reload/preview, independent identities, blank form, CSRF, rollback, persistence, optional mail and publication passed.\n";
+file_put_contents($root . '/build/starter-acceptance-results.json', json_encode(['passed' => true, 'starters' => count($catalog), 'created_ids' => $created, 'package_sha256' => hash_file('sha256', $root . '/build/development-package/pkg_nicode_form_studio.zip'), 'checks' => ['native picker/navigation', 'blank creation', 'atomic rejection', 'CSRF rejection', 'independent identities', 'default persistence', 'editor reload', 'eleven previews', 'contact publication', 'English optional mail draft']], JSON_PRETTY_PRINT));
+echo "Native starters: eleven drafts, reload/preview, independent identities, blank form, CSRF, rollback, persistence, optional mail and publication passed.\n";

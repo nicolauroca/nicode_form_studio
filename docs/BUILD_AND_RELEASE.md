@@ -1,8 +1,13 @@
 # Build and release
 
-Nicode Form Studio is in development. Source manifests retain the inherited
-version `1.0.4`; no stable release of the renamed product is claimed.
-The current development artifact is built from source as described below.
+The current install/test candidate is **1.1.0-beta.1**, with registration, draft
+history, test bench, email recipes and response assignment. See
+[installation and test steps](TEST_THIS_BUILD.md). Build the development package,
+run exact-package native acceptance and `php tests/build-package.php`, then run
+`php tools/build-candidate.php`. Promotion requires matching package hashes for
+product, expansion, starter, guidance, lifecycle and reproducibility reports.
+The candidate is explicitly not a stable-release declaration.
+
 Historical packages and acceptance records in `dist/` belong to Nicode EasyForms
 and remain unchanged. Their installation, database and accessibility results do
 not establish acceptance of this renamed product.

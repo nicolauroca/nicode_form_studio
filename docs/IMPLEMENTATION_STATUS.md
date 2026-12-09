@@ -1,4 +1,4 @@
-> Current status (2026-12-09): Nicode Form Studio remains in development. Targeted current-package evidence is in NORMATIVE_ADOPTION.md. The stable predecessor release and requirement closure below are historical evidence, not stable-release acceptance of the renamed package.
+> Current status (2026-12-09): Nicode Form Studio 1.1.0-beta.1 is the expanded installation/test candidate. See [current scope and test instructions](TEST_THIS_BUILD.md). Historical predecessor acceptance below is not a stable-release declaration for this beta.
 
 # Implementation status
 
@@ -11,8 +11,8 @@ are working states, never completed requirement claims. Complete requirements: 1
 
 - PHP 8.5.8 and Node 24.15.0 available.
 - `php tools/lint.php`: passed at last recorded run.
-- `php tests/run.php --joomla`: 306 tests, 0 failures.
-- `node tools/test-js.mjs`: 175 tests, 0 failures.
+- `php tests/run.php --joomla`: 308 tests, 0 failures.
+- `node tools/test-js.mjs`: 178 tests, 0 failures.
 - Official Joomla 6.0.0 archive SHA-256 verified; core installed in the isolated fixture database. Native package installation and preserve uninstall/reinstall are verified by tests/joomla-lifecycle.php; this is not full release acceptance.
 - Isolated MariaDB 11.4.5 on 127.0.0.1:13367; official archive SHA-256 verified.
 - `php tests/database.php`: persistence, publication, replay, search, leases, actions, privacy, export, ingress and administrative service scenarios passed.

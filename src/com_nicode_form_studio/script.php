@@ -44,6 +44,7 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
         require_once JPATH_LIBRARIES . '/nicode_form_studio/autoload.php';
         \Nicode\FormStudio\Infrastructure\Database\IdentitySchema::upgrade($this->getDatabase());
         \Nicode\FormStudio\Infrastructure\Database\InstanceSchema::upgrade($this->getDatabase());
+        \Nicode\FormStudio\Infrastructure\Database\WorkflowSchema::upgrade($this->getDatabase());
         $state = $this->rows('SELECT state_json FROM #__nicode_form_studio_installation_state WHERE state_key = :key', [':key' => 'component']);
         if ($state !== []) { $this->restore(json_decode($state[0]['state_json'], true, 512, JSON_THROW_ON_ERROR)); }
         $this->execute('DELETE FROM #__nicode_form_studio_installation_state WHERE state_key = :key', [':key' => 'schema']);

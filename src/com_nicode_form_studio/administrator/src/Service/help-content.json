@@ -4,11 +4,12 @@
       "title": "Crear tu primer formulario",
       "intro": "Empieza con una plantilla o en blanco. La guía es opcional: puedes ir directamente a la tarea que necesitas.",
       "steps": [
-        "En Formularios → Nuevo elige una de las diez bases o En blanco. Revisa sus campos, idioma, nombre y alias. El destinatario de avisos es opcional.",
+        "En Formularios → Nuevo elige una de las once bases o En blanco. Revisa sus campos, idioma, nombre y alias. El destinatario de avisos es opcional.",
         "Pulsa Crear borrador y editar. En Campos, selecciona un elemento de Estructura para ver sus propiedades. Ajusta etiquetas, opciones y campos obligatorios.",
         "En Acciones configura lo que debe ocurrir al recibir una respuesta. Si no añades una acción de correo, no se enviarán avisos. Revisa también Datos y privacidad.",
-        "Guarda el borrador y abre Vista previa. Comprueba los campos y condiciones en escritorio y móvil; la vista previa no realiza un envío real.",
-        "Compila y publica cuando esté revisado. Después debes mostrarlo mediante un elemento de menú o un módulo. El borrador y la versión publicada son independientes."
+        "Guarda el borrador y abre Vista previa. Rellena datos ficticios y pulsa Probar todo para validar respuestas y simular acciones. Revisa también escritorio y móvil. La prueba no crea cuentas, envíos ni correos.",
+        "Compila y publica cuando esté revisado. Después debes mostrarlo mediante un elemento de menú o un módulo. El borrador y la versión publicada son independientes.",
+        "Deshacer/Rehacer conserva el diseño de esta sesión. Para crear cuentas, elige Registro de usuario Joomla y habilita el registro en Usuarios → Opciones; la activación y grupo se toman de Joomla."
       ],
       "check": "Debes poder abrir el editor de nuevo y encontrar los campos guardados. Las plantillas no crean cuentas Joomla ni reservan o cobran automáticamente.",
       "next": "publish"
@@ -34,7 +35,8 @@
         "Escribe el asunto y el contenido. Usa los controles de inserción para añadir un campo, su etiqueta o todas las respuestas autorizadas, sin escribir identificadores manualmente.",
         "Elige texto plano o HTML y revisa la vista previa. En HTML conserva una alternativa de texto útil. Los adjuntos se seleccionan expresamente y requieren almacenamiento configurado.",
         "Revisa qué campos permiten incluir sus datos en correos. Los campos sensibles se excluyen por defecto y las contraseñas no se incluyen. No uses la dirección del visitante como remitente del sitio; usa el campo de respuesta cuando corresponda.",
-        "Comprueba el correo de Joomla y publica los cambios. Haz un envío real con datos ficticios y comprueba la acción y el buzón. Una entrega aceptada por el servidor no garantiza llegada a la bandeja de entrada."
+        "Comprueba el correo de Joomla y publica los cambios. Haz un envío real con datos ficticios y comprueba la acción y el buzón. Una entrega aceptada por el servidor no garantiza llegada a la bandeja de entrada.",
+        "Para empezar rápido, usa Añadir una automatización habitual. Revisa las acciones generadas y prueba el contenido con datos ficticios desde Vista previa → Probar todo."
       ],
       "check": "Una notificación necesita destinatario. Una autorespuesta necesita un campo de correo válido. Si falta un mensaje, consulta la guía de resolución antes de repetir envíos.",
       "next": "troubleshooting"
@@ -73,7 +75,8 @@
         "Abre una respuesta para consultar sus datos permitidos y el estado de las acciones. Un envío recibido y un correo entregado no son el mismo resultado.",
         "Para exportar, revisa los campos y los datos sensibles autorizados. La exportación puede ejecutarse como trabajo; consulta su estado y descarga el resultado cuando esté terminado.",
         "Si una acción ha fallado, identifica primero la causa. No vuelvas a enviar todo el formulario ni repitas automáticamente una operación cuyo resultado sea incierto.",
-        "Si no ves los datos esperados, comprueba los permisos, la persistencia elegida y la política de conservación. No se pueden recuperar valores que no se almacenaron."
+        "Si no ves los datos esperados, comprueba los permisos, la persistencia elegida y la política de conservación. No se pueden recuperar valores que no se almacenaron.",
+        "En el detalle puedes buscar y asignar un responsable autorizado. Usa Asignadas a mí o Sin asignar en el listado. La asignación no concede permisos nuevos y sus cambios quedan auditados."
       ],
       "check": "Usa datos ficticios para probar el recorrido completo y evita compartir exportaciones o diagnósticos con datos privados.",
       "next": "troubleshooting"
@@ -98,11 +101,13 @@
       "title": "Create your first form",
       "intro": "Start with a template or a blank form. This guide is optional; go directly to the task you need.",
       "steps": [
-        "Open Forms → New and choose one of the ten starters or Blank form. Review its fields, language, name and alias. A notification recipient is optional.",
+        "Open Forms → New and choose one of the eleven starters or Blank form. Review its fields, language, name and alias. A notification recipient is optional.",
         "Choose Create draft and edit. In Fields, select a Structure item to see its properties. Adjust labels, options and required fields.",
         "In Actions, configure what happens after a response. Without an email action, no notification is sent. Review Data and privacy too.",
         "Save the draft and open Preview. Check fields and conditions on desktop and mobile; preview does not perform a real submission.",
-        "Compile and publish when reviewed. Then place the form using a menu item or module. The draft and published version remain independent."
+        "Compile and publish when reviewed. Then place the form using a menu item or module. The draft and published version remain independent.",
+        "Undo/Redo retains this session’s design history. To create accounts, choose Joomla user registration and enable registration in Users → Options; activation and group settings come from Joomla.",
+        "In Preview, enter fictional data and use Test everything to validate the answers and simulate actions. No accounts, submissions or email deliveries are created. Public access, CAPTCHA, uploads and delivery still need live tests."
       ],
       "check": "Reopen the editor and check that your fields are saved. Starters do not create Joomla accounts, book appointments or take payments automatically.",
       "next": "publish"
@@ -128,7 +133,8 @@
         "Write the subject and content. Use the insertion controls for individual values, labels or all permitted answers, without entering internal identifiers.",
         "Choose plain text or HTML and review the preview. Keep a useful text alternative for HTML. Attachments require explicit selection and configured storage.",
         "Review which fields permit email disclosure. Sensitive fields are excluded by default and passwords are never included. Do not use the visitor address as the site sender; choose a reply-to field when appropriate.",
-        "Check Joomla mail settings and publish the changes. Submit fictional data and check the action and inbox. Server acceptance does not guarantee inbox delivery."
+        "Check Joomla mail settings and publish the changes. Submit fictional data and check the action and inbox. Server acceptance does not guarantee inbox delivery.",
+        "For a quick start, use Add a common automation. Review the generated actions and test their content with fictional data using Preview → Test everything."
       ],
       "check": "A notification needs a recipient. An autoresponse needs a valid email field. If mail is missing, consult troubleshooting before repeating submissions.",
       "next": "troubleshooting"
@@ -167,7 +173,8 @@
         "Open a response to inspect permitted data and action status. Receiving a submission and delivering an email are different outcomes.",
         "Before exporting, review selected fields and authorized sensitive data. Exports may run as jobs; check their status and download the result when complete.",
         "If an action failed, identify the cause first. Do not resubmit the whole form or automatically repeat an operation with an uncertain outcome.",
-        "For missing data, check permissions, persistence and retention. Values that were never stored cannot be recovered."
+        "For missing data, check permissions, persistence and retention. Values that were never stored cannot be recovered.",
+        "In a response detail, search for and assign an authorized owner. Use Assigned to me or Unassigned in the list. Assignment grants no new permissions and its changes are audited."
       ],
       "check": "Use fictional data for end-to-end testing and avoid sharing exports or diagnostics containing private data.",
       "next": "troubleshooting"

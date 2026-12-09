@@ -100,6 +100,7 @@ final class DisplayController extends BaseController
             $filters = [];
             foreach (['uuid', 'state', 'channel', 'action_status', 'received_from', 'received_to'] as $key) { $value = $this->input->getString($key, ''); if ($value !== '') { $filters[$key] = $value; } }
             foreach (['id', 'form_id', 'user_id'] as $key) { $value = $this->input->getInt($key); if ($value > 0) { $filters[$key] = $value; } }
+            if ($this->input->getString('assigned_to', '') !== '') { $filters['assigned_to'] = $this->input->getString('assigned_to'); }
             $cursor = $this->input->getString('cursor', '');
             $rawFields = $this->input->get('field_filters', '[]', 'raw');
             if (!is_string($rawFields) || strlen($rawFields) > 32768) { throw new \InvalidArgumentException('Invalid field filters.'); }
@@ -138,6 +139,7 @@ final class DisplayController extends BaseController
             $filters = [];
             foreach (['search', 'state', 'language'] as $key) { $value = $this->input->getString($key, ''); if ($value !== '') { $filters[$key] = $value; } }
             foreach (['access', 'author'] as $key) { $value = $this->input->getInt($key); if ($value > 0) { $filters[$key] = $value; } }
+            if ($this->input->getString('assigned_to', '') !== '') { $filters['assigned_to'] = $this->input->getString('assigned_to'); }
             $cursor = $this->input->getString('cursor', '');
             $data += $runtime->get(FormListing::class)->page($actor, $filters, $cursor === '' ? null : $cursor);
             $data['filters'] = $filters;

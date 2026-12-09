@@ -37,8 +37,8 @@ final class StarterForms
             $draft['elements'][] = ['uuid' => $uuid, 'type' => 'field', 'parent_uuid' => null];
             $draft['fields'][] = ['uuid' => $uuid, 'name' => $field['name'], 'type' => $field['type'],
                 'config' => ['label' => $field['label'], 'required' => $field['required']] + $field['config'],
-                'options' => $field['options'] ?? [], 'sensitive' => $field['type'] === 'file',
-                'include_email' => $field['type'] !== 'file'];
+                'options' => $field['options'] ?? [], 'sensitive' => in_array($field['type'], ['file', 'password'], true),
+                'include_email' => !in_array($field['type'], ['file', 'password'], true)];
             if ($field['type'] === 'email') { $email = $uuid; }
         }
         // Require a phone only when that contact method is selected.
@@ -49,10 +49,17 @@ final class StarterForms
                 'effects' => [['type' => 'required', 'target' => $ids['phone']]]];
         }
         $draft['post_submit'] = ['messages' => ['success_heading' => $locale === 'es-ES' ? 'Gracias. Hemos recibido tu respuesta.' : 'Thank you. Your response has been received.']];
+        if ($key === 'joomla-registration') {
+            $ids = array_column($draft['fields'], 'uuid', 'name');
+            $draft['validators'][] = ['type' => 'confirmation', 'config' => ['fields' => [$ids['password'], $ids['password_confirm']]]];
+            $draft['actions'][] = ['uuid' => Uuid::create(), 'type' => 'joomla_registration', 'enabled' => true, 'order' => 0, 'failure_policy' => 'blocking',
+                'config' => ['name_field' => $ids['full_name'], 'username_field' => $ids['username'], 'email_field' => $ids['email'], 'password_field' => $ids['password'], 'password_confirm_field' => $ids['password_confirm']]];
+            $draft['post_submit']['messages']['success_heading'] = $locale === 'es-ES' ? 'Registro recibido. Revisa tu correo y los pasos de activación de Joomla.' : 'Registration received. Check your email and Joomla activation steps.';
+        }
         if ($recipient !== '') {
             $config = ['to' => [$recipient], 'subject' => '{{form.name}} · {{submission.reference}}', 'email_format' => 'text', 'body_text' => '{{response.summary}}'];
             if ($email !== null) { $config['reply_to_field'] = $email; }
-            $draft['actions'][] = ['uuid' => Uuid::create(), 'type' => 'email_notification', 'enabled' => true, 'failure_policy' => 'non_blocking', 'config' => $config];
+            $draft['actions'][] = ['uuid' => Uuid::create(), 'type' => 'email_notification', 'enabled' => true, 'order' => 1, 'failure_policy' => 'non_blocking', 'config' => $config];
         }
         return $draft;
     }

@@ -12,10 +12,12 @@ function publicationActionCompiler(): Nicode\FormStudio\Compiler\FormCompiler {
         public function get(string $reference): string { throw new RuntimeException('Compilation must not resolve secret values.'); }
     };
     $actions = new Nicode\FormStudio\Registry\ActionRegistry(); $tokens = new Nicode\FormStudio\Actions\TokenTemplate();
+    $actions->register(new Nicode\FormStudio\Actions\RegistrationAction(static function (): never { throw new RuntimeException('Compilation must not create accounts.'); }));
     $actions->register(new Nicode\FormStudio\Actions\EmailAction($mail, $tokens));
     $actions->register(new Nicode\FormStudio\Actions\EmailAction($mail, $tokens, true));
     $actions->register(new Nicode\FormStudio\Actions\WebhookAction($http, new Nicode\FormStudio\Http\DestinationPolicy(['hooks.example.com'], static function (): array { throw new RuntimeException('Compilation must not query DNS.'); }), $secrets, $tokens));
-    return new Nicode\FormStudio\Compiler\FormCompiler(registry(), $actions, new Nicode\FormStudio\Registry\ProviderRegistry(), new Nicode\FormStudio\Registry\ProviderRegistry());
+    $validators = new Nicode\FormStudio\Registry\ValidatorRegistry(); $validators->register(new Nicode\FormStudio\Validation\RelationalValidator('confirmation'));
+    return new Nicode\FormStudio\Compiler\FormCompiler(registry(), $actions, new Nicode\FormStudio\Registry\ProviderRegistry(), $validators);
 }
 
 test('mail publication validates recipient field types header safety copied templates and token disclosure', function (): void {

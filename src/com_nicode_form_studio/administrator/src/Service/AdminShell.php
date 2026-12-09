@@ -16,7 +16,7 @@ final class AdminShell
         $adminBar = [
             'product' => 'Nicode Form Studio', 'section' => $section,
             'version' => (string) $manifest->version,
-            'status' => Text::_('COM_NICODE_FORM_STUDIO_PHASE_DEVELOPMENT'),
+            'status' => Text::_('COM_NICODE_FORM_STUDIO_PHASE_BETA'),
             'studioSymbol' => Uri::root(true) . '/media/com_nicode_form_studio/images/isotipo-dark.svg',
             'links' => [
                 ['label' => Text::_('COM_NICODE_FORM_STUDIO_INSTALL_ADMIN_GUIDE'), 'url' => AdminHelp::url(), 'external' => true],
