@@ -7,7 +7,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, 
 ?>
 <section class="nfs-admin" data-nfs-source-resource data-id="<?= (int) $record['id'] ?>" data-revision="<?= $record['revision'] ?>" data-csrf="<?= $escape($data['csrf']) ?>">
   <a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=datasources', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_DATA_SOURCES') ?></a>
-  <h1><?= $escape($record['name']) ?></h1>
+  <h2 data-nfs-page-title><?= $escape($record['name']) ?></h2>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_SOURCE_RESOURCE_HELP') ?></p>
   <p role="status" aria-live="polite" data-nfs-source-status></p>
   <form><fieldset <?= $data['canResourceEdit'] ? '' : 'disabled' ?>><legend><?= Text::_('COM_NICODE_FORM_STUDIO_DATA_SOURCES') ?></legend>

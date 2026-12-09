@@ -7,7 +7,8 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, 
 $data = $this->data; $filters = $data['filters'];
 ?>
 <section class="nfs-admin" data-nfs-admin data-csrf="<?= $escape($data['csrf']) ?>">
-  <h1><?= Text::_('COM_NICODE_FORM_STUDIO_FORMS') ?></h1>
+  <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_FORMS') ?></h2>
+  <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <p role="status" data-nfs-status aria-live="polite"></p>
   <?php if ($data['canCreate']): ?>
   <details><summary><?= Text::_('COM_NICODE_FORM_STUDIO_NEW') ?></summary>
@@ -44,7 +45,7 @@ $data = $this->data; $filters = $data['filters'];
   <?php foreach ($data['rows'] as $row): ?><tr>
     <td><input type="checkbox" data-nfs-select-form value="<?= (int) $row['id'] ?>" data-revision="<?= (int) $row['draft_revision'] ?>" data-name="<?= $escape($row['name']) ?>" data-can-trash="<?= $row['capabilities']['core.delete'] ? '1' : '0' ?>" aria-label="<?= $escape(Text::_('COM_NICODE_FORM_STUDIO_SELECTION_SELECT') . ' ' . $row['name'] . ' (#' . $row['id'] . ')') ?>" <?= $row['state'] === 'deleting' || !$row['capabilities']['core.edit.state'] || !$row['capabilities']['formstudio.forms.publish'] ? 'disabled' : '' ?>></td>
     <td data-nfs-row-state><?= Text::_('COM_NICODE_FORM_STUDIO_STATE_' . strtoupper($row['state'])) ?></td>
-    <th scope="row"><?php if ($row['capabilities']['core.edit']): ?><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=editor&id=' . $row['id'], false)) ?>"><?= $escape($row['name']) ?></a><?php else: ?><?= $escape($row['name']) ?><?php endif ?></th>
+    <th scope="row"><?php if ($row['capabilities']['core.edit']): ?><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=editor&id=' . $row['id'] . '&return_context=' . rawurlencode($data['returnContext'] ?? ''), false)) ?>"><?= $escape($row['name']) ?></a><?php else: ?><?= $escape($row['name']) ?><?php endif ?></th>
     <?php foreach (['alias', 'id', 'published_revision', 'field_count', 'submission_count', 'modified_at', 'created_by', 'language', 'access'] as $column): ?><td <?= $column === 'published_revision' ? 'data-nfs-row-version' : ($column === 'modified_at' ? 'data-nfs-row-modified' : '') ?>><?= $escape($row[$column] ?? '—') ?></td><?php endforeach ?>
   </tr><?php endforeach ?>
   <?php if (!$data['rows']): ?><tr><td colspan="12"><?= Text::_('JGLOBAL_NO_MATCHING_RESULTS') ?></td></tr><?php endif ?>

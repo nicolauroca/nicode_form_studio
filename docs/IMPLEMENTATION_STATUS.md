@@ -1,8 +1,8 @@
-> Current status (2026-10-09): Nicode Form Studio is in development, pending functional and visual review. The closure/acceptance records below describe the predecessor before the rename; they are historical evidence, not acceptance of the renamed package.
+> Current status (2026-12-09): Nicode Form Studio remains in development. Targeted current-package evidence is in NORMATIVE_ADOPTION.md. The stable predecessor release and requirement closure below are historical evidence, not stable-release acceptance of the renamed package.
 
 # Implementation status
 
-Status: COMPLETE — 1.0.0. The stable package is `dist/pkg_nicode_easy_forms-1.0.0.zip`. The forty-step native product scenario and package lifecycle acceptance pass for its exact SHA-256. Accessibility is closed by explicit user acceptance; the outstanding manual screen-reader test was waived, not reported as executed.
+Historical predecessor status: COMPLETE — 1.0.0. The stable package is `dist/pkg_nicode_easy_forms-1.0.0.zip`. The forty-step native product scenario and package lifecycle acceptance pass for its exact SHA-256. Accessibility is closed by explicit user acceptance; the outstanding manual screen-reader test was waived, not reported as executed.
 
 The full scope remains the normative specifications. PARTIAL and PENDING below
 are working states, never completed requirement claims. Complete requirements: 133. Per-requirement closure evidence is recorded in [acceptance audit](REQUIREMENT_ACCEPTANCE.md); it does not replace whole-product release acceptance.
@@ -11,8 +11,8 @@ are working states, never completed requirement claims. Complete requirements: 1
 
 - PHP 8.5.8 and Node 24.15.0 available.
 - `php tools/lint.php`: passed at last recorded run.
-- `php tests/run.php --joomla`: 299 tests, 0 failures.
-- `node tools/test-js.mjs`: 171 tests, 0 failures.
+- `php tests/run.php --joomla`: 302 tests, 0 failures.
+- `node tools/test-js.mjs`: 173 tests, 0 failures.
 - Official Joomla 6.0.0 archive SHA-256 verified; core installed in the isolated fixture database. Native package installation and preserve uninstall/reinstall are verified by tests/joomla-lifecycle.php; this is not full release acceptance.
 - Isolated MariaDB 11.4.5 on 127.0.0.1:13367; official archive SHA-256 verified.
 - `php tests/database.php`: persistence, publication, replay, search, leases, actions, privacy, export, ingress and administrative service scenarios passed.

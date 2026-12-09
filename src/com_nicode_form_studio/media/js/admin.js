@@ -1,3 +1,4 @@
+import './admin-shell.js';
 import {mountEditorTabs, revealEditorTarget} from './editor-tabs.js';
 import {actionControls} from './admin-toolbar.js';
 import {containers, decorations, descendants, moveElement, reparentElement, removeElement, addElement, configurationObject, supportsStepParent, insertionParent, revealAncestors} from './builder-model.js';

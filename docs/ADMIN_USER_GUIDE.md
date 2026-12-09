@@ -17,7 +17,7 @@ pestañas con el teclado; Intro o Espacio activa la seleccionada.
 
 Instale el ZIP del paquete desde el instalador de extensiones de Joomla 6. El
 paquete contiene componente, biblioteca, módulo y plugins de tareas y extensiones.
-La entrega 1.0.4 está en `dist/pkg_nicode_easy_forms-1.0.4.zip`; consulte
+El paquete actual de desarrollo está en `build/development-package/pkg_nicode_form_studio.zip`; los ZIP de `dist/` son entregas históricas de EasyForms. Consulte
 [el estado y la aceptación](IMPLEMENTATION_STATUS.md).
 
 El resumen del instalador muestra la versión, el contenido del paquete, los próximos pasos y enlaces a documentación y soporte.
@@ -151,3 +151,11 @@ HTML mode provides paragraph, heading, bold and italic controls around selected 
 ## Identidad visual del paquete de desarrollo
 
 Las pantallas propias del administrador usan Sora local y la paleta Nicode Studio, con variantes claras y oscuras según Joomla. La barra de herramientas y la navegación siguen siendo nativas. Los formularios públicos heredan la tipografía del sitio y permiten personalizar `--nfs-action`, `--nfs-action-hover`, `--nfs-on-action`, `--nfs-control-border` y `--nfs-focus` desde el CSS del cliente. No se añaden logos ni firmas a formularios o correos.
+
+## Normativa e identidad del administrador
+
+Se aplica la normativa Nicode Studio 1.0.0, adoptada el 9 de diciembre de 2026. La franja de 56 px identifica Nicode Form Studio y la sección, con la firma original de Nicode Studio a la derecha. Muestra la versión real y la fase **Desarrollo**; en móvil, el botón de información reúne versión, documentación e incidencias. Se abre con Intro/Espacio y se cierra con Escape.
+
+Las migas y Volver conducen al padre conocido. Cuando se entra desde un listado, Volver conserva filtros y cursor mediante un contexto limitado a ese listado (hasta 8 KiB); sin ese contexto, usa el padre por defecto. No guarda borradores ni secretos en almacenamiento del navegador. Los recuentos se etiquetan como resultados de la página, no como totales globales. La búsqueda se aplica al conjunto autorizado; Siguiente continúa el cursor, y Atrás del navegador regresa a la página anterior.
+
+Las pestañas del editor tienen un fragmento propio en la URL y responden a Atrás/Adelante sin reiniciar el borrador. En móvil se recorren horizontalmente, también con el teclado. Sin JavaScript se deben guardar los cambios antes de abandonar las pantallas; la protección de borradores y el constructor son mejoras de cliente y no sustituyen permisos ni validación del servidor.

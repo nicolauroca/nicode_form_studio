@@ -2,7 +2,7 @@
 <extension type="module" client="site" method="upgrade">
   <name>mod_nicode_form_studio</name>
   <version>1.0.4</version>
-  <author>Nicode</author>
+  <author>Nicode Studio</author>
   <creationDate>2026-09</creationDate>
   <license>GPL-2.0-or-later</license>
   <description>MOD_NICODE_FORM_STUDIO_DESCRIPTION</description>

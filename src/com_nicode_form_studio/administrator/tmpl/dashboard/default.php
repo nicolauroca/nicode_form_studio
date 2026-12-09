@@ -14,7 +14,7 @@ $groups = [
 ];
 ?>
 <section class="nfs-admin" data-nfs-dashboard>
-  <h1><?= $label('title') ?></h1>
+  <h2 data-nfs-page-title><?= $label('title') ?></h2>
   <p><?= $label('scope') ?></p>
   <p><?= $label('observed') ?>: <time><?= $escape($report['observed_at']) ?> UTC</time> · <a href="<?= $escape($url('dashboard')) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_REFRESH') ?></a></p>
   <?php foreach ($groups as $group => $keys): ?>

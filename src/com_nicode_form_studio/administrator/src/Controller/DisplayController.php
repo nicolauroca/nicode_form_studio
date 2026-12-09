@@ -20,14 +20,16 @@ final class DisplayController extends BaseController
         $actor = (int) ($this->app->getIdentity()?->id ?? 0);
         $authorization = $runtime->get(Authorization::class); $authorization->assert($actor, null, 'core.manage');
         $name = $this->input->getCmd('view', 'dashboard');
-        if (!in_array($name, ['workspace', 'dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { throw new \RuntimeException('View not found.', 404); }
+        if (!in_array($name, ['workspace', 'dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { $name = 'notfound'; $this->app->setHeader('status', '404 Not Found', true); }
         $data = ['csrf' => $this->app->getFormToken(), 'canCreate' => $authorization->allows($actor, null, 'core.create') && $authorization->allows($actor, null, 'formstudio.forms.manage')];
         $data['canConfigure'] = $authorization->allows($actor, null, 'core.admin') || $authorization->allows($actor, null, 'core.options');
         $data['canPurge'] = $authorization->allows($actor, null, 'core.admin');
         $data['canDiagnose'] = $authorization->allows($actor, null, 'formstudio.logs.view');
         $data['canResources'] = $authorization->allows($actor, null, 'formstudio.resources.manage') || $authorization->allows($actor, null, 'formstudio.forms.manage');
         $data['canResourceEdit'] = $authorization->allows($actor, null, 'formstudio.resources.manage');
-        if ($name === 'workspace') {
+        if ($name === 'notfound') {
+            // Recovery page has no record lookup and performs no writes.
+        } elseif ($name === 'workspace') {
             $data['kind'] = $this->input->getString('kind', 'resources');
             if (!in_array($data['kind'], ['resources', 'system'], true)) { throw new \InvalidArgumentException('Unknown workspace.'); }
         } elseif ($name === 'dashboard') {
@@ -136,10 +138,24 @@ final class DisplayController extends BaseController
         }
         $assets->getRegistry()->addExtensionRegistryFile('com_nicode_form_studio');
         \Nicode\FormStudio\Infrastructure\Joomla\ModuleAssets::register($assets, JPATH_ROOT . '/media/com_nicode_form_studio/js', \Joomla\CMS\Uri\Uri::root() . 'media/com_nicode_form_studio/js');
-        $assets->useScript('com_nicode_form_studio.admin')->useStyle('com_nicode_form_studio.brand');
+        foreach (['admin' => 'admin.css', 'brand' => 'admin-brand.css', 'shell' => 'admin-shell.css'] as $asset => $file) {
+            $dependencies = $asset === 'admin' ? [] : ['com_nicode_form_studio.' . ($asset === 'brand' ? 'admin' : 'brand')];
+            $assets->registerStyle('com_nicode_form_studio.' . $asset, 'com_nicode_form_studio/' . $file, ['version' => hash_file('sha256', JPATH_ROOT . '/media/com_nicode_form_studio/css/' . $file)], [], $dependencies);
+        }
+        $assets->useScript('com_nicode_form_studio.admin')->useStyle('com_nicode_form_studio.shell');
         if ($name === 'submission') { $data['toolbarReturnParams'] = ['form_id' => $this->input->getInt('form_id')]; }
+        $data['returnContext'] = \Nicode\Component\FormStudio\Administrator\Service\AdminReturnContext::encode($name, $this->input->getArray());
+        $parentView = ['editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources'][$name] ?? null;
+        if ($parentView !== null) {
+            $returned = \Nicode\Component\FormStudio\Administrator\Service\AdminReturnContext::decode($this->input->getString('return_context', ''), $parentView);
+            $data['toolbarReturnParams'] = $returned + ($data['toolbarReturnParams'] ?? []);
+        }
+
         \Nicode\Component\FormStudio\Administrator\Service\AdminToolbar::build($name, $data, $this->input->getString('kind', 'email'));
-        $view = $this->getView(ucfirst($name), 'html'); $view->data = $data; $view->document = $this->app->getDocument(); $view->display();
+        $view = $this->getView(ucfirst($name), 'html'); $view->data = $data; $view->document = $this->app->getDocument();
+        \Nicode\Component\FormStudio\Administrator\Service\AdminShell::open($name, $data, $this->input->getString('kind', 'email'));
+        $view->display();
+        echo '</div></div>';
         return $this;
         } catch (\OutOfBoundsException $error) { throw new \RuntimeException('Requested FormStudio record is unavailable.', 404); }
         catch (\InvalidArgumentException|\JsonException $error) { throw new \RuntimeException('Invalid FormStudio filters or record identifier.', 400); }

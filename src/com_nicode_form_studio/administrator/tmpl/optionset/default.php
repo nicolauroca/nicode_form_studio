@@ -8,7 +8,7 @@ $data = $this->data; $id = (int) $data['resource']['id'];
 ?>
 <section class="nfs-admin" data-nfs-resources data-nfs-optionset data-csrf="<?= $escape($data['csrf']) ?>">
   <a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=resources', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_OPTION_SETS') ?></a>
-  <h1><?= $escape($data['snapshot']['name']) ?></h1>
+  <h2 data-nfs-page-title><?= $escape($data['snapshot']['name']) ?></h2>
   <p><?= Text::sprintf('COM_NICODE_FORM_STUDIO_RESOURCE_REVISION_HELP', (int) $data['snapshot']['revision'], (int) $data['resource']['revision']) ?></p>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_OPTION_SETS_HELP') ?></p>
   <p role="status" aria-live="polite" data-nfs-resource-status></p>

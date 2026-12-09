@@ -1,5 +1,7 @@
 # Nicode Form Studio — criterio de identidad visual
 
+Desde el 9 de diciembre de 2026 se aplica [Nicode Studio — Normativa transversal 1.0.0](nicode-studio/1.0.0/NICODE-STUDIO-NORMA.md), adoptada explícitamente por el propietario. La [revisión de adopción](NORMATIVE_ADOPTION.md) registra alcance, pruebas y límites. La distribución de identidad administrator sigue la normativa: producto a la izquierda y firma del estudio a la derecha.
+
 Referencia adoptada por el propietario el 28 de noviembre de 2026: **Nicode Studio, manual transversal v1.0**, fechado el 27 de noviembre de 2026. Se aplica al trabajo visual futuro de frontend, backend, documentación y materiales propios del producto. La capa visual del paquete de desarrollo aplica esta referencia a las pantallas del componente. La revisión y sus límites se registran en REQUIREMENT_ACCEPTANCE.md; no implica una nueva declaración de versión estable.
 
 ## Fuente canónica

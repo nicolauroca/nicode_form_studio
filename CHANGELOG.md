@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-12-09
+
+- Adopt Nicode Studio product standard 1.0.0 with verified original resources and a recorded applicability review.
+- Add the shared 56 px administrator strip, real development phase, local studio symbol, mobile information menu and breadcrumbs; retain fixed native navigation.
+- Preserve bounded listing context on Back, provide 404 recovery, direct editor tab addresses and compact mobile tabs. Version administrator styles by content.
+- Clarify page counts, current installation package and historical release status.
+
 ## Unreleased — 2026-11-28
 
 - Separate fixed five-section navigation from contextual native toolbar actions. Add guided Resources/System hubs and align the Joomla submenu; keep section highlighting through detail views.

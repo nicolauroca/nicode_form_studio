@@ -6,7 +6,7 @@
   font-weight: 100 800;
   font-display: swap;
 }
-.nfs-admin, .nfs-confirm {
+.nfs-admin, .nfs-confirm, .nfs-shell {
   --nfs-paper: #fff;
   --nfs-surface: #f5f3f8;
   --nfs-ink: #201429;
@@ -24,8 +24,8 @@
   background: var(--nfs-paper);
   color-scheme: light;
 }
-[data-color-scheme="dark"] :where(.nfs-admin, .nfs-confirm),
-[data-bs-theme="dark"] :where(.nfs-admin, .nfs-confirm) {
+[data-color-scheme="dark"] :where(.nfs-admin, .nfs-confirm, .nfs-shell),
+[data-bs-theme="dark"] :where(.nfs-admin, .nfs-confirm, .nfs-shell) {
   --nfs-paper: #1c0d29;
   --nfs-surface: #241034;
   --nfs-ink: #fff;
@@ -38,7 +38,7 @@
   color-scheme: dark;
 }
 .nfs-admin { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--nfs-line); border-radius: 12px; }
-:where(.nfs-admin, .nfs-confirm) :where(h1,h2,h3,legend) { color: var(--nfs-ink); font-family: inherit; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+:where(.nfs-admin, .nfs-confirm, .nfs-shell) :where(h1,h2,h3,legend) { color: var(--nfs-ink); font-family: inherit; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .nfs-admin > h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-block: 0 .75rem; }
 .nfs-admin > h2 { font-size: 1.25rem; margin-block: 2rem 1rem; }
 .nfs-admin > p { max-inline-size: 85ch; }

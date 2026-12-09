@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mountEditorTabs} from '../../src/com_nicode_form_studio/media/js/editor-tabs.js';
 
-function fixture() {
+function fixture(browser) {
   const activated = [], shown = [], focused = [];
   const names = ['fields','logic','preview'];
   const tabs = names.map(name => {
@@ -13,7 +13,7 @@ function fixture() {
     const element = Object.assign(new EventTarget(), {dataset:{nfsTabPanel:name}, hidden:name !== 'fields', draftInput:{value:'unsaved draft'}});
     element.addEventListener('nfs:panelshown', () => shown.push(name)); return element;
   });
-  const root = Object.assign(new EventTarget(), {querySelectorAll: selector => selector === '[data-nfs-tab]' ? tabs : panels, ownerDocument:{documentElement:{dir:'ltr'}}});
+  const root = Object.assign(new EventTarget(), {querySelectorAll: selector => selector === '[data-nfs-tab]' ? tabs : panels, ownerDocument:{documentElement:{dir:'ltr'},defaultView:browser}});
   const controller = mountEditorTabs(root, name => activated.push(name));
   return {tabs,panels,activated,shown,focused,controller};
 }
@@ -39,4 +39,16 @@ test('keyboard arrows move focus without loading a preview; Home and End reach t
   }
   assert.deepEqual(f.focused,['preview','fields','preview']); assert.deepEqual(f.activated,[]);
   assert.deepEqual(f.tabs.map(t=>t.tabIndex),[-1,-1,0]);
+});
+
+test('tab addresses restore direct links and browser history without losing draft values', () => {
+  const events={}, queued=[], pushes=[];
+  const browser={location:{hash:'#nfs-tab-logic'},history:{pushState(_state,_title,hash){pushes.push(hash);browser.location.hash=hash;}},addEventListener:(name,fn)=>events[name]=fn,requestAnimationFrame:fn=>queued.push(fn)};
+  const f=fixture(browser); queued[0]();
+  assert.equal(f.panels[1].hidden,false); assert.deepEqual(pushes,[]);
+  f.tabs[0].dispatchEvent(new Event('click')); assert.deepEqual(pushes,['#nfs-tab-fields']);
+  browser.location.hash='#nfs-tab-logic'; events.popstate();
+  assert.equal(f.panels[1].hidden,false); assert.equal(f.panels[0].draftInput.value,'unsaved draft');
+  assert.equal(pushes.length,1);
+  browser.location.hash='#nfs-tab-unknown'; events.popstate(); assert.equal(f.panels[1].hidden,false);
 });

@@ -31,7 +31,7 @@ $renderAnswers = static function (array $nodes) use (&$renderAnswers, $record, $
 };
 ?>
 <section class="nfs-admin" data-nfs-submission data-csrf="<?= $escape($data['csrf']) ?>" data-form-id="<?= (int) $record['form_id'] ?>" data-id="<?= (int) $record['id'] ?>">
-  <h1><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSION') ?></h1>
+  <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSION') ?></h2>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=submissions&form_id=' . $record['form_id'], false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSIONS') ?></a></p>
   <dl><?php foreach (['uuid', 'form_name', 'form_version_id', 'received_at', 'state', 'action_status', 'channel', 'locale', 'user_id', 'anonymized_at'] as $key): ?><dt><?= Text::_('COM_NICODE_FORM_STUDIO_' . strtoupper($key)) ?></dt><dd><?= $escape($record[$key] ?? '—') ?></dd><?php endforeach ?></dl>
   <p role="status" aria-live="polite" data-nfs-submission-status></p>

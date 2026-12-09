@@ -7,7 +7,8 @@ $escape = static fn (mixed $v): string => htmlspecialchars((string) $v, ENT_QUOT
 $data = $this->data;
 ?>
 <section class="nfs-admin">
-  <h1><?= Text::_('COM_NICODE_FORM_STUDIO_TECHNICAL_LOG') ?></h1>
+  <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_TECHNICAL_LOG') ?></h2>
+  <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=audit', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_AUDIT') ?></a></p>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=health', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_HEALTH') ?></a></p>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_TECHNICAL_LOG_HELP') ?></p>

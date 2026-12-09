@@ -15,6 +15,14 @@ $request = static function (string $path, ?array $post = null) use ($jar): array
 $xpath = static function (string $html): DOMXPath {
     $doc = new DOMDocument(); $old = libxml_use_internal_errors(true); $doc->loadHTML($html); libxml_clear_errors(); libxml_use_internal_errors($old); return new DOMXPath($doc);
 };
+$assertShell = static function (DOMXPath $dom, string $view): void {
+    if (trim($dom->query('//*[@id="header"]//h1')->item(0)?->textContent ?? '') !== 'Nicode Form Studio'
+        || $dom->query('//*[@data-nfs-shell]//h1')->length !== 1
+        || $dom->query('//*[@data-nfs-shell]/*[1][self::header]')->length !== 1
+        || $dom->query('//nav[@class="nfs-breadcrumbs"]')->length !== 1
+        || $dom->query('//img[@alt="Nicode Studio" and @width="24" and @height="24"]')->length !== 1
+        || $dom->query('//link[contains(@href,"admin-shell.css")]')->length !== 1) { throw new RuntimeException('Normative shell missing: ' . $view); }
+};
 $login = $request(''); $hidden = [];
 foreach ($xpath($login['body'])->query('//form//input[@type="hidden"]') as $input) { $hidden[$input->getAttribute('name')] = $input->getAttribute('value'); }
 $credentials = json_decode(file_get_contents($root . '/build/joomla-test.json'), true, flags: JSON_THROW_ON_ERROR);
@@ -27,6 +35,7 @@ foreach ($views as $view) {
     }
     $sections = []; foreach ($dom->query('//nav[@class="nfs-primary-nav"]/a') as $link) { $sections[] = $link->getAttribute('data-nfs-section'); }
     if ($sections !== ['dashboard', 'forms', 'submissions', 'resources', 'system'] || $dom->query('//nav[@class="nfs-primary-nav"]/a[@aria-current="location"]')->length !== 1) { throw new RuntimeException('Unstable primary navigation: ' . $view); }
+    $assertShell($dom, $view);
     file_put_contents($root . '/build/admin-navigation-' . $view . '.html', $page['body']);
 }
 foreach (['resources', 'system'] as $kind) {
@@ -45,6 +54,7 @@ foreach (['forms' => 'editor', 'resources' => 'optionset', 'templates' => 'email
     $sections = []; foreach ($dom->query('//nav[@class="nfs-primary-nav"]/a') as $item) { $sections[] = $item->getAttribute('data-nfs-section'); }
     $parentSection = $detail === 'editor' ? 'forms' : ($detail === 'submission' ? 'submissions' : 'resources');
     if ($sections !== ['dashboard', 'forms', 'submissions', 'resources', 'system'] || $dom->query('//nav/a[@data-nfs-section="' . $parentSection . '" and @aria-current="location"]')->length !== 1) { throw new RuntimeException('Detail navigation changed: ' . $detail); }
+    $assertShell($dom, $detail);
     if ($detail === 'editor' && $dom->query('//*[@id="toolbar"]//button[@data-nfs-command="save"]')->length !== 1) { throw new RuntimeException('Native editor save missing.'); }
     if ($detail === 'editor') {
         $imports = [];
@@ -63,6 +73,17 @@ foreach (['forms' => 'editor', 'resources' => 'optionset', 'templates' => 'email
         }
     }
 }
+// Preserve a real filtered list when following a detail and returning to its parent.
+$filtered = $request('?option=com_nicode_form_studio&view=forms&search=Product&state=draft');
+$filteredDom = $xpath($filtered['body']);
+$link = $filteredDom->query('//a[contains(@href,"view=editor") and contains(@href,"return_context=")]')->item(0);
+if (!$link instanceof DOMElement) { throw new RuntimeException('Missing filtered detail link.'); }
+$detailPage = $request('?' . parse_url($link->getAttribute('href'), PHP_URL_QUERY));
+$back = $xpath($detailPage['body'])->query('//a[@id="toolbar-nfs-back"]')->item(0);
+parse_str(parse_url($back->getAttribute('href'), PHP_URL_QUERY), $backQuery);
+if (($backQuery['search'] ?? '') !== 'Product' || ($backQuery['state'] ?? '') !== 'draft' || ($backQuery['view'] ?? '') !== 'forms' || isset($backQuery['task'])) { throw new RuntimeException('Filtered parent context lost.'); }
+$unknown = $request('?option=com_nicode_form_studio&view=doesnotexist');
+if ($unknown['status'] !== 404 || $xpath($unknown['body'])->query('//*[@data-nfs-shell]//a[contains(@href,"view=dashboard")]')->length === 0) { throw new RuntimeException('Unknown view needs 404 and recovery link.'); }
 // Exercise the real web installer and its postflight presentation.
 $install = $request('?option=com_installer&view=install'); $post = [];
 foreach ($xpath($install['body'])->query('//input[@type="hidden"]') as $input) { $post[$input->getAttribute('name')] = $input->getAttribute('value'); }

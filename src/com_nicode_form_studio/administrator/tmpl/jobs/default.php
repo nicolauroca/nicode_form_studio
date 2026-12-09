@@ -7,7 +7,8 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, 
 $data = $this->data;
 ?>
 <section class="nfs-admin" data-csrf="<?= $escape($data['csrf']) ?>">
-  <h1><?= Text::_('COM_NICODE_FORM_STUDIO_JOBS') ?></h1>
+  <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_JOBS') ?></h2>
+  <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=submissions', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSIONS') ?></a></p>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_JOBS_HELP') ?></p>
   <?php if ($data['can_run']): ?><button type="button" class="btn btn-primary" data-nfs-job-tick><?= Text::_('COM_NICODE_FORM_STUDIO_JOB_RUN') ?></button><?php endif ?>

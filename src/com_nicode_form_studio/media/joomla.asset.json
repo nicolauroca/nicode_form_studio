@@ -40,6 +40,14 @@
       "dependencies": [
         "com_nicode_form_studio.admin"
       ]
+    },
+    {
+      "name": "com_nicode_form_studio.shell",
+      "type": "style",
+      "uri": "com_nicode_form_studio/admin-shell.css",
+      "dependencies": [
+        "com_nicode_form_studio.brand"
+      ]
     }
   ]
 }

@@ -27,7 +27,7 @@ return new class implements InstallerScriptInterface, DatabaseAwareInterface {
         $cssVersion = hash_file('sha256', JPATH_ROOT . '/' . $css);
         echo '<link rel="stylesheet" href="' . $e(\Joomla\CMS\Uri\Uri::root(true) . '/' . $css . '?' . $cssVersion) . '">';
 
-        echo '<section class="nfs-install" aria-labelledby="nfs-install-title" data-nfs-install-summary><div class="nfs-install-header"><h2 id="nfs-install-title" class="mb-0">Nicode Form Studio <span class="nfs-install-version">' . $e($version) . '</span></h2></div><div class="nfs-install-body">';
+        echo '<section class="nfs-install" aria-labelledby="nfs-install-title" data-nfs-install-summary><div class="nfs-install-header"><h2 id="nfs-install-title" class="mb-0">Nicode Form Studio <span class="nfs-install-version">' . $e($version) . ' · ' . $e(\Joomla\CMS\Language\Text::_('COM_NICODE_FORM_STUDIO_PHASE_DEVELOPMENT')) . '</span></h2></div><div class="nfs-install-body">';
         echo '<p class="lead">' . $t($type === 'update' ? 'UPDATED' : 'READY') . '</p><p>' . $t('INTRO') . '</p>';
         echo '<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="' . $url('dashboard') . '"><span class="icon-home" aria-hidden="true"></span> ' . $t('OPEN') . '</a><a class="btn btn-secondary" href="' . $url('health') . '">' . $t('HEALTH') . '</a></div>';
         echo '<div class="nfs-install-grid"><div class="nfs-install-column"><h3>' . $t('NEXT') . '</h3><ol>';

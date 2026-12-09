@@ -1,0 +1,80 @@
+/* Nicode Studio administrator shell v1. Scope: the extension, never Joomla chrome. */
+.nfs-shell{
+    box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;border:0;
+    border-radius:0;background:var(--nfs-paper);
+}
+.nfs-shell .nfs-shell-body{padding:24px;min-width:0}
+.nfs-shell .nicode-adminbar{
+    box-sizing:border-box;display:flex;align-items:center;gap:20px;
+    width:100%;height:56px;margin:0;padding:0 20px;border:0;border-radius:0;
+    background:var(--nicode-dark);color:var(--nicode-on-dark-ink);
+    position:relative;z-index:20;overflow:visible;
+}
+.nfs-shell .nicode-adminbar-identity{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.nfs-shell .nicode-adminbar-mark{box-sizing:border-box;display:grid;place-items:center;flex:0 0 24px;width:24px;height:36px}
+.nfs-shell .nicode-adminbar-symbol{display:block;width:24px;height:24px;max-width:none;object-fit:contain}
+.nfs-shell .nicode-adminbar-studio{display:flex;align-items:center;gap:4px;flex:0 0 auto;padding-left:12px;border-left:1px solid #ffffff40;color:var(--nicode-on-dark-muted)}
+.nfs-shell .nicode-adminbar-studio-mark{box-sizing:border-box;display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:6px}
+.nfs-shell .nicode-adminbar-studio-symbol{display:block;width:24px;height:24px;max-width:none;object-fit:contain}
+.nfs-shell .nicode-adminbar-studio-name{white-space:nowrap;font-size:11px}
+.nfs-shell .nicode-adminbar-heading{display:flex;align-items:center;gap:12px;min-width:0;margin:0;color:var(--nicode-on-dark-ink);font:600 14px/1.4 "Nicode Sora",Arial,Helvetica,sans-serif;letter-spacing:0}
+.nfs-shell .nicode-adminbar-product{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nfs-shell .nicode-adminbar-section{border-left:1px solid #ffffff40;padding-left:12px;font-size:12px;font-weight:400;color:var(--nicode-on-dark-muted);white-space:nowrap;flex-shrink:0}
+.nfs-shell .nicode-adminbar-version{font-size:11px;white-space:nowrap;color:var(--nicode-on-dark-muted)}
+.nfs-shell .nicode-adminbar-version>span{color:var(--nicode-on-dark-accent)}
+.nfs-shell .nicode-adminbar-links{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.nfs-shell .nicode-adminbar a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 10px;color:var(--nicode-on-dark-muted);font-size:12px;font-weight:500;line-height:1.4;text-decoration:underline;text-underline-offset:4px;border-radius:6px;box-sizing:border-box}
+.nfs-shell .nicode-adminbar a:hover{color:var(--nicode-on-dark-ink);background:#ffffff12}
+.nfs-shell .nicode-adminbar :is(a,summary):focus-visible{outline:2px solid var(--nicode-on-dark-accent);outline-offset:2px}
+.nfs-shell .nicode-adminbar-menu{display:none;position:static;flex:0 0 auto;padding:0;margin:0;border:0;background:transparent}
+.nfs-shell .nicode-adminbar-menu>summary{display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:0;margin:0;list-style:none;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--nicode-on-dark-ink);font-size:16px;cursor:pointer}
+.nfs-shell .nicode-adminbar-menu>summary::-webkit-details-marker{display:none}
+.nfs-shell .nicode-adminbar-menu>summary:hover,.nfs-shell .nicode-adminbar-menu[open]>summary{background:#ffffff12}
+.nfs-shell .nicode-adminbar-popover{position:absolute;right:12px;top:calc(100% + 6px);width:min(280px,calc(100% - 24px));box-sizing:border-box;padding:16px;background:var(--nicode-dark);color:var(--nicode-on-dark-ink);border:1px solid #ffffff40;border-radius:8px;box-shadow:0 8px 24px #20142930}
+.nfs-shell .nicode-adminbar-popover p{margin:0 0 6px;font-size:13px;font-weight:600;line-height:1.5}
+.nfs-shell .nicode-adminbar-popover small{display:block;font-size:11px;color:var(--nicode-on-dark-muted);line-height:1.6}
+.nfs-shell .nicode-adminbar-popover nav{display:grid;gap:4px;margin-top:12px}
+@media(max-width:1100px){
+    .nfs-shell .nicode-adminbar{gap:8px;padding:0 12px}
+    .nfs-shell .nicode-adminbar-links,.nfs-shell .nicode-adminbar-version{display:none}
+    .nfs-shell .nicode-adminbar-menu{display:block}
+    .nfs-shell .nicode-adminbar-studio-name{display:none}
+    .nfs-shell .nicode-adminbar-studio{padding-left:0;border-left:0}
+}
+@media(max-width:600px){
+    .nfs-shell .nfs-shell-body{padding:16px}
+    .nfs-shell .nicode-adminbar-identity{gap:8px}
+    .nfs-shell .nicode-adminbar-heading{gap:8px;font-size:13px}
+    .nfs-shell .nicode-adminbar-section{padding-left:8px;font-size:11px}
+}
+@media(forced-colors:active){.nfs-shell .nicode-adminbar{border-bottom:1px solid CanvasText}.nfs-shell .nicode-adminbar-menu>summary{border-color:ButtonText}}
+
+/* Form Studio adaptation: component-sized breakpoints, long names and shared palette. */
+.nfs-shell { container: nfs-shell / inline-size; --nicode-dark:#1c0d29; --nicode-on-dark-ink:#fff; --nicode-on-dark-muted:#ddd0e8; --nicode-on-dark-accent:#c495ff; }
+.nfs-shell .nfs-admin { border:0; border-radius:0; padding:0; margin:0; width:100%; }
+.nfs-shell .nicode-adminbar-symbol { font-size:24px; color:#fff; }
+.nfs-shell .nicode-adminbar-section { min-width:0; flex-shrink:1; overflow:hidden; text-overflow:ellipsis; }
+.nfs-shell .nicode-adminbar-product { flex-shrink:0; }
+.nfs-shell .nfs-breadcrumbs ol { display:flex; flex-wrap:wrap; gap:.5rem; padding:0; margin:0 0 1.25rem; list-style:none; font-size:.875rem; }
+.nfs-shell .nfs-breadcrumbs li + li::before { content:'/'; margin-inline-end:.5rem; color:var(--nfs-muted); }
+.nfs-shell .nfs-breadcrumbs a { color:var(--nfs-action); text-decoration:underline; }
+.nfs-shell [data-nfs-page-title] { font-size:1.5rem; margin-block:0 1rem; }
+.nfs-shell .nicode-adminbar-popover { overflow-wrap:anywhere; z-index:21; }
+@container nfs-shell (max-width: 1000px) {
+ .nfs-shell .nicode-adminbar { gap:8px; padding-inline:12px; }
+ .nfs-shell .nicode-adminbar-links, .nfs-shell .nicode-adminbar-version, .nfs-shell .nicode-adminbar-studio-name { display:none; }
+ .nfs-shell .nicode-adminbar-menu { display:block; }
+ .nfs-shell .nicode-adminbar-studio { padding-left:0; border-left:0; }
+}
+@container nfs-shell (max-width: 600px) {
+ .nfs-shell .nfs-shell-body { padding:16px; }
+ .nfs-shell .nicode-adminbar-section { display:none; }
+ .nfs-shell .nicode-adminbar-product { flex-shrink:1; }
+ .nfs-shell .nicode-adminbar-heading { font-size:13px; }
+}
+
+#toolbar .nfs-primary-nav a { gap:.4rem; }
+@container nfs-admin (max-width: 600px) {
+ .nfs-shell .nfs-editor-tabs { flex-wrap:nowrap; overflow-x:auto; scroll-padding-inline:.5rem; }
+ .nfs-shell .nfs-editor-tabs [role=tab] { flex:0 0 auto; white-space:nowrap; }
+}

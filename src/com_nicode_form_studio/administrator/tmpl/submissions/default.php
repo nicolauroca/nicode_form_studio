@@ -7,7 +7,8 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, 
 $data = $this->data; $filters = $data['filters'];
 ?>
 <section class="nfs-admin" data-csrf="<?= $escape($data['csrf']) ?>">
-  <h1><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSIONS') ?></h1>
+  <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_SUBMISSIONS') ?></h2>
+  <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=forms', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_FORMS') ?></a></p>
   <form method="get" action="index.php" class="nfs-admin-filters" data-nfs-search>
     <input type="hidden" name="option" value="com_nicode_form_studio"><input type="hidden" name="view" value="submissions">
@@ -44,7 +45,7 @@ $data = $this->data; $filters = $data['filters'];
   </tr></thead><tbody>
     <?php foreach ($data['rows'] as $row): ?><tr>
       <td><?= (int) $row['id'] ?></td>
-      <th scope="row"><a href="<?= $escape(Route::_('index.php?' . http_build_query(['option' => 'com_nicode_form_studio', 'view' => 'submission', 'form_id' => $row['form_id'], 'id' => $row['id']]), false)) ?>"><?= $escape($row['uuid']) ?></a></th>
+      <th scope="row"><a href="<?= $escape(Route::_('index.php?' . http_build_query(['option' => 'com_nicode_form_studio', 'view' => 'submission', 'form_id' => $row['form_id'], 'id' => $row['id'], 'return_context' => $data['returnContext'] ?? '']), false)) ?>"><?= $escape($row['uuid']) ?></a></th>
       <?php foreach (['form_name', 'form_version_id', 'received_at', 'state', 'channel', 'action_status'] as $key): ?><td><?= $escape($row[$key]) ?></td><?php endforeach ?>
       <?php foreach ($row['cells'] as $cell): ?><td title="<?= $escape($cell['label']) ?>"><?php if ($cell['masked']): ?><?= Text::_('COM_NICODE_FORM_STUDIO_SENSITIVE_MASKED') ?><?php elseif (!$cell['present']): ?>—<?php else: ?><pre><?= $escape(is_string($cell['value']) ? $cell['value'] : json_encode($cell['value'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) ?></pre><?php if ($cell['option_label'] !== null): ?><small><?= $escape($cell['option_label']) ?></small><?php endif ?><?php endif ?></td><?php endforeach ?>
     </tr><?php endforeach ?>

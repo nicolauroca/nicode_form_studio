@@ -106,3 +106,7 @@ afterward; unrelated native jobs are left untouched. Stop the test router when
 finished. These fixture commands must not target a production installation.
 
 ES module dependencies are registered through Joomla import maps with a SHA-256 content version. This also versions relative transitive imports, which do not inherit the entry script query. Keep ModuleAssets registration in both Administrator and public runtime asset loading; the native navigation test verifies the emitted map.
+
+## Normative reference and runtime resources
+
+The project adopts Nicode Studio standard 1.0.0 independently of software version 1.0.4/development. Run `php tools/verify-normative.php` before packaging visual resource changes. The frozen reference and its licenses are under `docs/nicode-studio/1.0.0/`; runtime adaptations live in `src/`. Only required local font/symbol/styles/templates enter the installer, not the reference bundle or example product. See `NORMATIVE_ADOPTION.md` for current evidence and limits.

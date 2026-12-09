@@ -13,7 +13,7 @@ $panel = static function (string $name, string $attributes = ''): void {
 };
 ?>
 <section class="nfs-admin" data-nfs-admin data-nfs-editor data-csrf="<?= $escape($data['csrf']) ?>">
-  <h1 data-nfs-form-title><?= $escape($data['form']['name']) ?></h1>
+  <h2 data-nfs-page-title data-nfs-form-title><?= $escape($data['form']['name']) ?></h2>
   <p><strong data-nfs-form-state><?= Text::_('COM_NICODE_FORM_STUDIO_STATE_' . strtoupper($data['form']['state'])) ?></strong> · <?= Text::_('COM_NICODE_FORM_STUDIO_ID') ?> <?= (int) $data['form']['id'] ?></p>
   <p role="status" data-nfs-status aria-live="polite"></p>
 

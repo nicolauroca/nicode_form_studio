@@ -1,10 +1,14 @@
 /** One visible editor panel; switching never detaches or resets draft controls. */
 export function mountEditorTabs(root, onActivate = () => {}) {
+  const browser = root.ownerDocument?.defaultView;
   const tabs = [...root.querySelectorAll('[data-nfs-tab]')];
   const panels = [...root.querySelectorAll('[data-nfs-tab-panel]')];
-  const select = (name, {focus = false, scroll = false} = {}) => {
+  const select = (name, {focus = false, scroll = false, updateHistory = true} = {}) => {
     const active = tabs.find(tab => tab.dataset.nfsTab === name);
     if (!active) return false;
+    if (updateHistory && browser?.history && browser.location.hash !== `#nfs-tab-${name}`) {
+      browser.history.pushState(null, '', `#nfs-tab-${name}`);
+    }
     for (const tab of tabs) {
       const selected = tab === active;
       tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1;
@@ -36,6 +40,14 @@ export function mountEditorTabs(root, onActivate = () => {}) {
     const panel = event.target.closest('[data-nfs-tab-panel]');
     if (panel) select(panel.dataset.nfsTabPanel, {scroll: true});
   });
+  if (browser) {
+    const restore = () => {
+      const name = browser.location.hash.startsWith('#nfs-tab-') ? browser.location.hash.slice(9) : 'fields';
+      if (select(name, {updateHistory: false})) onActivate(name);
+    };
+    browser.addEventListener('popstate', restore);
+    if (browser.location.hash.startsWith('#nfs-tab-')) browser.requestAnimationFrame(restore);
+  }
   return {select};
 }
 

@@ -18,7 +18,7 @@ for (const root of document.querySelectorAll('[data-nfs-source-resource]')) {
   window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(busy || !form.reportValidity())return; const data=new FormData(form); busy=true;form.querySelector('fieldset').disabled=true;
-    try {const result=await api(root.dataset.csrf,'configure',{id:Number(root.dataset.id),revision:Number(root.dataset.revision),name:data.get('name'),enabled:data.has('enabled')});root.dataset.revision=result.revision;root.querySelector('[data-nfs-source-revision]').textContent=result.revision;root.querySelector('h1').textContent=data.get('name');dirty=false;status.textContent=t('source_resource_saved');}
+    try {const result=await api(root.dataset.csrf,'configure',{id:Number(root.dataset.id),revision:Number(root.dataset.revision),name:data.get('name'),enabled:data.has('enabled')});root.dataset.revision=result.revision;root.querySelector('[data-nfs-source-revision]').textContent=result.revision;root.querySelector('[data-nfs-page-title]').textContent=data.get('name');dirty=false;status.textContent=t('source_resource_saved');}
     catch(error){status.textContent=error.message;}
     finally{busy=false;form.querySelector('fieldset').disabled=false;}
   });

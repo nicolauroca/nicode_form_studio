@@ -8,7 +8,7 @@ $data = $this->data; $record = $data['record'];
 ?>
 <section class="nfs-admin" data-nfs-email-template data-id="<?= $record['id'] ?>" data-revision="<?= $record['revision'] ?>" data-csrf="<?= $escape($data['csrf']) ?>">
   <a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=templates&kind=email', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_EMAIL_TEMPLATES') ?></a>
-  <h1><?= $escape($record['name']) ?></h1>
+  <h2 data-nfs-page-title><?= $escape($record['name']) ?></h2>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_EMAIL_TEMPLATE_HELP') ?></p>
   <p role="status" aria-live="polite" data-nfs-template-status></p>
   <form><fieldset<?= $data['canResourceEdit'] ? '' : ' disabled' ?>>

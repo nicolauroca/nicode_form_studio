@@ -48,7 +48,7 @@ for (const root of document.querySelectorAll('[data-nfs-email-template]')) {
     event.preventDefault(); if (busy || !form.reportValidity()) return; const data = new FormData(form); busy = true; form.querySelector('fieldset').disabled = true;
     try {
       const result = await api(root.dataset.csrf, 'save', {id: Number(root.dataset.id), revision: Number(root.dataset.revision), name: data.get('name'), language: data.get('language'), content: {subject: data.get('subject'), body_text: data.get('body_text'), body_html: data.get('body_html')}});
-      root.dataset.revision = result.revision; root.querySelector('h1').textContent = data.get('name'); dirty = false; status.textContent = t('template_saved');
+      root.dataset.revision = result.revision; root.querySelector('[data-nfs-page-title]').textContent = data.get('name'); dirty = false; status.textContent = t('template_saved');
     } catch (error) { status.textContent = error.message; }
     finally { busy = false; form.querySelector('fieldset').disabled = false; }
   });

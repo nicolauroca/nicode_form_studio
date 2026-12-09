@@ -8,7 +8,8 @@ $data = $this->data;
 $labels = ['correlation_id' => 'CORRELATION', 'form_id' => 'FORM', 'actor_id' => 'AUTHOR', 'submission_uuid' => 'REFERENCE', 'event_type' => 'EVENT', 'from' => 'DATE_FROM', 'to' => 'DATE_TO'];
 ?>
 <section class="nfs-admin">
-  <h1><?= Text::_('COM_NICODE_FORM_STUDIO_AUDIT') ?></h1>
+  <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_AUDIT') ?></h2>
+  <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <p><a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=logs', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_TECHNICAL_LOG') ?></a> · <a href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=forms', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_FORMS') ?></a></p>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_AUDIT_HELP') ?></p>
   <form method="get" action="index.php" class="nfs-admin-filters">

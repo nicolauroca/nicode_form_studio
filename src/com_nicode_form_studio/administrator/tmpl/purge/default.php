@@ -7,7 +7,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, 
 $data = $this->data;
 ?>
 <section class="nfs-admin" data-nfs-purge data-csrf="<?= $escape($data['csrf']) ?>">
-  <h1><?= Text::_('COM_NICODE_FORM_STUDIO_PURGE_TITLE') ?></h1>
+  <h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_PURGE_TITLE') ?></h2>
   <p><?= Text::_('COM_NICODE_FORM_STUDIO_PURGE_HELP') ?></p>
   <p><strong><?= Text::_('COM_NICODE_FORM_STUDIO_PURGE_STATE_' . strtoupper($data['state'])) ?></strong></p>
   <dl><?php foreach (['forms' => 'FORMS', 'submissions' => 'SUBMISSIONS', 'submission_files' => 'FILES', 'upload_staging' => 'STAGED_UPLOADS', 'bytes' => 'DELETE_BYTES'] as $key => $label): ?><dt><?= Text::_('COM_NICODE_FORM_STUDIO_' . $label) ?></dt><dd><?= (int) $data[$key] ?></dd><?php endforeach ?></dl>

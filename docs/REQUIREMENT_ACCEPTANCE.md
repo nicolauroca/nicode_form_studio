@@ -3868,3 +3868,7 @@ The native web installer returns a scoped Nicode Studio panel and a content-vers
 ### Stable administrator information architecture
 
 Five fixed ordered sections (Home, Forms, Responses, Resources, System) render in their own first toolbar row. Contextual actions remain native beneath it. Resources and System provide descriptive destinations with permission-filtered content; permanent removal is under advanced maintenance. Joomla submenu matches the same five sections. Native integration verifies identical ordered navigation across eleven existing sections, two hubs and five detail views, including current parent section. Forty-step product acceptance passes. Visual review of captured native Resources and editor HTML with installed assets confirms fixed navigation above contextual actions in dark mode; unrelated authenticated background requests are omitted from static visual fixtures.
+
+## 2026-12-09 — Nicode Studio transversal standard 1.0.0
+
+See [NORMATIVE_ADOPTION.md](NORMATIVE_ADOPTION.md) for scope, checklist, verified originals, current functional/visual evidence and explicit limits. The new administrator shell, bounded return context, 404 recovery and tab history have targeted tests. Historical predecessor release acceptance does not become renamed-product stable acceptance.

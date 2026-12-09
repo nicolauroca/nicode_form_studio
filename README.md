@@ -16,13 +16,13 @@ The runtime provides the capabilities.
 
 ## Project status
 
-> **1.0.4 — tabbed form editor**
+> **1.0.4 — development package · Nicode Studio standard 1.0.0 adopted**
 
 Nicode Form Studio is being developed in public from day one.
 
 The architecture and product behaviour are defined through a comprehensive specification located in [`/docs`](./docs/README.md). Implementation is expected to follow those specifications rather than allowing the codebase to become the de facto product definition.
 
-The renamed product is **in development**, pending functional and visual review.
+The renamed product is **in development**. Targeted functional and visual checks are recorded in [the normative adoption review](docs/NORMATIVE_ADOPTION.md); these do not declare a stable release.
 Build the current package with `php tools/build-development.php` and use
 `build/development-package/pkg_nicode_form_studio.zip` on a clean, isolated Joomla site.
 All features remain free under GPL-2.0-or-later. No paid edition is introduced.

@@ -13,7 +13,7 @@ if (!$system && $data['canResources']) {
 if ($system && $data['canDiagnose']) { $items += ['health' => ['HEALTH', []], 'logs' => ['TECHNICAL_LOG', []], 'audit' => ['AUDIT', []]]; }
 ?>
 <section class="nfs-admin">
-<h1><?= Text::_('COM_NICODE_FORM_STUDIO_NAV_' . ($system ? 'SYSTEM' : 'RESOURCES')) ?></h1>
+<h2 data-nfs-page-title><?= Text::_('COM_NICODE_FORM_STUDIO_NAV_' . ($system ? 'SYSTEM' : 'RESOURCES')) ?></h2>
 <p><?= Text::_('COM_NICODE_FORM_STUDIO_HUB_' . ($system ? 'SYSTEM' : 'RESOURCES')) ?></p>
 <?php if ($items === []): ?><p><?= Text::_('COM_NICODE_FORM_STUDIO_HUB_UNAVAILABLE') ?></p><?php endif; ?>
 <div class="nfs-hub-grid">
