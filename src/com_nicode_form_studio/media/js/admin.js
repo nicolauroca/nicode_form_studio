@@ -1,4 +1,5 @@
 import './admin-shell.js';
+import {mountStarterForms} from './starter-forms.js';
 import {mountEditorTabs, revealEditorTarget} from './editor-tabs.js';
 import {actionControls} from './admin-toolbar.js';
 import {containers, decorations, descendants, moveElement, reparentElement, removeElement, addElement, configurationObject, supportsStepParent, insertionParent, revealAncestors} from './builder-model.js';
@@ -75,10 +76,12 @@ for (const root of document.querySelectorAll('[data-nfs-admin]')) {
     catch (error) { announce(error.message || t('unexpected_error'), true); if (error.diagnostics) diagnostics(error.diagnostics); }
     finally { for (const [control, disabled] of controls) control.disabled = disabled; busy = false; if (previousFocus?.isConnected && !previousFocus.disabled) previousFocus.focus({preventScroll:true}); }
   }
+  mountStarterForms(root);
   root.querySelector('[data-nfs-create]')?.addEventListener('submit', event => {
     event.preventDefault(); const data = new FormData(event.target);
     run(async () => {
-      const result = await api('create', {name: data.get('name'), alias: data.get('alias')});
+      const result = await api('create', {name: data.get('name'), alias: data.get('alias'), starter: data.get('starter') ?? 'blank', locale: data.get('locale') ?? 'en-GB', recipient: data.get('recipient') ?? ''});
+      event.target.dispatchEvent(new Event('nfs-created'));
       location.href = `index.php?option=com_nicode_form_studio&view=editor&id=${result.id}`;
     });
   });

@@ -16,7 +16,7 @@ final class AdminToolbar
         $toolbar = Toolbar::getInstance('toolbar');
         $toolbar->customButton('nfs-navigation')->html(AdminNavigation::render($view, $kind));
         if ($view === 'forms' && $data['canCreate']) {
-            self::action($toolbar, 'new', 'COM_NICODE_FORM_STUDIO_NEW', 'plus', ['data-nfs-reveal' => '[data-nfs-create]'], 'btn btn-success button-new');
+            self::link($toolbar, 'new', 'COM_NICODE_FORM_STUDIO_NEW', 'newform', 'plus');
             self::action($toolbar, 'import', 'COM_NICODE_FORM_STUDIO_DEFINITION_IMPORT', 'upload', ['data-nfs-transfer' => 'import']);
         }
         if ($view === 'editor') {
@@ -35,10 +35,10 @@ final class AdminToolbar
             }
             if ($data['canDelete']) { self::action($more, 'delete', 'COM_NICODE_FORM_STUDIO_DELETE_FORM', 'trash', ['data-nfs-command' => 'delete'] + (in_array($data['form']['state'], ['trashed', 'deleting'], true) ? [] : ['hidden' => true])); }
         }
-        $editForms = ['optionset' => '[data-nfs-resource-edit]', 'datasource' => '[data-nfs-source-resource] form', 'emailtemplate' => '[data-nfs-email-template] form'];
-        if (isset($editForms[$view]) && ($view === 'optionset' ? $data['can_edit'] : $data['canResourceEdit'])) { self::action($toolbar, 'save', 'JSAVE', 'save', ['data-nfs-submit' => $editForms[$view]], 'btn btn-success'); }
+        $editForms = ['newform' => '[data-nfs-create]', 'optionset' => '[data-nfs-resource-edit]', 'datasource' => '[data-nfs-source-resource] form', 'emailtemplate' => '[data-nfs-email-template] form'];
+        if (isset($editForms[$view]) && ($view === 'newform' ? $data['canCreate'] : ($view === 'optionset' ? $data['can_edit'] : $data['canResourceEdit']))) { self::action($toolbar, 'save', $view === 'newform' ? 'COM_NICODE_FORM_STUDIO_STARTER_CREATE' : 'JSAVE', 'save', ['data-nfs-submit' => $editForms[$view]], 'btn btn-success'); }
         if ($view !== 'dashboard') {
-            $parent = ['editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources', 'resources' => 'workspace', 'datasources' => 'workspace', 'templates' => 'workspace', 'jobs' => 'workspace', 'health' => 'workspace', 'logs' => 'workspace', 'audit' => 'workspace', 'purge' => 'workspace'][$view] ?? 'dashboard';
+            $parent = ['newform' => 'forms', 'editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources', 'resources' => 'workspace', 'datasources' => 'workspace', 'templates' => 'workspace', 'jobs' => 'workspace', 'health' => 'workspace', 'logs' => 'workspace', 'audit' => 'workspace', 'purge' => 'workspace'][$view] ?? 'dashboard';
             if ($parent === 'workspace') { $data['toolbarReturnParams'] = ['kind' => in_array($view, ['resources', 'datasources', 'templates'], true) ? 'resources' : 'system']; }
             self::link($toolbar, 'back', 'COM_NICODE_FORM_STUDIO_TOOLBAR_BACK', $parent, 'arrow-left', $data['toolbarReturnParams'] ?? []);
         }
@@ -47,7 +47,7 @@ final class AdminToolbar
     }
     public static function label(string $view, string $kind = 'email'): string
     {
-        $labels = ['notfound' => 'UNKNOWN_VIEW_TITLE', 'workspace' => ($kind === 'system' ? 'NAV_SYSTEM' : 'NAV_RESOURCES'), 'dashboard' => 'DASH_TITLE', 'forms' => 'FORMS', 'editor' => 'EDIT_FORM', 'submissions' => 'SUBMISSIONS', 'submission' => 'SUBMISSIONS', 'jobs' => 'JOBS', 'health' => 'HEALTH', 'logs' => 'TECHNICAL_LOG', 'audit' => 'AUDIT', 'resources' => 'OPTION_SETS', 'optionset' => 'OPTION_SETS', 'templates' => $kind === 'form' ? 'FORM_TEMPLATES' : 'EMAIL_TEMPLATES', 'emailtemplate' => 'EMAIL_TEMPLATES', 'datasources' => 'DATA_SOURCES', 'datasource' => 'DATA_SOURCES', 'purge' => 'PURGE_TITLE'];
+        $labels = ['newform' => 'NEW', 'notfound' => 'UNKNOWN_VIEW_TITLE', 'workspace' => ($kind === 'system' ? 'NAV_SYSTEM' : 'NAV_RESOURCES'), 'dashboard' => 'DASH_TITLE', 'forms' => 'FORMS', 'editor' => 'EDIT_FORM', 'submissions' => 'SUBMISSIONS', 'submission' => 'SUBMISSIONS', 'jobs' => 'JOBS', 'health' => 'HEALTH', 'logs' => 'TECHNICAL_LOG', 'audit' => 'AUDIT', 'resources' => 'OPTION_SETS', 'optionset' => 'OPTION_SETS', 'templates' => $kind === 'form' ? 'FORM_TEMPLATES' : 'EMAIL_TEMPLATES', 'emailtemplate' => 'EMAIL_TEMPLATES', 'datasources' => 'DATA_SOURCES', 'datasource' => 'DATA_SOURCES', 'purge' => 'PURGE_TITLE'];
         return Text::_('COM_NICODE_FORM_STUDIO_' . ($labels[$view] ?? 'NAV_HOME'));
     }
     private static function link(Toolbar $toolbar, string $name, string $label, string $view, string $icon = 'chevron-right', array $params = [], bool $current = false): void

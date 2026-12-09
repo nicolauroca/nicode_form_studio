@@ -38,7 +38,7 @@ final class AdminShell
         } elseif (in_array($view, ['jobs', 'health', 'logs', 'audit', 'purge'], true)) {
             $crumbs[] = ['workspace', ['kind' => 'system'], Text::_('COM_NICODE_FORM_STUDIO_NAV_SYSTEM')];
         }
-        $parent = ['editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources'][$view] ?? null;
+        $parent = ['newform' => 'forms', 'editor' => 'forms', 'submission' => 'submissions', 'optionset' => 'resources', 'emailtemplate' => 'templates', 'datasource' => 'datasources'][$view] ?? null;
         if ($parent !== null) {
             $params = $data['toolbarReturnParams'] ?? [];
             if ($parent === 'templates') { $params['kind'] = 'email'; }

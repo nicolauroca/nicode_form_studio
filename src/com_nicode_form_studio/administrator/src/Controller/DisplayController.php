@@ -20,7 +20,7 @@ final class DisplayController extends BaseController
         $actor = (int) ($this->app->getIdentity()?->id ?? 0);
         $authorization = $runtime->get(Authorization::class); $authorization->assert($actor, null, 'core.manage');
         $name = $this->input->getCmd('view', 'dashboard');
-        if (!in_array($name, ['workspace', 'dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { $name = 'notfound'; $this->app->setHeader('status', '404 Not Found', true); }
+        if (!in_array($name, ['newform', 'workspace', 'dashboard', 'forms', 'editor', 'submissions', 'submission', 'jobs', 'health', 'logs', 'audit', 'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource', 'purge'], true)) { $name = 'notfound'; $this->app->setHeader('status', '404 Not Found', true); }
         $data = ['csrf' => $this->app->getFormToken(), 'canCreate' => $authorization->allows($actor, null, 'core.create') && $authorization->allows($actor, null, 'formstudio.forms.manage')];
         $data['canConfigure'] = $authorization->allows($actor, null, 'core.admin') || $authorization->allows($actor, null, 'core.options');
         $data['canPurge'] = $authorization->allows($actor, null, 'core.admin');
@@ -29,6 +29,11 @@ final class DisplayController extends BaseController
         $data['canResourceEdit'] = $authorization->allows($actor, null, 'formstudio.resources.manage');
         if ($name === 'notfound') {
             // Recovery page has no record lookup and performs no writes.
+        } elseif ($name === 'newform') {
+            $authorization->assert($actor, null, 'core.create');
+            $authorization->assert($actor, null, 'formstudio.forms.manage');
+            $data['starterLocale'] = str_starts_with($this->app->getLanguage()->getTag(), 'es') ? 'es-ES' : 'en-GB';
+            $data['starters'] = \Nicode\FormStudio\Application\StarterForms::catalog($data['starterLocale']);
         } elseif ($name === 'workspace') {
             $data['kind'] = $this->input->getString('kind', 'resources');
             if (!in_array($data['kind'], ['resources', 'system'], true)) { throw new \InvalidArgumentException('Unknown workspace.'); }

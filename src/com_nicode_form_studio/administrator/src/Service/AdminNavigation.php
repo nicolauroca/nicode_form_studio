@@ -9,7 +9,7 @@ final class AdminNavigation
     public static function render(string $view, string $kind): string
     {
         $section = match ($view) {
-            'forms', 'editor' => 'forms',
+            'newform', 'forms', 'editor' => 'forms',
             'submissions', 'submission' => 'submissions',
             'resources', 'optionset', 'templates', 'emailtemplate', 'datasources', 'datasource' => 'resources',
             'jobs', 'health', 'logs', 'audit', 'purge' => 'system',

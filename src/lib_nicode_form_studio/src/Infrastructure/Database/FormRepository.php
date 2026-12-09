@@ -30,6 +30,9 @@ final readonly class FormRepository
     private function createWritable(string $name, string $alias, int $actor): int
     {
         $this->validateIdentity($name, $alias);
+        if ($this->db->row('SELECT id FROM ' . $this->db->table('forms') . ' WHERE alias = :alias', [':alias' => $alias]) !== null) {
+            throw new \Nicode\FormStudio\Domain\FormAliasInUse('Form alias already in use.');
+        }
         $now = gmdate('Y-m-d H:i:s');
         return $this->db->insert('forms', [
             'uuid' => Uuid::create(), 'name' => $name, 'alias' => $alias, 'state' => 'draft', 'access' => 1, 'language' => '*', 'asset_id' => null,

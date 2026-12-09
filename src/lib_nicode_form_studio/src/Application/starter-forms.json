@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "contact-simple",
+    "title": {
+      "es-ES": "Contacto simple",
+      "en-GB": "Simple contact"
+    },
+    "description": {
+      "es-ES": "Nombre, correo y mensaje. Lo esencial para recibir consultas.",
+      "en-GB": "Name, email and message. The essentials for enquiries."
+    },
+    "note": {
+      "es-ES": "",
+      "en-GB": ""
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "message",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Mensaje",
+          "en-GB": "Message"
+        },
+        "required": true,
+        "config": {
+          "max_length": 5000
+        }
+      }
+    ]
+  },
+  {
+    "id": "contact-advanced",
+    "title": {
+      "es-ES": "Contacto avanzado",
+      "en-GB": "Advanced contact"
+    },
+    "description": {
+      "es-ES": "Empresa, teléfono, departamento y detalle de la consulta.",
+      "en-GB": "Company, phone, department and enquiry details."
+    },
+    "note": {
+      "es-ES": "El departamento se recoge como dato; configura el envío condicional si quieres destinatarios diferentes.",
+      "en-GB": "Department is collected as data; configure conditional actions for different recipients."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "phone",
+        "type": "telephone",
+        "label": {
+          "es-ES": "Teléfono",
+          "en-GB": "Phone"
+        },
+        "required": false,
+        "config": {
+          "autocomplete": "tel",
+          "max_length": 40
+        }
+      },
+      {
+        "name": "company",
+        "type": "text",
+        "label": {
+          "es-ES": "Empresa",
+          "en-GB": "Company"
+        },
+        "required": false,
+        "config": {
+          "max_length": 150
+        }
+      },
+      {
+        "name": "department",
+        "type": "select",
+        "label": {
+          "es-ES": "Departamento",
+          "en-GB": "Department"
+        },
+        "required": true,
+        "config": {},
+        "options": [
+          {
+            "value": "sales",
+            "label": {
+              "es-ES": "Comercial",
+              "en-GB": "Sales"
+            }
+          },
+          {
+            "value": "support",
+            "label": {
+              "es-ES": "Soporte",
+              "en-GB": "Support"
+            }
+          },
+          {
+            "value": "general",
+            "label": {
+              "es-ES": "Información general",
+              "en-GB": "General enquiries"
+            }
+          }
+        ]
+      },
+      {
+        "name": "subject",
+        "type": "text",
+        "label": {
+          "es-ES": "Asunto",
+          "en-GB": "Subject"
+        },
+        "required": true,
+        "config": {
+          "max_length": 200
+        }
+      },
+      {
+        "name": "message",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Mensaje",
+          "en-GB": "Message"
+        },
+        "required": true,
+        "config": {
+          "max_length": 5000
+        }
+      }
+    ]
+  },
+  {
+    "id": "quote",
+    "title": {
+      "es-ES": "Solicitud de presupuesto",
+      "en-GB": "Quote request"
+    },
+    "description": {
+      "es-ES": "Servicio, alcance, presupuesto orientativo y fecha deseada.",
+      "en-GB": "Service, scope, indicative budget and desired date."
+    },
+    "note": {
+      "es-ES": "Adapta los rangos y la moneda a tus servicios. No calcula ni cobra importes.",
+      "en-GB": "Adapt ranges and currency to your services. No calculation or payment is performed."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "phone",
+        "type": "telephone",
+        "label": {
+          "es-ES": "Teléfono",
+          "en-GB": "Phone"
+        },
+        "required": false,
+        "config": {
+          "autocomplete": "tel",
+          "max_length": 40
+        }
+      },
+      {
+        "name": "service",
+        "type": "text",
+        "label": {
+          "es-ES": "Servicio que necesitas",
+          "en-GB": "Service needed"
+        },
+        "required": true,
+        "config": {
+          "max_length": 200
+        }
+      },
+      {
+        "name": "scope",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Describe tu proyecto",
+          "en-GB": "Describe your project"
+        },
+        "required": true,
+        "config": {
+          "max_length": 5000
+        }
+      },
+      {
+        "name": "budget",
+        "type": "select",
+        "label": {
+          "es-ES": "Presupuesto orientativo",
+          "en-GB": "Indicative budget"
+        },
+        "required": true,
+        "config": {},
+        "options": [
+          {
+            "value": "undecided",
+            "label": {
+              "es-ES": "Por definir",
+              "en-GB": "To be decided"
+            }
+          },
+          {
+            "value": "small",
+            "label": {
+              "es-ES": "Menos de 1.000 €",
+              "en-GB": "Under €1,000"
+            }
+          },
+          {
+            "value": "medium",
+            "label": {
+              "es-ES": "Entre 1.000 y 5.000 €",
+              "en-GB": "€1,000–€5,000"
+            }
+          },
+          {
+            "value": "large",
+            "label": {
+              "es-ES": "Más de 5.000 €",
+              "en-GB": "Over €5,000"
+            }
+          }
+        ]
+      },
+      {
+        "name": "desired_date",
+        "type": "date",
+        "label": {
+          "es-ES": "Fecha deseada",
+          "en-GB": "Desired date"
+        },
+        "required": false,
+        "config": {}
+      }
+    ]
+  },
+  {
+    "id": "appointment",
+    "title": {
+      "es-ES": "Solicitud de cita",
+      "en-GB": "Appointment request"
+    },
+    "description": {
+      "es-ES": "Datos de contacto, motivo y preferencia de fecha y hora.",
+      "en-GB": "Contact details, reason and preferred date and time."
+    },
+    "note": {
+      "es-ES": "Es una solicitud: no consulta disponibilidad ni reserva automáticamente. Indica tu zona horaria en las etiquetas.",
+      "en-GB": "This is a request: availability is not checked and no slot is booked. Add your time zone to the labels."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "phone",
+        "type": "telephone",
+        "label": {
+          "es-ES": "Teléfono",
+          "en-GB": "Phone"
+        },
+        "required": false,
+        "config": {
+          "autocomplete": "tel",
+          "max_length": 40
+        }
+      },
+      {
+        "name": "reason",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Motivo de la cita",
+          "en-GB": "Reason for appointment"
+        },
+        "required": true,
+        "config": {
+          "max_length": 2000
+        }
+      },
+      {
+        "name": "preferred_date",
+        "type": "date",
+        "label": {
+          "es-ES": "Fecha preferida",
+          "en-GB": "Preferred date"
+        },
+        "required": true,
+        "config": {}
+      },
+      {
+        "name": "preferred_time",
+        "type": "time",
+        "label": {
+          "es-ES": "Hora preferida",
+          "en-GB": "Preferred time"
+        },
+        "required": false,
+        "config": {}
+      }
+    ]
+  },
+  {
+    "id": "event",
+    "title": {
+      "es-ES": "Inscripción a un evento",
+      "en-GB": "Event registration"
+    },
+    "description": {
+      "es-ES": "Participante, evento, número de asistentes y observaciones.",
+      "en-GB": "Attendee, event, number of guests and comments."
+    },
+    "note": {
+      "es-ES": "Personaliza el evento y el límite de asistentes. No controla aforo, emite entradas ni procesa pagos.",
+      "en-GB": "Customize the event and guest limit. Capacity, tickets and payments are not managed."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "phone",
+        "type": "telephone",
+        "label": {
+          "es-ES": "Teléfono",
+          "en-GB": "Phone"
+        },
+        "required": false,
+        "config": {
+          "autocomplete": "tel",
+          "max_length": 40
+        }
+      },
+      {
+        "name": "event_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre del evento",
+          "en-GB": "Event name"
+        },
+        "required": true,
+        "config": {
+          "max_length": 200
+        }
+      },
+      {
+        "name": "attendees",
+        "type": "integer",
+        "label": {
+          "es-ES": "Número de asistentes",
+          "en-GB": "Number of attendees"
+        },
+        "required": true,
+        "config": {
+          "min": "1",
+          "max": "20"
+        }
+      },
+      {
+        "name": "comments",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Observaciones",
+          "en-GB": "Comments"
+        },
+        "required": false,
+        "config": {
+          "max_length": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "job-application",
+    "title": {
+      "es-ES": "Candidatura con CV",
+      "en-GB": "Job application"
+    },
+    "description": {
+      "es-ES": "Puesto, presentación y un CV en PDF de hasta 5 MB.",
+      "en-GB": "Position, cover letter and one PDF CV up to 5 MB."
+    },
+    "note": {
+      "es-ES": "Requiere almacenamiento privado de archivos configurado. El CV no se adjunta automáticamente a correos. Revisa conservación y privacidad.",
+      "en-GB": "Requires configured private file storage. The CV is not automatically attached to emails. Review retention and privacy."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "phone",
+        "type": "telephone",
+        "label": {
+          "es-ES": "Teléfono",
+          "en-GB": "Phone"
+        },
+        "required": false,
+        "config": {
+          "autocomplete": "tel",
+          "max_length": 40
+        }
+      },
+      {
+        "name": "position",
+        "type": "text",
+        "label": {
+          "es-ES": "Puesto solicitado",
+          "en-GB": "Position applied for"
+        },
+        "required": true,
+        "config": {
+          "max_length": 200
+        }
+      },
+      {
+        "name": "cover_letter",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Presentación",
+          "en-GB": "Cover letter"
+        },
+        "required": true,
+        "config": {
+          "max_length": 5000
+        }
+      },
+      {
+        "name": "cv",
+        "type": "file",
+        "label": {
+          "es-ES": "Currículum en PDF",
+          "en-GB": "CV in PDF"
+        },
+        "required": true,
+        "config": {
+          "extensions": [
+            "pdf"
+          ],
+          "mime_types": [
+            "application/pdf"
+          ],
+          "max_bytes": 5242880,
+          "max_files": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "title": {
+      "es-ES": "Solicitud de soporte",
+      "en-GB": "Support request"
+    },
+    "description": {
+      "es-ES": "Referencia, categoría, descripción y pasos para reproducir.",
+      "en-GB": "Reference, category, description and reproduction steps."
+    },
+    "note": {
+      "es-ES": "Recoge solicitudes en Respuestas; no crea tickets en servicios externos. No solicites contraseñas.",
+      "en-GB": "Collects requests in Submissions; no external tickets are created. Do not request passwords."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "reference",
+        "type": "text",
+        "label": {
+          "es-ES": "Referencia de pedido o servicio",
+          "en-GB": "Order or service reference"
+        },
+        "required": false,
+        "config": {
+          "max_length": 150
+        }
+      },
+      {
+        "name": "category",
+        "type": "select",
+        "label": {
+          "es-ES": "Categoría",
+          "en-GB": "Category"
+        },
+        "required": true,
+        "config": {},
+        "options": [
+          {
+            "value": "technical",
+            "label": {
+              "es-ES": "Problema técnico",
+              "en-GB": "Technical issue"
+            }
+          },
+          {
+            "value": "billing",
+            "label": {
+              "es-ES": "Facturación",
+              "en-GB": "Billing"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "es-ES": "Otra consulta",
+              "en-GB": "Other enquiry"
+            }
+          }
+        ]
+      },
+      {
+        "name": "message",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Mensaje",
+          "en-GB": "Message"
+        },
+        "required": true,
+        "config": {
+          "max_length": 5000
+        }
+      },
+      {
+        "name": "steps",
+        "type": "textarea",
+        "label": {
+          "es-ES": "Pasos para reproducir el problema",
+          "en-GB": "Steps to reproduce the issue"
+        },
+        "required": false,
+        "config": {
+          "max_length": 5000
+        }
+      }
+    ]
+  },
+  {
+    "id": "satisfaction",
+    "title": {
+      "es-ES": "Encuesta de satisfacción",
+      "en-GB": "Satisfaction survey"
+    },
+    "description": {
+      "es-ES": "Valoración, recomendación y comentarios sin pedir datos de contacto.",
+      "en-GB": "Rating, recommendation and comments without contact fields."
+    },
+    "note": {
+      "es-ES": "No pide nombre ni correo; revisa también los metadatos y la configuración de privacidad antes de ofrecer anonimato.",
+      "en-GB": "Does not ask for name or email; review metadata and privacy settings before promising anonymity."
+    },
+    "fields": [
+      {
+        "name": "rating",
+        "type": "select",
+        "label": {
+          "es-ES": "¿Cómo valoras la experiencia?",
+          "en-GB": "How would you rate the experience?"
+        },
+        "required": true,
+        "config": {},
+        "options": [
+          {
+            "value": "1",
+            "label": {
+              "es-ES": "1 · Muy mala",
+              "en-GB": "1 · Very poor"
+            }
+          },
+          {
+            "value": "2",
+            "label": {
+              "es-ES": "2 · Mala",
+              "en-GB": "2 · Poor"
+            }
+          },
+          {
+            "value": "3",
+            "label": {
+              "es-ES": "3 · Aceptable",
+              "en-GB": "3 · Fair"
+            }
+          },
+          {
+            "value": "4",
+            "label": {
+              "es-ES": "4 · Buena",
+              "en-GB": "4 · Good"
+            }
+          },
+          {
+            "value": "5",
+            "label": {
+              "es-ES": "5 · Excelente",
+              "en-GB": "5 · Excellent"
+            }
+          }
+        ]
+      },
+      {
+        "name": "recommend",
+        "type": "select",
+        "label": {
+          "es-ES": "¿Nos recomendarías?",
+          "en-GB": "Would you recommend us?"
+        },
+        "required": true,
+        "config": {},
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "es-ES": "Sí",
+              "en-GB": "Yes"
+            }
+          },
+          {
+            "value": "maybe",
+            "label": {
+              "es-ES": "Quizá",
+              "en-GB": "Maybe"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "es-ES": "No",
+              "en-GB": "No"
+            }
+          }
+        ]
+      },
+      {
+        "name": "feedback",
+        "type": "textarea",
+        "label": {
+          "es-ES": "¿Qué podemos mejorar?",
+          "en-GB": "What could we improve?"
+        },
+        "required": false,
+        "config": {
+          "max_length": 3000
+        }
+      }
+    ]
+  },
+  {
+    "id": "callback",
+    "title": {
+      "es-ES": "Solicitud de llamada",
+      "en-GB": "Callback request"
+    },
+    "description": {
+      "es-ES": "Nombre, teléfono, franja preferida y motivo de la llamada.",
+      "en-GB": "Name, phone, preferred time and reason for the call."
+    },
+    "note": {
+      "es-ES": "No realiza llamadas ni agenda automáticamente. Ajusta las franjas y la zona horaria a tu horario.",
+      "en-GB": "No calls or appointments are scheduled automatically. Adapt time slots and time zone to your opening hours."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "phone",
+        "type": "telephone",
+        "label": {
+          "es-ES": "Teléfono",
+          "en-GB": "Phone"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "tel",
+          "max_length": 40
+        }
+      },
+      {
+        "name": "time_slot",
+        "type": "select",
+        "label": {
+          "es-ES": "Franja preferida",
+          "en-GB": "Preferred time"
+        },
+        "required": true,
+        "config": {},
+        "options": [
+          {
+            "value": "morning",
+            "label": {
+              "es-ES": "Mañana",
+              "en-GB": "Morning"
+            }
+          },
+          {
+            "value": "afternoon",
+            "label": {
+              "es-ES": "Tarde",
+              "en-GB": "Afternoon"
+            }
+          },
+          {
+            "value": "any",
+            "label": {
+              "es-ES": "Indiferente",
+              "en-GB": "Any time"
+            }
+          }
+        ]
+      },
+      {
+        "name": "reason",
+        "type": "textarea",
+        "label": {
+          "es-ES": "¿Sobre qué quieres hablar?",
+          "en-GB": "What would you like to discuss?"
+        },
+        "required": true,
+        "config": {
+          "max_length": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "information",
+    "title": {
+      "es-ES": "Solicitud de información",
+      "en-GB": "Information request"
+    },
+    "description": {
+      "es-ES": "Producto o servicio de interés y canal de contacto preferido.",
+      "en-GB": "Product or service of interest and preferred contact channel."
+    },
+    "note": {
+      "es-ES": "Si permites elegir teléfono, revisa su obligatoriedad. No incorpora al visitante a listas comerciales.",
+      "en-GB": "If you offer phone contact, review its required status. Visitors are not added to marketing lists."
+    },
+    "fields": [
+      {
+        "name": "full_name",
+        "type": "text",
+        "label": {
+          "es-ES": "Nombre y apellidos",
+          "en-GB": "Full name"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "name",
+          "max_length": 150
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "es-ES": "Correo electrónico",
+          "en-GB": "Email address"
+        },
+        "required": true,
+        "config": {
+          "autocomplete": "email",
+          "max_length": 254
+        }
+      },
+      {
+        "name": "phone",
+        "type": "telephone",
+        "label": {
+          "es-ES": "Teléfono",
+          "en-GB": "Phone"
+        },
+        "required": false,
+        "config": {
+          "autocomplete": "tel",
+          "max_length": 40
+        }
+      },
+      {
+        "name": "interest",
+        "type": "text",
+        "label": {
+          "es-ES": "Producto o servicio de interés",
+          "en-GB": "Product or service of interest"
+        },
+        "required": true,
+        "config": {
+          "max_length": 200
+        }
+      },
+      {
+        "name": "contact_method",
+        "type": "select",
+        "label": {
+          "es-ES": "Prefiero que me contacten por",
+          "en-GB": "Preferred contact method"
+        },
+        "required": true,
+        "config": {},
+        "options": [
+          {
+            "value": "email",
+            "label": {
+              "es-ES": "Correo electrónico",
+              "en-GB": "Email"
+            }
+          },
+          {
+            "value": "phone",
+            "label": {
+              "es-ES": "Teléfono",
+              "en-GB": "Phone"
+            }
+          }
+        ]
+      },
+      {
+        "name": "questions",
+        "type": "textarea",
+        "label": {
+          "es-ES": "¿Qué información necesitas?",
+          "en-GB": "What information do you need?"
+        },
+        "required": true,
+        "config": {
+          "max_length": 3000
+        }
+      }
+    ]
+  }
+]

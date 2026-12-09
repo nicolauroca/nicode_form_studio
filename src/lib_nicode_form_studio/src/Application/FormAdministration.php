@@ -27,6 +27,18 @@ final readonly class FormAdministration
         });
     }
 
+    public function createFromStarter(string $name, string $alias, int $actor, string $starter, string $locale, string $recipient = ''): array
+    {
+        $this->assert($actor, null, 'core.create');
+        return $this->db->transaction(function () use ($name, $alias, $actor, $starter, $locale, $recipient): array {
+            $id = $this->create($name, $alias, $actor);
+            $draft = StarterForms::definition($starter, $locale, $this->forms->draft($id), $recipient);
+            $revision = $this->save($id, 0, $draft, $actor);
+            $this->audit($actor, $id, 'form.starter', ['starter' => $starter, 'locale' => $locale]);
+            return ['id' => $id, 'revision' => $revision];
+        });
+    }
+
     public function edit(int $form, int $actor): array
     {
         $this->assert($actor, $form, 'core.edit');

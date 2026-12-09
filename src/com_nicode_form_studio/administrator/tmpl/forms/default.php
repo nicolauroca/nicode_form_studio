@@ -11,14 +11,7 @@ $data = $this->data; $filters = $data['filters'];
   <p class="nfs-help"><?= Text::sprintf('COM_NICODE_FORM_STUDIO_PAGE_RESULTS', count($data['rows'] ?? [])) ?></p>
   <p role="status" data-nfs-status aria-live="polite"></p>
   <?php if ($data['canCreate']): ?>
-  <details><summary><?= Text::_('COM_NICODE_FORM_STUDIO_NEW') ?></summary>
-    <form data-nfs-create class="nfs-admin-create">
-      <label><?= Text::_('COM_NICODE_FORM_STUDIO_NAME') ?><input name="name" required maxlength="255"></label>
-      <label><?= Text::_('COM_NICODE_FORM_STUDIO_ALIAS') ?><input name="alias" required maxlength="255" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" aria-describedby="nfs-alias-help"></label>
-      <p id="nfs-alias-help"><?= Text::_('COM_NICODE_FORM_STUDIO_ALIAS_HELP') ?></p>
-      <button class="btn btn-primary" type="submit"><?= Text::_('COM_NICODE_FORM_STUDIO_CREATE') ?></button>
-    </form>
-  </details>
+  <p><a class="btn btn-primary" href="<?= $escape(Route::_('index.php?option=com_nicode_form_studio&view=newform', false)) ?>"><?= Text::_('COM_NICODE_FORM_STUDIO_STARTER_CHOOSE') ?></a></p>
   <?php endif ?>
   <form method="get" action="index.php" class="nfs-admin-filters">
     <input type="hidden" name="option" value="com_nicode_form_studio"><input type="hidden" name="view" value="forms">

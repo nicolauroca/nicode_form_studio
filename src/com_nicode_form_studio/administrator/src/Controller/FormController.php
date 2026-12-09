@@ -110,6 +110,10 @@ final class FormController extends AdminJsonController
                 return ['rows' => $service->bulk($data['selection'], self::text($data, 'operation', 32), $actor)];
             }
             if ($operation === 'create') {
+                $starter = self::text($data, 'starter', 64, 'blank');
+                if ($starter !== 'blank') {
+                    return $service->createFromStarter(self::text($data, 'name', 1020), self::text($data, 'alias', 255), $actor, $starter, self::text($data, 'locale', 16, 'en-GB'), self::text($data, 'recipient', 254, ''));
+                }
                 return ['id' => $service->create(self::text($data, 'name', 1020), self::text($data, 'alias', 255), $actor), 'revision' => 0];
             }
             $id = self::integer($data['id'] ?? null, 1); $revision = self::integer($data['revision'] ?? null, 0);

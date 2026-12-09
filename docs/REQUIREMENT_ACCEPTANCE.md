@@ -3872,3 +3872,8 @@ Five fixed ordered sections (Home, Forms, Responses, Resources, System) render i
 ## 2026-12-09 — Nicode Studio transversal standard 1.0.0
 
 See [NORMATIVE_ADOPTION.md](NORMATIVE_ADOPTION.md) for scope, checklist, verified originals, current functional/visual evidence and explicit limits. The new administrator shell, bounded return context, 404 recovery and tab history have targeted tests. Historical predecessor release acceptance does not become renamed-product stable acceptance.
+
+
+## Bundled starter forms — 2026-12-09 development increment
+
+Ten built-in bilingual templates are offered under Forms → New, alongside blank creation and the existing user-template library. They create independent unpublished drafts atomically, preserve configured persistence and use optional explicit notification recipients. Unknown template identifiers and CSRF failures cannot leave partial forms. Alias collisions return a recoverable conflict. Native HTTP creation/reload/preview, simple-contact publication/deactivation, database ACL/rollback and compiler checks pass; details and visual scope are in NORMATIVE_ADOPTION.md. This increment does not implement Joomla account registration and does not declare a stable release.

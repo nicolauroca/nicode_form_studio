@@ -35,9 +35,43 @@ Asigne los permisos de Joomla según el trabajo de cada administrador. Consultar
 respuestas, revelar datos sensibles, exportar, reindexar y eliminar tienen
 permisos independientes. Los permisos efectivos también dependen del formulario.
 
+## Plantillas iniciales incluidas
+
+En **Formularios → Nuevo**, elige **En blanco** o una de las diez bases incluidas:
+contacto simple, contacto avanzado, solicitud de presupuesto, solicitud de cita,
+inscripción a un evento, candidatura con CV, solicitud de soporte, encuesta de
+satisfacción, solicitud de llamada y solicitud de información.
+
+Pulsa **Siguiente**, revisa los campos y las indicaciones de la base, y personaliza
+nombre, alias e idioma del contenido (español o inglés). El alias se propone desde
+el nombre y puedes modificarlo. Si ya existe, se conserva lo introducido y se pide
+otro alias. Opcionalmente indica el destinatario de avisos: se prepara un correo
+con las respuestas permitidas en texto plano, sin adjuntos; podrás cambiarlo a HTML
+y personalizarlo en Acciones. Si lo dejas vacío no se añade ninguna acción de correo.
+
+**Crear borrador y editar** crea una copia independiente y abre el editor con sus
+campos ya cargados. No publica ni envía mensajes. Respeta la persistencia
+predeterminada configurada en el componente. Revisa privacidad, límites, destinatarios
+y configuración del sitio antes de publicar. Las plantillas son puntos de partida,
+no textos legales ni declaraciones de cumplimiento.
+
+La candidatura acepta un PDF de hasta 5 MB en almacenamiento privado; el CV no se
+adjunta a correos. Las citas no reservan huecos y las inscripciones no controlan aforo
+ni cobran entradas. La solicitud de información exige teléfono al elegir ese canal.
+La encuesta no pide datos de contacto, pero no promete anonimato de los metadatos.
+
+**Registro de usuarios Joomla:** no está implementado como acción del componente.
+Para crear cuentas y gestionar activación usa el registro nativo de Joomla. La base
+de inscripción a un evento no crea usuarios. Las plantillas propias guardadas siguen
+en **Recursos → Plantillas de formularios**, enlazadas también desde el selector.
+
+El selector requiere JavaScript. La navegación global conserva las cinco secciones;
+Volver regresa a Formularios. Cambiar plantilla dentro del asistente conserva el
+nombre y alias que hayas personalizado. No se guardan borradores en el navegador.
+
 ## Crear, revisar y publicar
 
-1. En **Formularios**, cree un formulario con nombre y alias.
+1. En **Formularios → Nuevo**, elija una base o En blanco y cree el borrador con nombre y alias.
 2. Añada campos desde la paleta y configure etiquetas, ayuda, opciones y
    validaciones en el inspector. Los nombres de máquina deben ser únicos;
    cambiar una etiqueta no cambia la identidad del campo.

@@ -81,3 +81,27 @@
 - No se declara nueva certificación WCAG, revisión completa de seguridad, compatibilidad con todas las versiones Joomla ni versión estable. La aceptación previa de accesibilidad y su dispensa de lector de pantalla permanecen como antecedentes, sin afirmar una prueba nueva.
 
 **Resultado:** normativa incorporada y adaptación implementada/revisada para este paquete de desarrollo. Las nuevas interfaces deberán seguir el mismo acuerdo; una entrega estable mantiene sus comprobaciones propias.
+
+
+## Ampliación: plantillas iniciales (2026-12-09)
+
+- Selector propio dentro de Formularios: diez bases y En blanco, seguido de una
+  pantalla de configuración. No se añade una sexta sección ni otro menú global.
+- Franja, tipografía local, tokens y toolbar nativa existentes; selector de radio
+  con etiqueta completa y foco, resumen de campos, ayudas y límites visibles.
+- Claro a 1440/320 px y oscuro a 390 px revisados en navegador. Sin desbordamiento
+  horizontal (305/375 px de documento descontando scrollbar). Teclado selecciona
+  tarjetas; Siguiente lleva el foco al título; cambiar base conserva nombres propios.
+- Revisión visual sobre respuestas HTML reales del fixture, con recursos instalados
+  y sin scripts de tours/estadísticas ajenos. El editor carga los siete campos del
+  contacto avanzado. La escritura se verifica por HTTP autenticado, no se atribuye
+  un envío de correo externo ni una creación mediante el navegador de capturas.
+- `tests/joomla-starter-forms.php`: diez creaciones, recarga y preview, copia independiente,
+  borrador sin publicación, persistencia predeterminada, CSRF, rollback, alias repetido,
+  correo opcional e idioma inglés. Contacto simple publicado y despublicado en pruebas.
+- `tests/database-starter-forms.php`: permisos create/edit/manage y rollback de assets;
+  suite MariaDB de `tests/database.php` superada en formstudio_test, separada del sitio.
+- PHP: 305 pruebas; JavaScript: 174 pruebas. Catálogo compilado en ambos idiomas,
+  con y sin correo. No se añaden cuentas Joomla, pagos, reservas ni servicios externos.
+- El registro Joomla queda expresamente fuera del catálogo funcional: requiere una
+  integración propia con activación y políticas del sitio. La interfaz lo explica.

@@ -37,6 +37,7 @@ abstract class AdminJsonController extends BaseController
         catch (CompilationException $error) { $status = 422; $result = ['ok' => false, 'error' => 'compilation_failed', 'diagnostics' => $error->diagnostics, 'correlation' => $this->logFailure($runtime ?? null, 'compiler.failed')]; }
         catch (\OutOfBoundsException) { $status = 404; $result = ['ok' => false, 'error' => 'not_found']; }
         catch (\InvalidArgumentException|\JsonException) { $status = 422; $result = ['ok' => false, 'error' => 'invalid_request']; }
+        catch (\Nicode\FormStudio\Domain\FormAliasInUse) { $status = 409; $result = ['ok' => false, 'error' => 'alias_in_use']; }
         catch (\DomainException) { $status = 403; $result = ['ok' => false, 'error' => 'access_denied']; }
         catch (\Throwable) { $status = 500; $result = ['ok' => false, 'error' => 'unexpected_error', 'correlation' => $this->logFailure($runtime ?? null, 'admin.unexpected')]; }
         $this->app->setHeader('Status', (string) $status, true);

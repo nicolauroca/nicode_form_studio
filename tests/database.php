@@ -132,6 +132,7 @@ require __DIR__ . '/database-publication-readiness.php';
 require __DIR__ . '/database-form-duplication.php';
 require __DIR__ . '/database-form-exchange.php';
 require __DIR__ . '/database-templates.php';
+require __DIR__ . '/database-starter-forms.php';
 require __DIR__ . '/database-source-resources.php';
 require __DIR__ . '/database-display.php';
 require __DIR__ . '/database-translations.php';
