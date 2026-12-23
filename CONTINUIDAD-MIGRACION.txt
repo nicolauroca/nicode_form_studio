@@ -1,0 +1,51 @@
+Form Studio - Continuidad de migracion heredada - 23/12/2026
+
+Base de partida: main canonico bea64de303fe0303fda13a681a54617728f200be.
+La copia anterior esta preservada y diverge del remoto. No es base de desarrollo
+ni debe fusionarse automaticamente. Este documento no integra sus cambios.
+
+Estado: migracion experimental pendiente de reconciliacion con esta base.
+Las pruebas historicas sobre otras bases no validan la version canonica.
+No atribuir a esta rama las clases candidatas ni afirmar migrador operativo.
+
+Hallazgo de continuidad: los callbacks Joomla existen en ensayos externos,
+no como adaptadores productivos reutilizables dentro del repositorio.
+El ensayo del 18/12/2026 crea destinos de prueba y usa prefijo j6_, ids de
+operacion, rutas y snapshots propios. Su saveReceipt usa archivo temporal
+exclusivo, fflush/fsync y rename; crea Menu/Module mediante tablas Joomla.
+No copiar ese ejecutable: crea y publica datos del laboratorio y carece de
+configuracion productiva, preflight de ACL y verificacion HTTP integral.
+La logica aprovechable debe extraerse y validarse separadamente.
+
+Siguiente unidad de integracion: contrato de almacenamiento durable de
+intenciones, independiente de commits nativos, y callbacks Joomla con
+identidad, ACL, publicacion y recuperacion explicitas. Mantener el rechazo
+de intencion pending: no repetir una creacion de resultado incierto.
+Revisar compatibilidad de exportacion, almacenamiento y esquema antes de
+portar coordinador o adjuntos. Conservar guarda canonica y UI actuales.
+
+Aceptacion pendiente: pruebas MySQL reales, corte entre fases, recuperacion
+sin duplicados, errores de permisos y HTTP/ACL contra esta base canonica.
+La documentacion y los hashes no sustituyen dichas pruebas.
+
+Candidatos de la copia preservada; SHA256 para cotejo, NO integrados:
+LegacyAttachmentBatch.php 1a612f44fdc108ef64c516bff237e85d1efd3139a5a4ada193fc109ce6830d74
+LegacyAttachmentCommit.php 89f510cd373e93c66d1099351748091360deedfc8d1aed6c48c1aa29ceeb4e98
+LegacyAttachmentMigration.php 5badf3e8cfaa7305ce7c67332dbde0f8b33125c0881f2d5f84556758bebdf50e
+LegacyFileTransfer.php 482c5686b58de2c573fc678fd720eb195692afd671b2bc166f0fe252f21c37c3
+LegacySubmissionExport.php 08c21f638145dc4fe761d6de1054372a255c1c66f628a47413a285269884752d
+LegacyTargetSnapshot.php 74b1aace6cfe32b5977414f5e40b8ba871f771a03ae78a1fefa6eb0c6f6d91bb
+NativeCreationIntent.php 68c354d500670c5bdd9789ab06605d6ef7b1d6e1655008bc4456fb5497015d78
+NativeMigrationCoordinator.php 5fa3f3789b30f24bc4261507488def196b3b29b32e034002bb89be4655934099
+NativeModuleAssignment.php bf94180c2c484abf600cea5093a5980394994bbec5414ec60ca7d096be9d17e6
+NativeRecoveryGuard.php 3a55bc36180c05dbda6110cd9b26de3b167af574fe3d763d276150f58916be9e
+
+Exclusiones: no incluir bases de datos, configuracion Joomla del laboratorio,
+cookies, logs autenticados ni credenciales. Los ensayos externos requieren
+extraccion y revision antes de incorporarlos; no son instaladores de producto.
+No reejecutar cierres o scripts historicos para reconstruir el estado.
+
+Coordinacion: el propietario trabaja tambien desde otro equipo. Antes de
+editar y antes de push: fetch, integrar avances compatibles, preservar cambios
+ajenos y verificar SHA remoto. Nunca force push. Continuidad incompleta hasta
+reconciliar y comprobar el conjunto requerido; no declarar entrega funcional.
