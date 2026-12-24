@@ -49,3 +49,29 @@ Coordinacion: el propietario trabaja tambien desde otro equipo. Antes de
 editar y antes de push: fetch, integrar avances compatibles, preservar cambios
 ajenos y verificar SHA remoto. Nunca force push. Continuidad incompleta hasta
 reconciliar y comprobar el conjunto requerido; no declarar entrega funcional.
+
+24/12/2026 - Primera unidad ejecutable en la base canonica
+NativeIntentJournal ofrece withLock(operation, kind, callback), que entrega
+load/save compatibles con el contrato de intenciones. Archivos pending y
+complete exclusivos e inmutables, fflush/fsync y lectura de comprobacion;
+una escritura parcial bloquea la operacion para reconciliacion, no se borra.
+Valida identidad, binding y transiciones; callbacks invalidos al liberar lock.
+No se han copiado ni conectado los callbacks de los antiguos laboratorios.
+
+Preparacion: PHP >=8.3; directorio local existente fuera del webroot, permisos
+solo para la cuenta del servicio. El constructor no certifica ACL de Windows
+ni la privacidad del servidor: corresponde al aprovisionamiento. No usar red
+compartida. El bloqueo coordina un par operacion/tipo, no toda la migracion
+ni escritores externos Joomla. El llamante necesita ademas lock de operacion,
+preflight de identidad/ACL/publicacion y reconciliacion de pending incierto.
+
+Verificacion reproducible: php tests/run.php. Incluye seis pruebas del diario,
+lectura en otro proceso, contencion real entre procesos, fallo de callback,
+recibo truncado, transiciones/identidad y callbacks expirados. No son pruebas
+de perdida de energia: fsync de archivos no garantiza metadatos de directorio.
+No prometer durabilidad ante fallo fisico ni sustitucion de un backup.
+
+Siguiente unidad25dic71: conectar el diario a NativeCreationIntent revisado,
+conservando rechazo de pending y verificacion de objeto; probar corte del
+proceso entre creacion y recibo. Luego adaptar callbacks Joomla con identidad,
+ACL/preflight y pruebas SQL/HTTP. Migracion productiva sigue no integrada.
