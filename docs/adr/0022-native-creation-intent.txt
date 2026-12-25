@@ -1,0 +1,11 @@
+ADR 0022 - Intentos de creacion nativa y recuperacion de proceso
+Accepted for experimental migration helpers, 2026-12-25.
+Decision: journal externo a commits SQL nativos, pendiente antes de crear,
+recibo inmutable despues de consultar objeto; lock local durante toda unidad.
+No se reintenta pending; complete exige binding y huella de objeto intactos.
+NativeCreationIntent.runJournal conecta el contrato al NativeIntentJournal.
+Consecuencias: disponibilidad subordinada a reconciliacion segura; no hay
+exactly-once global ni garantia de perdida electrica. Lock de operacion,
+preflight ACL/identidad y adaptadores Joomla siguen pendientes. No conectado
+al runtime productivo. Prueba de proceso con fixture local, no SQL/HTTP.
+Continuidad y comandos: ../../CONTINUIDAD-MIGRACION.txt.

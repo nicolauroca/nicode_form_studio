@@ -155,3 +155,14 @@ esperar a escritores de uploads activos. Transfiere también reservas interrumpi
 a jobs de limpieza y no permite desinstalar antes de completarlos (ADR 0013).
 Una reserva previa no autoriza escribir después de activar la purga. La pantalla
 de confirmación incluye la cantidad de subidas pendientes de asociación/limpieza.
+
+## 12. Intentos de creacion nativa (experimental)
+
+La migracion heredada experimental conserva intencion durable antes de crear
+menu/modulo y recibo despues de consultar el objeto. Un intento pendiente
+DEBE bloquear la repeticion automatica; un recibo completo DEBE verificar
+identidad de especificacion y huella del objeto actual. El lock de diario
+abarca la unidad. No sustituye lock de operacion, preflight ACL/identidad ni
+transacciones nativas. Vease `adr/0022-native-creation-intent.txt` y
+`../CONTINUIDAD-MIGRACION.txt`. No integrado al runtime Joomla; aceptacion
+SQL/HTTP y recuperacion de migracion completa siguen pendientes.

@@ -75,3 +75,29 @@ Siguiente unidad25dic71: conectar el diario a NativeCreationIntent revisado,
 conservando rechazo de pending y verificacion de objeto; probar corte del
 proceso entre creacion y recibo. Luego adaptar callbacks Joomla con identidad,
 ACL/preflight y pruebas SQL/HTTP. Migracion productiva sigue no integrada.
+
+25/12/2026 - Contrato conectado al diario; migrador productivo pendiente
+NativeCreationIntent y NativeRecoveryGuard extraidos individualmente de los
+candidatos cotejados, revisados e incorporados; no se fusiona la copia antigua.
+Usar NativeCreationIntent::runJournal(journal, operation, kind, spec, create,
+fetch) para mantener el lock durante lectura, pending, creacion y recibo.
+La variante run de callbacks conserva el contrato historico pero requiere que
+el llamante aporte almacenamiento durable y bloqueo; preferir runJournal.
+La especificacion spec debe ser plana y contener toda identidad/precondicion
+relevante del destino; no es FormSpec completo. Fingerprint normaliza escalares
+como texto para tolerar representacion SQL; no certifica igualdad tipada ni ACL.
+Un recibo completo solo se reutiliza si fetch devuelve el mismo objeto intacto.
+Un pending incierto bloquea; requiere reconciliacion explicita, nunca repetir
+create o adoptar por titulo. Esto evita duplicados, no garantiza finalizacion.
+
+Pruebas: php tests/run.php incluye terminacion forzada de un proceso hijo propio
+tras persistir un objeto fixture y antes de devolver su ID. La siguiente
+instancia bloquea el reintento sin crear otro objeto y el lock queda liberado.
+Ademas: binding/objeto alterado, fallo de creacion, objeto ausente y diario roto.
+El fixture es un archivo local: NO valida commits Joomla/MySQL, ACL, HTTP,
+perdida electrica ni escrituras concurrentes ajenas al lock.
+
+Siguiente unidad26dic71: disenar e integrar adaptador Joomla de creacion/fetch
+con preflight de identidad/ACL/publicacion y lock de operacion; pruebas SQL
+reales sobre laboratorio aislado de esta base, despues HTTP/ACL. No ejecutar
+fixtures antiguos ni modificar instalaciones del propietario por inferencia.
