@@ -23,6 +23,31 @@ final class NativeIntentJournal
         $this->directory = $resolved;
     }
 
+    /**
+     * Hold across the entire migration, including preflight and both native kinds.
+     * Cooperating callers acquire operation before kind locks. Non-reentrant.
+     * This is exclusion only, not a transaction or authorization check.
+     */
+    public function withOperationLock(string $operation, \Closure $action): mixed
+    {
+        if (!preg_match('/^[A-Za-z0-9_-]{1,64}$/D', $operation)) {
+            throw new \RuntimeException('Invalid native operation identity');
+        }
+        $path = $this->directory . DIRECTORY_SEPARATOR . $operation . '.operation.lock';
+        if (is_link($path)) { throw new \RuntimeException('Invalid operation lock'); }
+        $lock = fopen($path, 'c+b');
+        if ($lock === false) { throw new \RuntimeException('Operation lock unavailable'); }
+        $held = false;
+        try {
+            if (!flock($lock, LOCK_EX | LOCK_NB)) { throw new \RuntimeException('Native operation busy'); }
+            $held = true;
+            return $action();
+        } finally {
+            if ($held) { flock($lock, LOCK_UN); }
+            fclose($lock);
+        }
+    }
+
     /** Supply load/save callbacks only for the lifetime of the exclusive lock. */
     public function withLock(string $operation, string $kind, \Closure $action): mixed
     {

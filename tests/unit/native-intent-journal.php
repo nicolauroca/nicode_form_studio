@@ -3,6 +3,39 @@ declare(strict_types=1);
 
 use Nicode\FormStudio\Migration\NativeIntentJournal;
 
+test('native operation excludes another process across kinds but permits independent operations', function (): void {
+    nativeJournalFixture(function ($journal, $directory): void {
+        $journal->withOperationLock('import_1', function () use ($journal, $directory): void {
+            foreach (['menu', 'module'] as $kind) {
+                $journal->withLock('import_1', $kind, fn($load) => same(null, $load()));
+            }
+            $code = 'require ' . var_export(dirname(__DIR__, 2) . '/src/lib_nicode_form_studio/autoload.php', true) . ';'
+                . '$j = new \\Nicode\\FormStudio\\Migration\\NativeIntentJournal(' . var_export($directory, true) . ');'
+                . 'try { $j->withOperationLock("import_1", fn() => exit(2)); exit(3); }'
+                . 'catch (RuntimeException $e) { if ($e->getMessage() !== "Native operation busy") exit(4); }'
+                . '$j->withOperationLock("import_2", fn() => print("independent"));';
+            $process = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            if (!is_resource($process)) { throw new RuntimeException('Child unavailable'); }
+            $out = stream_get_contents($pipes[1]); $err = stream_get_contents($pipes[2]);
+            fclose($pipes[1]); fclose($pipes[2]); same(0, proc_close($process));
+            same('', $err); same('independent', $out);
+        });
+        same(17, $journal->withOperationLock('import_1', fn() => 17));
+    });
+});
+
+test('native operation lock releases on exception and rejects invalid identities before callback', function (): void {
+    nativeJournalFixture(function ($journal, $directory): void {
+        $calls = 0;
+        foreach (['', '../escape', str_repeat('x', 65), "valid\n"] as $invalid) {
+            raises(RuntimeException::class, fn() => $journal->withOperationLock($invalid, function () use (&$calls) { $calls++; }));
+        }
+        same(0, $calls); same([], glob($directory . '/*'));
+        raises(RuntimeException::class, fn() => $journal->withOperationLock('import_1', function () { throw new RuntimeException('failed preflight'); }));
+        same('released', (new NativeIntentJournal($directory))->withOperationLock('import_1', fn() => 'released'));
+    });
+});
+
 function nativeJournalFixture(Closure $body): void {
     $directory = sys_get_temp_dir() . '/nfs-journal-' . bin2hex(random_bytes(12));
     mkdir($directory, 0700);

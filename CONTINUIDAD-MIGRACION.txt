@@ -101,3 +101,21 @@ Siguiente unidad26dic71: disenar e integrar adaptador Joomla de creacion/fetch
 con preflight de identidad/ACL/publicacion y lock de operacion; pruebas SQL
 reales sobre laboratorio aislado de esta base, despues HTTP/ACL. No ejecutar
 fixtures antiguos ni modificar instalaciones del propietario por inferencia.
+
+26/12/2026 - Exclusion de toda la operacion
+NativeIntentJournal::withOperationLock(operation, callback) mantiene exclusion
+local entre procesos durante preflight y la secuencia menu/module. Dentro del
+callback se usan runJournal y sus locks por tipo, siempre en ese orden. No es
+reentrante; no borrar archivos lock para desbloquear: otro proceso podria tener
+abierto el archivo anterior. Se libera por finally ante excepcion.
+Cada operacion debe tener ID unico estable y directorio privado compartido por
+todos sus escritores cooperantes. No coordina IDs distintos que muten el mismo
+destino, escritores externos ni llamadas que omitan withOperationLock.
+Las pruebas usan procesos PHP reales, no Joomla/SQL. Esta unidad reduce el gate
+de exclusion pero NO completa el adaptador previsto para26dic. La prevision
+anterior fue demasiado amplia: adaptacion ACL/create/fetch e integracion SQL
+siguen pendientes. No declarar migracion lista ni repetir ensayos de fixtures
+como sustituto del recorrido Joomla. Proxima unidad27dic71: localizar bootstrap
+Joomla/DB aislado de la base canonica y construir primer adaptador de modulo no
+publicado con preflight; si falta entorno, documentar dependencia concreta.
+Comprobacion reproducible: php tests/run.php. Sin nuevas dependencias.

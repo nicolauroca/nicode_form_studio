@@ -9,3 +9,8 @@ exactly-once global ni garantia de perdida electrica. Lock de operacion,
 preflight ACL/identidad y adaptadores Joomla siguen pendientes. No conectado
 al runtime productivo. Prueba de proceso con fixture local, no SQL/HTTP.
 Continuidad y comandos: ../../CONTINUIDAD-MIGRACION.txt.
+
+26dic2026: withOperationLock aporta exclusion cooperante para envolver preflight
+mas secuencia menu/module; orden operation -> kind, no reentrante. No transaccion
+ni ACL, no bloqueo de objetos entre IDs diferentes. Consumidor productivo aun
+pendiente; las llamadas runJournal aisladas no adquieren este lock implicitamente.
