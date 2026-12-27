@@ -119,3 +119,27 @@ como sustituto del recorrido Joomla. Proxima unidad27dic71: localizar bootstrap
 Joomla/DB aislado de la base canonica y construir primer adaptador de modulo no
 publicado con preflight; si falta entorno, documentar dependencia concreta.
 Comprobacion reproducible: php tests/run.php. Sin nuevas dependencias.
+
+27/12/2026 - Gate reproducible de procedencia del laboratorio
+Antes de probar el adaptador: php tools/check-lab-library.php JOOMLA_ROOT.
+Salida0 acredita igualdad de autoload.php y src de la libreria; salida1 indica
+diferencias; salida2 indica error de comprobacion. Es solo lectura, no carga
+configuration.php ni ejecuta bootstrap. Detecta archivos ausentes, cambiados y
+adicionales; una instalacion antigua no puede validarse por su nombre/ruta.
+No verifica el componente, modulo, plugins, esquema SQL ni ACL/HTTP.
+
+Comprobacion local27dic: el laboratorio historico joomla-migration-965
+presenta8 archivos ausentes,17 distintos y8 adicionales frente a esta libreria.
+El laboratorio general no tiene esta libreria y la base canonica no contiene
+una instalacion Joomla preparada. Ninguno acredita integracion de esta base.
+No modificar ni adoptar automaticamente el laboratorio antiguo o su BD.
+
+La dependencia concreta es una instalacion aislada con el paquete actual y
+base de datos propia, con identidad de prueba y ACL explicitamente configuradas.
+Preparacion reproducible del paquete: php tools/build-development.php.
+El resultado build/development-package es un artefacto regenerable, no release.
+Instalarlo mediante Joomla en el nuevo laboratorio, comprobar procedencia de
+libreria y resto de extensiones/esquema; entonces implementar create/fetch de
+modulo no publicado con preflight. El adaptador previsto27dic no se ha creado.
+Siguiente71: preparar esa instalacion aislada; no repetir la suite como avance
+SQL. Las294 pruebas unitarias no acreditan esta instalacion ni aceptacion final.
