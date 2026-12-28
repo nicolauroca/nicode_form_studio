@@ -143,3 +143,12 @@ libreria y resto de extensiones/esquema; entonces implementar create/fetch de
 modulo no publicado con preflight. El adaptador previsto27dic no se ha creado.
 Siguiente71: preparar esa instalacion aislada; no repetir la suite como avance
 SQL. Las294 pruebas unitarias no acreditan esta instalacion ni aceptacion final.
+
+28/12/2026 - Instalacion canonica aislada realizada
+Paquete instalado mediante Joomla CLI en sitio y BD nuevos, sin tocar el lab
+historico. Libreria251archivos iguales; gate adicional check-lab-installation.php
+coteja411archivos esperados, seis registros/versiones, columnas de30tablas y
+ACL nativas de administrador sintetico/invitado. Control negativo de archivo
+alterado detectado y restaurado. HTTP invitado200/200/404; no login autenticado.
+Detalles reproducibles, exclusiones y siguiente unidad en LAB-INTEGRACION.txt.
+Adaptador y migracion productiva siguen pendientes; instalacion no es aceptacion.

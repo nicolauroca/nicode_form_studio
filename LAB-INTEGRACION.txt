@@ -1,0 +1,59 @@
+Form Studio - laboratorio canonico de migracion - 28/12/2026
+
+OBJETIVO
+Instalar el paquete vigente en un Joomla y una BD nuevos, sin adoptar los
+laboratorios historicos ni ejecutar sus fixtures. Es preparacion de integracion,
+no un migrador terminado. El desarrollo de create/fetch sigue pendiente.
+
+REPRODUCCION EN OTRO EQUIPO
+1. Clonar main; comprobar fetch, rama y ausencia de cambios antes de trabajar.
+2. Preparar PHP8.3+ con extensiones Joomla y MariaDB/MySQL compatibles. La prueba
+   de28dic usa PHP8.4.26, MariaDB11.8.9 y Joomla6.1.4. El ZIP Joomla oficial usado
+   tiene SHA256817d2fa37c7f8a7ecbd1d028d6be9362dc6e5fd693f9e07e7fdb9998431e7196.
+   No se incluyen binarios externos ni se presupone que sean versiones actuales.
+3. Extraer Joomla en un directorio privado nuevo y crear instancia/BD separada,
+   accesible exclusivamente por loopback. Nunca reutilizar la BD del propietario.
+   Crear credenciales propias mediante el instalador; no copiarlas a Git ni logs.
+   Instalar Joomla con su CLI interactiva: php installation/joomla.php install.
+   Usar un unico administrador sintetico de laboratorio, no una identidad real.
+4. Desactivar correo: php cli/joomla.php config:set mailonline=false.
+   Ejecutar la web solo en127.0.0.1. Impedir acceso LAN/Internet. Mantener el
+   directorio privado, incluidas configuracion, datos y credenciales locales.
+5. Desde el repo: php tools/build-development.php.
+   Desde Joomla: php cli/joomla.php extension:install --path=RUTA_ABSOLUTA_AL_REPO/build/development-package/pkg_nicode_form_studio.zip --no-interaction
+6. Desde el repo: php tools/check-lab-library.php JOOMLA_ROOT
+   y php tools/check-lab-installation.php JOOMLA_ROOT --local-database.
+   El segundo comando carga configuracion del Joomla confiable indicado: nunca
+   usar una ruta recibida de terceros. Solo admite DB127.0.0.1 y correo desactivado.
+   Consulta la BD local y ACL nativas; no crea objetos de prueba ni migra datos.
+   Su contrato exige una instalacion inicial con un solo usuario habilitado.
+
+ALCANCE Y EVIDENCIA28DIC
+Paquete base4198e324 instalado por CLI nativa. Libreria251archivos iguales;
+411archivos esperados de runtime/idiomas presentes cotejados con manifiestos.
+Seis registros y versiones de extensiones. Treinta tablas con nombres de
+columnas requeridos; NO igualdad completa de DDL, indices, tipos ni constraints.
+No hay paquete de idioma es-ES instalado: sus directorios globales se notifican
+como ausentes, no se afirma QA de traduccion. Joomla instala idiomas de plugins
+en administrator; el verificador respeta esa regla. No certifica ausencia de
+archivos extra; el gate de libreria si revisa extras en su alcance limitado.
+Administrador sintetico: core.create(com_modules) y core.manage(componente)
+permitidos; invitado no puede crear modulos. No hay prueba de usuario limitado
+ni login HTTP autenticado. Inicio y login administrador HTTP200; formulario
+inexistente404. Control negativo: alteracion temporal de un archivo de modulo
+detectada y restauracion cotejada. No hubo escritura en una instalacion anterior.
+
+CONTINUIDAD LOCAL Y SEGURIDAD
+El laboratorio local esta fuera de Git en runtime/form-canonical-lab-20261228
+del workspace Cooper. Puertos8798web y33128DB, ambos loopback. lab.py start/stop
+gestionan solo sus procesos; credenciales generadas protegidas con DPAPI local.
+Servicios detenidos al cerrar. Otros equipos deben crear su propia instalacion
+siguiendo los pasos anteriores; DPAPI, configuration.php y BD no son portables.
+La evidencia privada permanece en control-operativo/2026-12-28. No subirla entera.
+
+SIGUIENTE UNIDAD
+29dic71: implementar adaptador de creacion/fetch de modulo NO publicado sobre
+esta base canonica: identidad, ACL, binding, lock de operacion y diario durable.
+Probar SQL real, rechazo de invitado y usuario limitado, corte entre creacion y
+recibo, y reintento sin duplicado. Despues recorrido HTTP/ACL autenticado.
+No repetir instalacion ni suite unitaria como sustitucion de ese avance.
