@@ -152,3 +152,30 @@ ACL nativas de administrador sintetico/invitado. Control negativo de archivo
 alterado detectado y restaurado. HTTP invitado200/200/404; no login autenticado.
 Detalles reproducibles, exclusiones y siguiente unidad en LAB-INTEGRACION.txt.
 Adaptador y migracion productiva siguen pendientes; instalacion no es aceptacion.
+
+29/12/2026 - Adaptador experimental JoomlaUnpublishedModule
+Creacion real de mod_nicode_form_studio NO publicado mediante Table Module de
+Joomla; preserva nivel de acceso e idioma del formulario. Solo CLI confiable,
+actor autenticado aportado por llamante y superadministrador, ademas de ACL
+core.create/com_modules y core.manage/componente. No conectar a HTTP ni aceptar
+actorId de una peticion. Permisos delegados por formulario siguen pendientes.
+Bloqueo de operacion y diario durable abarcan preflight/create/fetch. Binding
+incluye actor, formulario/UUID, titulo, acceso, idioma y destino BD/prefijo.
+Relectura verifica fila, asset y ausencia de asignaciones; pending no se repite.
+Fingerprint del asset incluye arbol: cambios externos pueden bloquear de forma
+conservadora. El lock no coordina escritores ajenos a este adaptador.
+No se han integrado menus, reconciliacion ni migrador completo. No publicar.
+
+Prueba reproducible, SOLO en laboratorio desechable ya instalado con un usuario:
+php tools/test-native-module-lab.php JOOMLA_ROOT DIRECTORIO_PRIVADO_NUEVO --isolated-write
+El directorio debe existir fuera del webroot, ser privado y no reutilizarse.
+La prueba crea formulario/usuario sinteticos y dos modulos; borra sus propios
+registros usando Table nativa para los modulos, conserva diarios fuera de Git.
+Comprueba creacion SQL, rechazo invitado/Registered, mismo ID al reintentar,
+binding distinto, objeto alterado y terminacion de proceso73 tras Table.store
+antes de recibo. Reintento incierto bloqueado, sin tercer modulo. No es ensayo
+de perdida electrica. Credenciales del Joomla local consumidas internamente.
+29dic: prueba real superada sobre Joomla6.1.4/MariaDB11.8.9;294 pruebas unitarias
+sin fallos. HTTP autenticado, permisos delegados y aceptacion integral pendientes.
+Siguiente30dic71: preflight por asset/formulario y usuario delegado autorizado,
+con denegacion explicita por formulario; despues recorrido HTTP autenticado.
