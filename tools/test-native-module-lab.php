@@ -4,6 +4,7 @@ declare(strict_types=1);
 // Creates synthetic records ONLY in an explicitly disposable, loopback lab.
 use Joomla\CMS\Factory;
 use Joomla\CMS\Table\Module;
+use Joomla\CMS\Table\Asset;
 use Joomla\Database\DatabaseInterface;
 use Nicode\FormStudio\Migration\NativeIntentJournal;
 use Nicode\FormStudio\Migration\JoomlaUnpublishedModule;
@@ -40,6 +41,11 @@ try {
         'access' => 1, 'language' => '*', 'created_at' => gmdate('Y-m-d H:i:s'), 'created_by' => $actor,
         'modified_at' => gmdate('Y-m-d H:i:s'), 'modified_by' => $actor, 'draft_revision' => 1, 'params' => '{}'];
     $db->insertObject('#__nicode_form_studio_forms', $form, 'id');
+    $parentAsset = new Asset($db); ensure($parentAsset->loadByName('com_nicode_form_studio'));
+    $formAsset = new Asset($db); $formAsset->name = 'com_nicode_form_studio.form.' . (int) $form->id;
+    $formAsset->title = $tag; $formAsset->rules = '{}';
+    $formAsset->setLocation((int) $parentAsset->id, 'last-child');
+    ensure($formAsset->check() && $formAsset->store());
     $restricted = (object) ['name' => $tag, 'username' => $tag, 'email' => $tag . '@example.invalid',
         'password' => '', 'block' => 0, 'sendEmail' => 0, 'registerDate' => gmdate('Y-m-d H:i:s'), 'params' => '{}'];
     $db->insertObject('#__users', $restricted, 'id');
@@ -48,6 +54,11 @@ try {
     file_put_contents($directory . '/fixture.json', json_encode($fixture, JSON_THROW_ON_ERROR));
     $count = static fn(): int => (int) $db->setQuery('SELECT COUNT(*) FROM #__modules WHERE title LIKE ' . $db->quote($tag . '%'))->loadResult();
     try {
+        denied(fn() => JoomlaUnpublishedModule::run($journal, $tag . '-missing-asset', $actor, (int) $form->id, $tag), 'form asset permission denied');
+        $db->setQuery('UPDATE #__nicode_form_studio_forms SET asset_id=' . (int) $parentAsset->id . ' WHERE id=' . (int) $form->id)->execute();
+        denied(fn() => JoomlaUnpublishedModule::run($journal, $tag . '-wrong-asset', $actor, (int) $form->id, $tag), 'form asset permission denied');
+        ensure($count() === 0 && !glob($directory . '/*-asset.module.pending*'));
+        $db->setQuery('UPDATE #__nicode_form_studio_forms SET asset_id=' . (int) $formAsset->id . ' WHERE id=' . (int) $form->id)->execute();
         denied(fn() => JoomlaUnpublishedModule::run($journal, $tag . '-guest', 0, (int) $form->id, $tag), 'permission denied');
         denied(fn() => JoomlaUnpublishedModule::run($journal, $tag . '-restricted', (int) $restricted->id, (int) $form->id, $tag), 'permission denied');
         ensure($count() === 0 && !glob($directory . '/*-guest.module.pending*') && !glob($directory . '/*-restricted.module.pending*'));
@@ -64,12 +75,14 @@ try {
         denied(fn() => JoomlaUnpublishedModule::run($journal, $tag . '-crash', $actor, (int) $form->id, $tag . '-crash'), 'automatic retry forbidden');
         ensure($count() === 2);
         $result = ['native_sql_creation' => true, 'guest_and_registered_denied' => true, 'replay_same_id' => true,
+            'missing_and_wrong_form_asset_denied_before_write' => true,
             'binding_and_edit_guard' => true, 'process_exit_after_native_store' => 73, 'uncertain_retry_blocked_no_duplicate' => true,
             'publication' => false, 'http_authenticated_test' => false, 'complete_migration_acceptance' => false];
     } finally {
         $ids = $db->setQuery('SELECT id FROM #__modules WHERE title LIKE ' . $db->quote($tag . '%'))->loadColumn();
         foreach ($ids as $id) { $table = new Module($db); ensure($table->delete((int) $id)); }
         $db->setQuery('DELETE FROM #__nicode_form_studio_forms WHERE id=' . (int) $form->id)->execute();
+        ensure($formAsset->delete((int) $formAsset->id));
         $db->setQuery('DELETE FROM #__user_usergroup_map WHERE user_id=' . (int) $restricted->id)->execute();
         $db->setQuery('DELETE FROM #__users WHERE id=' . (int) $restricted->id)->execute();
         ensure($count() === 0);

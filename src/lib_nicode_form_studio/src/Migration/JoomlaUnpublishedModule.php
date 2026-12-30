@@ -38,8 +38,20 @@ final class JoomlaUnpublishedModule
             if (!$form || !in_array((int) $form['access'], $user->getAuthorisedViewLevels(), true)) {
                 throw new \RuntimeException('Native module form unavailable');
             }
+            // A visible row is not sufficient: require its canonical native asset.
+            // Keep the super-administrator gate until delegated ACL is tested.
+            $asset = $db->setQuery($db->createQuery()->select('a.id, a.name, p.name AS parent_name')
+                ->from('#__assets AS a')->join('INNER', '#__assets AS p ON p.id = a.parent_id')
+                ->where('a.id = ' . (int) ($form['asset_id'] ?? 0)))->loadAssoc();
+            if (!$asset || $asset['name'] !== 'com_nicode_form_studio.form.' . $formId
+                || $asset['parent_name'] !== 'com_nicode_form_studio'
+                || !$user->authorise('formstudio.forms.manage', $asset['name'])
+                || !$user->authorise('core.edit', $asset['name'])) {
+                throw new \RuntimeException('Native module form asset permission denied');
+            }
             $config = Factory::getConfig();
             $spec = ['actor' => $actorId, 'form_id' => $formId, 'form_uuid' => $form['uuid'],
+                'form_asset_id' => (int) $asset['id'], 'form_asset_name' => $asset['name'],
                 'access' => (int) $form['access'], 'language' => $form['language'],
                 'title' => $title, 'module' => 'mod_nicode_form_studio', 'published' => 0,
                 'site_binding' => hash('sha256', json_encode([$config->get('host'), $config->get('db'), $db->getPrefix()], JSON_THROW_ON_ERROR))];

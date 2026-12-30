@@ -84,3 +84,10 @@ de perdida electrica. Credenciales del Joomla local consumidas internamente.
 sin fallos. HTTP autenticado, permisos delegados y aceptacion integral pendientes.
 Siguiente30dic71: preflight por asset/formulario y usuario delegado autorizado,
 con denegacion explicita por formulario; despues recorrido HTTP autenticado.
+
+30dic: el probe ahora crea y elimina tambien el asset nativo de su formulario
+sintetico. Verifica ausencia/identidad incorrecta antes de escritura y la ruta
+valida. La integracion se ejecuta con el adaptador candidato del checkout, no
+con una reinstalacion del paquete. Se conserva superadministrador como requisito;
+ACL delegadas y HTTP siguen pendientes. Ver CONTINUIDAD-MIGRACION.txt para el
+cambio de binding y la prohibicion de reintentar diarios antiguos con otro ID.

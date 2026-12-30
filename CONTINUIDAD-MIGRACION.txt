@@ -179,3 +179,19 @@ de perdida electrica. Credenciales del Joomla local consumidas internamente.
 sin fallos. HTTP autenticado, permisos delegados y aceptacion integral pendientes.
 Siguiente30dic71: preflight por asset/formulario y usuario delegado autorizado,
 con denegacion explicita por formulario; despues recorrido HTTP autenticado.
+
+30/12/2026 - Preflight de identidad nativa del formulario
+Antes de crear o recuperar un modulo, exigir asset_id existente, nombre exacto
+com_nicode_form_studio.form.ID y padre com_nicode_form_studio; comprobar
+formstudio.forms.manage y core.edit sobre ese asset. ID/nombre del asset forman
+parte del binding durable. Recibos del contrato anterior pueden rechazar replay
+por binding distinto: conservarlos y reconciliar, nunca crear otro operation ID
+para eludir esa denegacion. No se actualizan ni borran diarios antiguos.
+Prueba SQL real: formulario sin asset y vinculado al asset del componente se
+rechazan antes de crear modulo; con asset propio se mantienen replay, rechazo
+de cambios y corte73 sin duplicados.294 pruebas unitarias sin fallos.
+Sigue vigente el gate superadministrador; esto NO acredita permisos delegados.
+Siguiente auditoria71: fixture con usuario delegado y reglas de allow/deny reales
+por formulario, antes de retirar ese gate; despues HTTP autenticado. No repetir
+instalacion. Probar codigo candidato mediante la CLI del repositorio en el lab
+aislado; el paquete instalado no se actualiza por modificar estas fuentes.
