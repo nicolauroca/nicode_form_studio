@@ -195,3 +195,19 @@ Siguiente auditoria71: fixture con usuario delegado y reglas de allow/deny reale
 por formulario, antes de retirar ese gate; despues HTTP autenticado. No repetir
 instalacion. Probar codigo candidato mediante la CLI del repositorio en el lab
 aislado; el paquete instalado no se actualiza por modificar estas fuentes.
+
+31/12/2026 - ACL delegadas verificadas en SQL real
+El adaptador CLI admite actores no superadministradores que cumplan core.create
+en com_modules, core.manage del componente, acceso al formulario y permisos
+formstudio.forms.manage/core.edit en su asset canonico. Sigue sin endpoint HTTP:
+el actor debe proceder de un llamante autenticado y confiable.
+Prueba nativa ampliada con grupo/usuario sinteticos: permisos heredados permiten
+crear y recuperar el mismo modulo; denegacion explicita core.edit del formulario
+bloquea creacion y replay de un recibo existente. Denegaciones forms.manage y
+core.create tambien bloquean. Tres modulos de prueba eliminados, reglas originales
+de ambos componentes restauradas exactamente y grupo/usuario retirados.
+Se mantienen controles de asset, invitado/Registered, binding, cambios externos
+y corte73 sin duplicados. No reinstalar el paquete ni afirmar migrador completo.
+Siguiente71: recorrido HTTP autenticado del producto instalado y conexion del
+contrato CLI al migrador con identidad de sesion/CSRF; no aceptar actorId externo.
+No activar endpoint por inferencia ni repetir solo pruebas unitarias como avance.

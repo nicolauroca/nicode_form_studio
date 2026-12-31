@@ -11,7 +11,7 @@ use Joomla\Database\DatabaseInterface;
  * @package Nicode.joomla.formstudio
  * Experimental trusted-CLI adapter, not an HTTP endpoint. Actor ID must come
  * from an authenticated caller; never accept it from an untrusted request.
- * Super-administrator only until per-form delegated ACL integration is verified.
+ * Requires module-create, component-manage and per-form manage/edit permissions.
  * No publication, menu assignments, reconciliation or full migration here.
  */
 final class JoomlaUnpublishedModule
@@ -23,7 +23,6 @@ final class JoomlaUnpublishedModule
             $container = Factory::getContainer();
             $user = $container->get(UserFactoryInterface::class)->loadUserById($actorId);
             if ($actorId < 1 || (int) $user->id !== $actorId || $user->guest || $user->block
-                || !$user->authorise('core.admin')
                 || !$user->authorise('core.create', 'com_modules')
                 || !$user->authorise('core.manage', 'com_nicode_form_studio')) {
                 throw new \RuntimeException('Native module permission denied');
@@ -39,7 +38,7 @@ final class JoomlaUnpublishedModule
                 throw new \RuntimeException('Native module form unavailable');
             }
             // A visible row is not sufficient: require its canonical native asset.
-            // Keep the super-administrator gate until delegated ACL is tested.
+            // Explicit form denials also apply to actors with inherited grants.
             $asset = $db->setQuery($db->createQuery()->select('a.id, a.name, p.name AS parent_name')
                 ->from('#__assets AS a')->join('INNER', '#__assets AS p ON p.id = a.parent_id')
                 ->where('a.id = ' . (int) ($form['asset_id'] ?? 0)))->loadAssoc();
