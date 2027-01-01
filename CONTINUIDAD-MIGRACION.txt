@@ -211,3 +211,18 @@ y corte73 sin duplicados. No reinstalar el paquete ni afirmar migrador completo.
 Siguiente71: recorrido HTTP autenticado del producto instalado y conexion del
 contrato CLI al migrador con identidad de sesion/CSRF; no aceptar actorId externo.
 No activar endpoint por inferencia ni repetir solo pruebas unitarias como avance.
+
+01/01/2027 - Frontera HTTP del laboratorio canonico
+Prueba tools/test-canonical-http-lab.php: recibe raiz Joomla por argumento y
+credenciales locales por stdin desde helper privado; nunca imprimirlas ni
+versionarlas. Solo acepta BD form_canonical/127.0.0.1:33128 y live_site
+http://127.0.0.1:8798. Ejecutar contra laboratorio desechable ya instalado.
+Verificado: invitado excluido, login nativo, listado autenticado/no-store y
+12 rechazos (CSRF ausente/invalido/array y GET) en create/save/applyPermissions.
+Conteos y MAX(id) de seis tablas del producto sin cambios; cookie temporal
+retirada. No crea formularios, no publica ni instala paquetes. Verifica producto
+INSTALADO; no implica que contenga cambios CLI posteriores del checkout.
+No se ha conectado migrador/CLI a HTTP ni probado actor delegado por HTTP.
+Siguiente71: fixture HTTP con usuario delegado y denegacion de acceso; despues
+integrar contrato de migracion cuando exista ruta interna definida. No exponer
+endpoint ni aceptar actorId del cliente. Mantener diario y recuperacion incierta.
