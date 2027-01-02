@@ -226,3 +226,18 @@ No se ha conectado migrador/CLI a HTTP ni probado actor delegado por HTTP.
 Siguiente71: fixture HTTP con usuario delegado y denegacion de acceso; despues
 integrar contrato de migracion cuando exista ruta interna definida. No exponer
 endpoint ni aceptar actorId del cliente. Mantener diario y recuperacion incierta.
+
+02/01/2027 - HTTP delegado, revocacion y recuperacion
+Herramienta tools/test-delegated-http-lab.php RAIZ_JOOMLA --isolated-write.
+Solo laboratorio form_canonical, loopback8798/33128 y correo deshabilitado.
+Crea grupo/usuario sinteticos con password aleatoria interna, sin superadmin;
+concede login administrador y core.manage del componente. Login/listado HTTP,
+12 rechazos CSRF/metodo; revocar core.manage devuelve403 sin contenido del
+componente y restaurarlo devuelve200 con contenido. Conteos/MAX(id) de seis
+tablas de producto sin cambios; no equivalen a hash integral de sus filas.
+Restaura reglas exactas y retira usuario,grupo,sesiones y cookies al terminar.
+No reinstala paquete, no migra ni crea contenido. Verifica producto instalado;
+no acredita migrador integral ni ACL por formulario en HTTP. ACL CLI conserva
+su evidencia independiente. Siguiente unidad en71: inspeccionar contrato de
+entrada del migrador y definir conexion interna con identidad de sesion,
+preflight y diario; no exponer endpoint ni aceptar actorId de cliente.
